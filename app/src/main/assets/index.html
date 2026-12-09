@@ -8,82 +8,109 @@
 </head>
 <body>
 <canvas id="sky"></canvas>
+<div id="crt"></div>
 <div id="app">
 
+  <!-- TITLE -->
   <section id="title" class="screen active">
-    <div class="logo"><span class="logo-star">✦</span><h1>Starchart</h1><p>Chart the night. Burn brighter.</p></div>
+    <div class="title-cards" id="titleCards"></div>
+    <h1 class="logo" id="logo"></h1>
+    <p class="tagline">a cosmic roguelike deckbuilder</p>
     <div class="menu">
-      <button id="btnContinue" class="btn primary hidden">Continue run</button>
-      <button id="btnNew" class="btn primary">New run</button>
-      <button id="btnSeed" class="btn ghost">Play a seed</button>
-      <button id="btnHow" class="btn ghost">How to play</button>
+      <button id="btnContinue" class="btn blue hidden">Continue</button>
+      <button id="btnNew" class="btn blue big">Play</button>
+      <div class="menu-row">
+        <button id="btnSeed" class="btn orange">Seed</button>
+        <button id="btnHow" class="btn green">Rules</button>
+        <button id="btnSettings1" class="btn grey" aria-label="Settings">⚙</button>
+      </div>
     </div>
     <p class="best" id="bestLine"></p>
   </section>
 
+  <!-- NIGHT SELECT -->
   <section id="map" class="screen">
-    <header class="top"><div class="pill">✺ <b id="mapDust">0</b></div><div class="pill small" id="mapSeed"></div><button class="icon" id="btnMenu1" aria-label="Menu">☰</button></header>
-    <h2 id="mapSector">Sector 1</h2>
+    <div class="comet-row" id="mapComets"></div>
+    <div class="map-head panel">
+      <div><div class="lbl">Sector</div><div class="big-num"><span id="mapSector">1</span><small>/8</small></div></div>
+      <div><div class="lbl">Stardust</div><div class="big-num gold">✺<span id="mapDust">0</span></div></div>
+      <div><div class="lbl">Seed</div><div class="seed" id="mapSeed"></div></div>
+      <button class="btn grey sq" id="btnMenu1">☰</button>
+    </div>
     <div class="nights" id="nights"></div>
-    <div class="comet-bar" id="mapComets"></div>
-    <button class="btn primary big" id="btnStartNight">Begin Dusk</button>
   </section>
 
+  <!-- PLAY -->
   <section id="play" class="screen">
-    <header class="hud">
-      <div class="hud-l">
-        <div class="night-name" id="nightName">Dusk</div>
-        <div class="target">Target <b id="target">300</b></div>
-        <div class="eclipse-note hidden" id="eclipseNote"></div>
+    <div class="comet-row" id="playComets"></div>
+    <div class="hud">
+      <div class="panel blind" id="blindPanel">
+        <div class="badge" id="nightBadge">✦</div>
+        <div class="blind-txt"><div class="blind-name" id="nightName">Dusk</div><div class="lbl">Score at least</div><div class="target" id="target">300</div><div class="eclipse-note hidden" id="eclipseNote"></div></div>
       </div>
-      <div class="hud-r">
-        <div class="score"><span id="score">0</span></div>
-        <div class="counters"><span title="Sightings">◉ <b id="sightings">4</b></span><span title="Clouds">☁ <b id="clouds">3</b></span><span title="Stardust">✺ <b id="dust">0</b></span></div>
-      </div>
-      <button class="icon" id="btnMenu2" aria-label="Menu">☰</button>
-    </header>
-    <div class="comet-bar" id="playComets"></div>
-    <div class="board">
-      <svg id="lines"></svg>
-      <div class="readout" id="readout"><div class="con-name" id="conName">Pick up to 5 stars</div><div class="calc"><span class="light" id="rLight">0</span><span class="x">×</span><span class="glow" id="rGlow">0</span></div></div>
-      <div class="played" id="played"></div>
+      <div class="panel round"><div class="lbl">Round score</div><div class="round-score" id="score">0</div></div>
     </div>
+    <div class="panel handinfo" id="handinfo">
+      <div class="con-name" id="conName">&nbsp;</div>
+      <div class="calc"><span class="box light" id="rLight">0</span><span class="x" id="rX">×</span><span class="box glow" id="rGlow">0</span></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat blue"><div class="lbl">Sightings</div><b id="sightings">4</b></div>
+      <div class="stat red"><div class="lbl">Clouds</div><b id="clouds">3</b></div>
+      <div class="stat gold"><div class="lbl">Stardust</div><b id="dust">0</b></div>
+      <button class="btn grey sq" id="btnMenu2">☰</button>
+    </div>
+    <div class="board" id="board"><svg id="lines"></svg><div class="played" id="played"></div></div>
     <div class="hand" id="hand"></div>
+    <div class="deck-count" id="deckCount"></div>
     <div class="controls">
-      <button class="btn cloud" id="btnCloud">Cloud ☁</button>
-      <div class="sorts"><button class="chip" id="sortRank">Rank</button><button class="chip" id="sortSuit">Suit</button></div>
-      <button class="btn primary" id="btnPlay">Sight ◉</button>
+      <button class="btn blue" id="btnPlay">Sight</button>
+      <div class="sorts"><div class="lbl">Sort</div><div class="sort-btns"><button class="btn orange tiny" id="sortRank">Rank</button><button class="btn orange tiny" id="sortSuit">Suit</button></div></div>
+      <button class="btn red" id="btnCloud">Cloud</button>
     </div>
   </section>
 
+  <!-- SHOP -->
   <section id="shop" class="screen">
-    <header class="top"><div class="pill">✺ <b id="shopDust">0</b></div><h2>Observatory</h2><button class="icon" id="btnMenu3" aria-label="Menu">☰</button></header>
-    <p class="sub">Comets bend every hand you play. You hold up to 5.</p>
-    <div class="offers" id="offers"></div>
-    <div class="telescope" id="telescope"></div>
-    <div class="row"><button class="btn ghost" id="btnReroll">Reroll</button><button class="btn primary" id="btnLeave">Next night →</button></div>
-    <h3>Your comets <small>tap to sell or reorder</small></h3>
-    <div class="comet-bar owned" id="shopComets"></div>
+    <div class="comet-row owned" id="shopComets"></div>
+    <div class="panel shop-panel">
+      <div class="shop-top">
+        <div class="shop-btns">
+          <button class="btn red" id="btnLeave">Next<br>Night</button>
+          <button class="btn green" id="btnReroll">Reroll</button>
+        </div>
+        <div class="shelf" id="offers"></div>
+      </div>
+      <div class="shop-bottom">
+        <div class="telescope" id="telescope"></div>
+        <div class="dust-big panel"><div class="lbl">Stardust</div><div class="big-num gold">✺<span id="shopDust">0</span></div></div>
+      </div>
+    </div>
+    <p class="hint">Tap a comet above to sell or reorder it.</p>
   </section>
 
+  <!-- END -->
   <section id="end" class="screen">
-    <div class="end-card">
+    <div class="panel end-card">
       <div class="end-glyph" id="endGlyph">✦</div>
       <h2 id="endTitle">The sky goes dark</h2>
       <p id="endSub"></p>
-      <div class="stats" id="endStats"></div>
-      <button class="btn primary big" id="btnAgain">New run</button>
-      <button class="btn ghost" id="btnHome">Title</button>
+      <div class="end-stats" id="endStats"></div>
+      <button class="btn blue big" id="btnAgain">New Run</button>
+      <button class="btn grey" id="btnHome">Main Menu</button>
     </div>
   </section>
 
 </div>
 
-<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<div id="modal" class="modal hidden"><div class="sheet panel" id="sheet"></div></div>
+<div id="coach" class="coach hidden"><div class="spot" id="spot"></div><div class="coach-box panel" id="coachBox"><div class="coach-who">✦ Astra</div><div class="coach-text" id="coachText"></div><button class="btn blue tiny" id="coachNext">Got it</button></div></div>
 <div id="toast" class="toast"></div>
 
 <script src="data.js"></script>
 <script src="core.js"></script>
+<script src="fx.js"></script>
+<script src="sfx.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
