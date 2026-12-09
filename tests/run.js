@@ -1,0 +1,127 @@
+// Starchart engine tests. Run: node tests/run.js
+const SC = require('../app/src/main/assets/core.js');
+let pass = 0, fail = 0;
+function t(name, fn) { try { fn(); pass++; } catch (e) { fail++; console.error('FAIL', name, '\n  ', e.message); } }
+function eq(a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || '') + ' expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a)); }
+let nid = 1000;
+const C = (rank, suit = 'sun') => ({ id: nid++, rank, suit });
+const S = { levels: {}, comets: [], eclipse: null, clouds: 3 };
+
+t('lone star', () => eq(SC.evaluate([C(2), C(9, 'moon'), C(13, 'star')]).type, 'lone'));
+t('lone scores only highest', () => { const r = SC.scoreHand([C(2), C(9, 'moon')], S); eq(r.total, (5 + 9) * 1); });
+t('binary', () => eq(SC.evaluate([C(7), C(7, 'moon'), C(3)]).type, 'binary'));
+t('twin', () => eq(SC.evaluate([C(7), C(7, 'moon'), C(3), C(3, 'star')]).type, 'twin'));
+t('trio', () => eq(SC.evaluate([C(7), C(7, 'moon'), C(7, 'star')]).type, 'trio'));
+t('arc', () => eq(SC.evaluate([C(3), C(4, 'moon'), C(5), C(6), C(7)]).type, 'arc'));
+t('arc ace low', () => eq(SC.evaluate([C(14), C(2, 'moon'), C(3), C(4), C(5)]).type, 'arc'));
+t('arc ace high', () => eq(SC.evaluate([C(10), C(11, 'moon'), C(12), C(13), C(14)]).type, 'arc'));
+t('no wrap arc', () => eq(SC.evaluate([C(12), C(13, 'moon'), C(14), C(2), C(3)]).type, 'lone'));
+t('cluster', () => eq(SC.evaluate([C(2), C(5), C(9), C(11), C(13)]).type, 'cluster'));
+t('orbit', () => eq(SC.evaluate([C(2), C(2, 'moon'), C(2, 'star'), C(9), C(9, 'moon')]).type, 'orbit'));
+t('quartet', () => eq(SC.evaluate([C(8), C(8, 'moon'), C(8, 'star'), C(8, 'nebula'), C(2)]).type, 'quartet'));
+t('supernova', () => eq(SC.evaluate([C(5), C(6), C(7), C(8), C(9)]).type, 'supernova'));
+t('four cards cannot be cluster', () => eq(SC.evaluate([C(2), C(5), C(9), C(11)]).type, 'lone'));
+t('binary score', () => eq(SC.scoreHand([C(7), C(7, 'moon'), C(3)], S).total, (10 + 14) * 2));
+t('face and ace light', () => eq(SC.scoreHand([C(14), C(14, 'moon')], S).total, (10 + 22) * 2));
+t('telescope level', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, levels: { binary: 2 } }).total, (25 + 14) * 3));
+t('ember comet', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['ember'] }).total, 24 * 6));
+t('solar per card', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['solar'] }).total, 24 * 5));
+t('echo retriggers first', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['echo'] }).total, (10 + 21) * 2));
+t('collapsar x2 on small plays', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['core'] }).total, 24 * 4));
+t('collapsar off on 4 cards', () => eq(SC.scoreHand([C(7), C(7, 'moon'), C(2), C(3, 'star')], { ...S, comets: ['core'] }).total, 24 * 2));
+t('additive before multiplicative', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['core', 'ember'] }).total, 24 * 12));
+t('eclipse blocks suit', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, eclipse: 'shadow_sun' }).total, 17 * 2));
+t('eclipse halves', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, eclipse: 'dim' }).total, 24));
+t('quiet comet uses clouds', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['frugal'], clouds: 2 }).total, 24 * 12));
+
+t('seeded runs are identical', () => {
+  const a = SC.startNight(SC.newRun('ORION1')), b = SC.startNight(SC.newRun('ORION1'));
+  eq(a.hand.map(c => c.id), b.hand.map(c => c.id)); eq(a.eclipses, b.eclipses);
+});
+t('different seeds differ', () => {
+  const a = SC.startNight(SC.newRun('ORION1')), b = SC.startNight(SC.newRun('LYRA22'));
+  if (JSON.stringify(a.hand) === JSON.stringify(b.hand)) throw new Error('same hand');
+});
+t('save/resume mid-run is exact', () => {
+  const a = SC.startNight(SC.newRun('VEGA'));
+  const b = JSON.parse(JSON.stringify(a));
+  SC.discard(a, a.hand.slice(0, 3).map(c => c.id)); SC.discard(b, b.hand.slice(0, 3).map(c => c.id));
+  eq(a.hand, b.hand); eq(a.rng, b.rng);
+});
+t('hand refills to 8', () => { const r = SC.startNight(SC.newRun('X')); SC.play(r, r.hand.slice(0, 5).map(c => c.id)); eq(r.hand.length, 8); });
+t('cannot discard without clouds', () => {
+  const r = SC.startNight(SC.newRun('X')); r.clouds = 0;
+  let threw = false; try { SC.discard(r, [r.hand[0].id]); } catch (e) { threw = true; } if (!threw) throw new Error('allowed');
+});
+t('lose when out of sightings', () => {
+  const r = SC.startNight(SC.newRun('X')); r.target = 1e12;
+  for (let i = 0; i < 4; i++) SC.play(r, [r.hand[0].id]);
+  eq(r.phase, 'lost');
+});
+t('win night, earn dust, shop, advance', () => {
+  const r = SC.startNight(SC.newRun('X')); r.target = 1; const d = r.dust;
+  SC.play(r, [r.hand[0].id]); eq(r.phase, 'cleared');
+  eq(r.dust, d + 3 + 3); SC.advance(r); eq(r.phase, 'shop');
+  SC.leaveShop(r); eq([r.sector, r.night, r.phase], [0, 1, 'map']);
+});
+t('shop buy/sell/reroll/telescope', () => {
+  const r = SC.newRun('SHOP'); r.dust = 100; SC.openShop(r);
+  const id = r.shop.comets[0]; SC.buyComet(r, id); eq(r.comets, [id]);
+  SC.sellComet(r, id); eq(r.comets, []);
+  const rr = r.shop.reroll; SC.reroll(r); eq(r.shop.reroll, rr + 1);
+  const tel = r.shop.telescope; SC.buyTelescope(r); eq(r.levels[tel], 2);
+});
+t('comet slots cap', () => {
+  const r = SC.newRun('CAP'); r.dust = 999; r.comets = ['ember', 'halley', 'solar', 'tidal', 'blue']; SC.openShop(r);
+  let threw = false; try { SC.buyComet(r, r.shop.comets[0]); } catch (e) { threw = true; } if (!threw) throw new Error('allowed 6th');
+});
+t('final eclipse win ends run', () => {
+  const r = SC.newRun('END'); r.sector = 7; r.night = 2; SC.startNight(r); r.target = 1;
+  SC.play(r, [r.hand[0].id]); eq(r.phase, 'won');
+});
+t('narrow sky holds 7', () => {
+  const r = SC.newRun('N'); r.eclipses[0] = 'narrow'; r.night = 2; SC.startNight(r); eq(r.hand.length, 7);
+});
+t('targets increase', () => {
+  const r = SC.newRun('T'); let prev = 0;
+  for (let s = 0; s < 8; s++) for (let n = 0; n < 2; n++) { const x = SC.targetFor(r, s, n); if (x <= prev) throw new Error('not increasing at ' + s + n); prev = x; }
+});
+
+// Balance smoke test: a simple greedy bot should clear sector 1 often but not win easily.
+function bot(seed) {
+  const r = SC.newRun(seed);
+  while (true) {
+    if (r.phase === 'map') SC.startNight(r);
+    if (r.phase === 'play') {
+      // try every 1..5-card subset of the hand, keep the best by score
+      let best = null; const h = r.hand; const n = h.length;
+      for (let m = 1; m < (1 << n); m++) {
+        const ids = []; for (let i = 0; i < n; i++) if (m & (1 << i)) ids.push(h[i].id);
+        if (ids.length > 5) continue; const p = SC.preview(r, ids); if (!best || p.total > best.p.total) best = { ids, p };
+      }
+      if (best.p.total * r.sightings < r.target - r.score && r.clouds > 0) {
+        const keep = new Set(best.p.scoring.map(c => c.id));
+        const toss = h.filter(c => !keep.has(c.id)).sort((a, b) => a.rank - b.rank).slice(0, 5).map(c => c.id);
+        if (toss.length) { SC.discard(r, toss); continue; }
+      }
+      SC.play(r, best.ids); continue;
+    }
+    if (r.phase === 'cleared') { SC.advance(r); continue; }
+    if (r.phase === 'shop') {
+      if (!r.shop.telescopeBought && r.dust >= 4) SC.buyTelescope(r);
+      for (const id of r.shop.comets.slice()) { try { SC.buyComet(r, id); } catch (e) {} }
+      SC.leaveShop(r); continue;
+    }
+    return r;
+  }
+}
+const results = []; for (let i = 0; i < 40; i++) results.push(bot('BOT' + i));
+const s1 = results.filter(r => r.sector >= 1 || r.phase === 'won').length;
+const wins = results.filter(r => r.phase === 'won').length;
+const avgSector = results.reduce((a, r) => a + r.sector, 0) / results.length;
+console.log(`balance: bot cleared sector 1 in ${s1}/40, won ${wins}/40, avg sector reached ${(avgSector + 1).toFixed(2)}`);
+t('balance: sector 1 is beatable', () => { if (s1 < 20) throw new Error('too hard: ' + s1); });
+t('balance: not trivially winnable', () => { if (wins > 20) throw new Error('too easy: ' + wins); });
+
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

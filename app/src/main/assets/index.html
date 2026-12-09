@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Starchart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="app">
+
+  <section id="title" class="screen active">
+    <div class="logo"><span class="logo-star">✦</span><h1>Starchart</h1><p>Chart the night. Burn brighter.</p></div>
+    <div class="menu">
+      <button id="btnContinue" class="btn primary hidden">Continue run</button>
+      <button id="btnNew" class="btn primary">New run</button>
+      <button id="btnSeed" class="btn ghost">Play a seed</button>
+      <button id="btnHow" class="btn ghost">How to play</button>
+    </div>
+    <p class="best" id="bestLine"></p>
+  </section>
+
+  <section id="map" class="screen">
+    <header class="top"><div class="pill">✺ <b id="mapDust">0</b></div><div class="pill small" id="mapSeed"></div><button class="icon" id="btnMenu1" aria-label="Menu">☰</button></header>
+    <h2 id="mapSector">Sector 1</h2>
+    <div class="nights" id="nights"></div>
+    <div class="comet-bar" id="mapComets"></div>
+    <button class="btn primary big" id="btnStartNight">Begin Dusk</button>
+  </section>
+
+  <section id="play" class="screen">
+    <header class="hud">
+      <div class="hud-l">
+        <div class="night-name" id="nightName">Dusk</div>
+        <div class="target">Target <b id="target">300</b></div>
+        <div class="eclipse-note hidden" id="eclipseNote"></div>
+      </div>
+      <div class="hud-r">
+        <div class="score"><span id="score">0</span></div>
+        <div class="counters"><span title="Sightings">◉ <b id="sightings">4</b></span><span title="Clouds">☁ <b id="clouds">3</b></span><span title="Stardust">✺ <b id="dust">0</b></span></div>
+      </div>
+      <button class="icon" id="btnMenu2" aria-label="Menu">☰</button>
+    </header>
+    <div class="comet-bar" id="playComets"></div>
+    <div class="board">
+      <svg id="lines"></svg>
+      <div class="readout" id="readout"><div class="con-name" id="conName">Pick up to 5 stars</div><div class="calc"><span class="light" id="rLight">0</span><span class="x">×</span><span class="glow" id="rGlow">0</span></div></div>
+      <div class="played" id="played"></div>
+    </div>
+    <div class="hand" id="hand"></div>
+    <div class="controls">
+      <button class="btn cloud" id="btnCloud">Cloud ☁</button>
+      <div class="sorts"><button class="chip" id="sortRank">Rank</button><button class="chip" id="sortSuit">Suit</button></div>
+      <button class="btn primary" id="btnPlay">Sight ◉</button>
+    </div>
+  </section>
+
+  <section id="shop" class="screen">
+    <header class="top"><div class="pill">✺ <b id="shopDust">0</b></div><h2>Observatory</h2><button class="icon" id="btnMenu3" aria-label="Menu">☰</button></header>
+    <p class="sub">Comets bend every hand you play. You hold up to 5.</p>
+    <div class="offers" id="offers"></div>
+    <div class="telescope" id="telescope"></div>
+    <div class="row"><button class="btn ghost" id="btnReroll">Reroll</button><button class="btn primary" id="btnLeave">Next night →</button></div>
+    <h3>Your comets <small>tap to sell or reorder</small></h3>
+    <div class="comet-bar owned" id="shopComets"></div>
+  </section>
+
+  <section id="end" class="screen">
+    <div class="end-card">
+      <div class="end-glyph" id="endGlyph">✦</div>
+      <h2 id="endTitle">The sky goes dark</h2>
+      <p id="endSub"></p>
+      <div class="stats" id="endStats"></div>
+      <button class="btn primary big" id="btnAgain">New run</button>
+      <button class="btn ghost" id="btnHome">Title</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
