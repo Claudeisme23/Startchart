@@ -58,6 +58,7 @@
       <div class="stat blue"><div class="lbl">Sightings</div><b id="sightings">4</b></div>
       <div class="stat red"><div class="lbl">Clouds</div><b id="clouds">3</b></div>
       <div class="stat gold"><div class="lbl">Stardust</div><b id="dust">0</b></div>
+      <div class="chart-slots" id="playCharts"></div>
       <button class="btn grey sq" id="btnMenu2">☰</button>
     </div>
     <div class="board" id="board"><svg id="lines"></svg><div class="played" id="played"></div></div>
@@ -81,12 +82,14 @@
         </div>
         <div class="shelf" id="offers"></div>
       </div>
+      <div class="packs" id="packs"></div>
       <div class="shop-bottom">
         <div class="telescope" id="telescope"></div>
         <div class="dust-big panel"><div class="lbl">Stardust</div><div class="big-num gold">✺<span id="shopDust">0</span></div></div>
       </div>
     </div>
-    <p class="hint">Tap a comet above to sell or reorder it.</p>
+    <div class="chart-strip panel" id="chartStrip"><div><div class="lbl">Charts</div><div class="chart-slots" id="shopCharts"></div></div><div class="interest" id="interestNote"></div><button class="btn orange tiny" id="btnDeck">Deck 52</button></div>
+    <p class="hint">Tap a comet above to sell or reorder it. Hold a star in a night to inspect it.</p>
   </section>
 
   <!-- END -->

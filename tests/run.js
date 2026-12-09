@@ -87,6 +87,47 @@ t('targets increase', () => {
   for (let s = 0; s < 8; s++) for (let n = 0; n < 2; n++) { const x = SC.targetFor(r, s, n); if (x <= prev) throw new Error('not increasing at ' + s + n); prev = x; }
 });
 
+// ---- v0.3: upgrades, charts, packs, new comets ----
+const K = (rank, suit, extra) => Object.assign(C(rank, suit), extra);
+t('bright adds 30 light', () => eq(SC.scoreHand([K(7, 'sun', { enh: 'bright' }), C(7, 'moon')], S).total, (24 + 30) * 2));
+t('flare adds 4 glow', () => eq(SC.scoreHand([K(7, 'sun', { enh: 'flare' }), C(7, 'moon')], S).total, 24 * 6));
+t('pulsar x1.5', () => eq(SC.scoreHand([K(7, 'sun', { enh: 'pulsar' }), C(7, 'moon')], S).total, 24 * 3));
+t('iron held x1.5', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, held: [K(2, 'star', { enh: 'iron' })] }).total, 24 * 3));
+t('prism makes cluster', () => eq(SC.evaluate([C(2), C(5), C(9), C(11), K(13, 'moon', { enh: 'prism' })]).type, 'cluster'));
+t('shimmer edition', () => eq(SC.scoreHand([K(7, 'sun', { ed: 'shimmer' }), C(7, 'moon')], S).total, 74 * 2));
+t('twin seal scores twice', () => eq(SC.scoreHand([K(7, 'sun', { seal: 'twin' }), C(7, 'moon')], S).total, 31 * 2));
+t('coin seal dust', () => eq(SC.scoreHand([K(7, 'sun', { seal: 'coin' }), C(7, 'moon')], S).dust, 3));
+t('four corners arc', () => eq(SC.evaluate([C(3), C(4, 'moon'), C(5), C(6, 'star')], { four: true }).type, 'arc'));
+t('four corners cluster', () => eq(SC.evaluate([C(3), C(8), C(10), C(12), C(2, 'moon')], { four: true }).type, 'cluster'));
+t('no four corners, no 4-arc', () => eq(SC.evaluate([C(3), C(4, 'moon'), C(5), C(6, 'star')]).type, 'lone'));
+t('starsmear cluster', () => eq(SC.evaluate([C(2), C(5, 'star'), C(9), C(11, 'star'), C(13)], { smear: true }).type, 'cluster'));
+t('twin suns x2', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['sunpair'] }).total, 24 * 4));
+t('kingdom held', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['kingdom'], held: [C(13, 'star'), C(13, 'moon')] }).total, Math.floor(24 * 2 * 2.25)));
+t('last light only on last sighting', () => { eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['lastlight'], sightings: 1 }).total, 24 * 6); eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['lastlight'], sightings: 3 }).total, 48); });
+t('void comet edition frees slot', () => { const r = SC.newRun('V'); r.dust = 99; r.comets = ['ember', 'halley', 'solar', 'tidal', 'blue']; SC.openShop(r); r.shop.eds[r.shop.comets[0]] = 'void'; SC.buyComet(r, r.shop.comets[0]); eq(r.comets.length, 6); });
+t('eclipsed card gives nothing', () => eq(SC.scoreHand([K(7, 'sun', { enh: 'bright' }), C(7, 'moon')], { ...S, eclipse: 'shadow_sun' }).total, 17 * 2));
+t('deck persists upgrades across nights', () => {
+  const r = SC.startNight(SC.newRun('PERSIST')); r.charts = ['forge']; const id = r.hand[0].id;
+  SC.useChart(r, 0, [id]); eq(r.cards.find(c => c.id === id).enh, 'bright'); eq(r.charts.length, 0);
+  r.phase = 'map'; SC.startNight(r); const all = r.hand.concat(r.deck); eq(all.find(c => c.id === id).enh, 'bright');
+});
+t('cull removes from deck', () => { const r = SC.startNight(SC.newRun('CULL')); r.charts = ['cull']; const id = r.hand[0].id; SC.useChart(r, 0, [id]); eq(r.cards.length, 51); eq(r.hand.length, 8); });
+t('chart select rules', () => { const r = SC.startNight(SC.newRun('RULE')); r.charts = ['pulse']; let threw = false; try { SC.useChart(r, 0, [r.hand[0].id, r.hand[1].id]); } catch (e) { threw = true; } if (!threw) throw new Error('allowed 2'); });
+t('mirror copies', () => { const r = SC.startNight(SC.newRun('MIR')); r.charts = ['mirror']; const [a, b] = r.hand; SC.useChart(r, 0, [a.id, b.id]); const na = r.cards.find(c => c.id === a.id); eq([na.rank, na.suit], [b.rank, b.suit]); });
+t('purse doubles capped', () => { const r = SC.newRun('P'); r.phase = 'shop'; r.dust = 30; r.charts = ['purse']; SC.useChart(r, 0, []); eq(r.dust, 50); });
+t('star pack adds a card', () => { const r = SC.newRun('PK'); r.dust = 50; SC.openShop(r); r.shop.packs[0].kind = 'star'; SC.buyPack(r, 0); eq(r.pack.options.length, 3); SC.pickFromPack(r, 1); eq(r.cards.length, 53); eq(r.pack, null); });
+t('chart pack respects slots', () => { const r = SC.newRun('PK2'); r.dust = 50; r.charts = ['purse', 'seer']; SC.openShop(r); r.shop.packs[0].kind = 'chart'; SC.buyPack(r, 0); let threw = false; try { SC.pickFromPack(r, 0); } catch (e) { threw = true; } if (!threw) throw new Error('allowed 3rd chart'); SC.pickFromPack(r, null); eq(r.pack, null); });
+t('scope pack levels and gravity grows', () => { const r = SC.newRun('PK3'); r.dust = 50; r.comets = ['gravity']; SC.openShop(r); r.shop.packs[0].kind = 'scope'; SC.buyPack(r, 0); const o = r.pack.options[0]; SC.pickFromPack(r, 0); eq(r.levels[o], 2); eq(r.cstate.gravity, 0.25); });
+t('interest', () => { const r = SC.startNight(SC.newRun('INT')); r.dust = 17; r.target = 1; SC.play(r, [r.hand[0].id]); eq(r.reward.interest, 3); });
+t('snowball grows on clouds', () => { const r = SC.startNight(SC.newRun('SNOW')); r.comets = ['snow']; SC.discard(r, [r.hand[0].id]); eq(r.cstate.snow, 6); });
+t('every comet scores without crashing', () => {
+  const hand = [C(14), C(14, 'moon'), C(13, 'star'), C(12, 'nebula', { seal: 'twin' }), C(5)];
+  for (const cm of SC.D.COMETS) { const r = SC.scoreHand(hand, { ...S, comets: [cm.id], held: [C(13), C(3, 'moon')], deckLeft: 30, dust: 12, cstate: { snow: 6, accrete: 2, holo: 4, gravity: 0.5 } }); if (!(r.total > 0)) throw new Error(cm.id); }
+});
+t('all comets have unique ids', () => eq(new Set(SC.D.COMETS.map(c => c.id)).size, SC.D.COMETS.length));
+t('save resume with pack open', () => { const r = SC.newRun('SR'); r.dust = 50; SC.openShop(r); SC.buyPack(r, 0); const b = SC.migrate(JSON.parse(JSON.stringify(r))); eq(b.pack, r.pack); });
+t('old v1 save migrates', () => { const r = SC.newRun('OLD'); delete r.cards; delete r.charts; delete r.cometEd; delete r.cstate; const m = SC.migrate(r); eq(m.cards.length, 52); SC.startNight(m); eq(m.hand.length, 8); });
+
 // Balance smoke test: a simple greedy bot should clear sector 1 often but not win easily.
 function bot(seed) {
   const r = SC.newRun(seed);

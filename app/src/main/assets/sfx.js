@@ -44,6 +44,7 @@
     deny() { tone({ f: 200, f2: 120, type: 'square', dur: 0.15, vol: 0.14 }); },
     win() { [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => tone({ f: N(60 + s), type: 'square', dur: 0.18, vol: 0.13, at: i * 0.08 })); },
     lose() { [12, 7, 3, 0].forEach((s, i) => tone({ f: N(55 + s), type: 'triangle', dur: 0.35, vol: 0.16, at: i * 0.18 })); },
+    chart() { [0, 7, 12, 19, 24].forEach((x, i) => tone({ f: N(72 + x), type: 'triangle', dur: 0.3, vol: 0.12, at: i * 0.05 })); noise({ dur: 0.3, vol: 0.06, hp: 6000 }); },
     eclipse() { tone({ f: 80, f2: 40, type: 'sawtooth', dur: 1.2, vol: 0.2, q: 600 }); }
   };
   // ---- Music: slow cosmic lounge loop, 4 chords, pad + arpeggio + soft kick ----
