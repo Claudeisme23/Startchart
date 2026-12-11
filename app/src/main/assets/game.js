@@ -30,6 +30,7 @@
   document.addEventListener('click', e => { if (e.target.closest('.btn')) { sfx('button'); buzz(8); } }, true);
 
   // ---------- sizing ----------
+  document.documentElement.style.setProperty('--paper', `url(${ART.paper()})`);
   function sizeCards() {
     const W = Math.min(innerWidth, 520) - 20;
     const cw = Math.max(40, Math.min(72, Math.floor((W - 8) / 6.6), Math.floor(innerHeight / 13.5)));
@@ -49,15 +50,15 @@
     10: [[0, 0], [100, 0], [50, 17], [0, 33], [100, 33], [0, 67, 1], [100, 67, 1], [50, 83, 1], [0, 100, 1], [100, 100, 1]]
   };
   function cardEl(c, extra = '') {
-    const s = SUIT[c.suit], g = s.glyph + VS, rl = rankLabel(c.rank);
+    const rl = rankLabel(c.rank), P = ART.pip(c.suit), g = `<i class="sp" style="background-image:url(${P})"></i>`;
     const el = document.createElement('div'); el.className = 'card ' + extra; el.dataset.id = c.id;
     let mid;
-    if (c.rank === 14) mid = `<div class="center">${g}</div>`;
-    else if (c.rank >= 11) mid = `<div class="court"><b>${rl}</b><i>${g}</i></div>`;
-    else mid = `<div class="pips">${PIPS[c.rank].map(([x, y, f]) => `<i class="${f ? 'flip' : ''}" style="left:${x}%;top:${y}%">${g}</i>`).join('')}</div>`;
+    if (c.rank === 14) mid = `<div class="center"><i class="ring"></i><i class="ace" style="background-image:url(${ART.big(c.suit)})"></i></div>`;
+    else if (c.rank >= 11) mid = `<div class="court"><i class="portrait" style="background-image:url(${ART.court(c.rank, c.suit)})"></i><i class="sp cp" style="background-image:url(${P})"></i><i class="sp cp b" style="background-image:url(${P})"></i></div>`;
+    else mid = `<div class="pips">${PIPS[c.rank].map(([x, y, f]) => `<i class="sp${f ? ' flip' : ''}" style="left:${x}%;top:${y}%;background-image:url(${P})"></i>`).join('')}</div>`;
     const enh = c.enh ? ` enh-${c.enh}` : '', ed = c.ed ? `<div class="edl ed-${c.ed}"></div>` : '';
     const ei = c.enh ? `<span class="eicon">${ENHANCEMENTS[c.enh].icon}${VS}</span>` : '', se = c.seal ? `<span class="seal" style="background:${SEALS[c.seal].color}"></span>` : '';
-    el.innerHTML = `<div class="face${enh}" style="--sc:${SCOL[c.suit]}"><span class="c tl">${rl}<i>${g}</i></span>${mid}<span class="c br">${rl}<i>${g}</i></span>${ei}${se}${ed}</div>`;
+    el.innerHTML = `<div class="face${enh}" style="--sc:${ART.INK[c.suit]}"><span class="c tl">${rl}<i>${g}</i></span>${mid}<span class="c br">${rl}<i>${g}</i></span>${ei}${se}${ed}</div>`;
     return el;
   }
   function cometEl(id, onTap, idle = true, edOverride) {
@@ -576,6 +577,6 @@
     if (run && !busy) { title(); return true; }
     return false;
   };
-  window.__sc = { get run() { return run; }, meta };
+  window.__sc = { get run() { return run; }, meta, cardEl };
   sizeCards(); title();
 })();
