@@ -83,7 +83,7 @@
   function chartRow(box) {
     box.innerHTML = '';
     run.charts.forEach((id, i) => box.appendChild(chartEl(id, () => chartSheet(i))));
-    for (let i = run.charts.length; i < CONFIG.chartSlots; i++) { const e = document.createElement('div'); e.className = 'chart empty'; box.appendChild(e); }
+    for (let i = run.charts.length; i < SC.chartSlots(run); i++) { const e = document.createElement('div'); e.className = 'chart empty'; box.appendChild(e); }
   }
   function chartSheet(i) {
     const id = run.charts[i]; const ch = SC.CHART[id]; const ids = run.phase === 'play' ? sel.slice() : [];
@@ -121,7 +121,7 @@
   function cometRow(box, onTap) {
     box.innerHTML = '';
     run.comets.forEach(id => box.appendChild(cometEl(id, onTap)));
-    for (let i = SC.usedSlots(run); i < CONFIG.cometSlots; i++) { const e = document.createElement('div'); e.className = 'comet empty'; box.appendChild(e); }
+    for (let i = SC.usedSlots(run); i < SC.cometSlots(run); i++) { const e = document.createElement('div'); e.className = 'comet empty'; box.appendChild(e); }
   }
 
   // ---------- modal ----------
@@ -207,13 +207,27 @@
     show('title');
   }
   const logo = 'STARCHART'; $('logo').innerHTML = [...logo].map((ch, i) => `<span style="animation-delay:${i * -0.18}s">${ch}</span>`).join('');
-  function begin(seed) { run = SC.newRun(seed); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); }
-  $('btnNew').onclick = () => begin();
+  function begin(seed, deck) { run = SC.newRun(seed, deck); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); }
+  function deckPicker(seed) {
+    let pickD = meta.lastDeck || 'classic';
+    sheet(`<h2>Choose a deck</h2><div class="deck-pick" id="deckPick"></div><div class="btns"><button class="btn blue big" id="dGo">Start run</button></div>`, s => {
+      const box = s.querySelector('#deckPick');
+      const paint = () => box.querySelectorAll('.dk').forEach(x => x.classList.toggle('picked', x.dataset.id === pickD));
+      SC_DATA.DECKS.forEach(dk => {
+        const d = document.createElement('div'); d.className = 'dk'; d.dataset.id = dk.id;
+        d.innerHTML = `<div class="dk-back" style="--dc:${dk.color}"><span>✦</span></div><div><b>${dk.name}</b><br><span>${dk.text}</span></div>`;
+        d.onclick = () => { pickD = dk.id; paint(); sfx('select'); }; box.appendChild(d);
+      });
+      paint();
+      s.querySelector('#dGo').onclick = () => { meta.lastDeck = pickD; closeSheet(); begin(seed, pickD); };
+    });
+  }
+  $('btnNew').onclick = () => deckPicker();
   $('btnContinue').onclick = () => { try { run = SC.migrate(JSON.parse(localStorage.getItem(SAVE))); route(); } catch (e) { localStorage.removeItem(SAVE); title(); } };
   $('btnHow').onclick = rules;
   $('btnSettings1').onclick = settings;
   $('btnSeed').onclick = () => sheet(`<h2>Play a seed</h2><p style="text-align:center">Same seed, same sky. Share one and compare scores.</p><input id="seedIn" maxlength="12" placeholder="ORION7"><div class="btns"><button class="btn blue" id="seedGo">Start</button></div>`, s => {
-    s.querySelector('#seedGo').onclick = () => { const v = s.querySelector('#seedIn').value.trim().toUpperCase(); if (!v) return; closeSheet(); begin(v); };
+    s.querySelector('#seedGo').onclick = () => { const v = s.querySelector('#seedIn').value.trim().toUpperCase(); if (!v) return; closeSheet(); deckPicker(v); };
   });
   function route() {
     if (!run) return title();
@@ -312,7 +326,7 @@
     if (busy) return;
     const i = sel.indexOf(id);
     if (i >= 0) { sel.splice(i, 1); sfx('deselect'); }
-    else { if (sel.length >= CONFIG.maxPlay) { sfx('deny'); return toast('Five stars at most'); } sel.push(id); sfx('select'); }
+    else { if (sel.length >= SC.maxPlay(run)) { sfx('deny'); return toast(`${SC.maxPlay(run)} stars at most`); } sel.push(id); sfx('select'); }
     buzz(8);
     document.querySelectorAll('#hand .card').forEach(el => el.classList.toggle('sel', sel.includes(+el.dataset.id)));
     layoutHand(); updateReadout(); emit('sel', sel.slice());
@@ -321,7 +335,7 @@
     const p = sel.length ? SC.preview(run, sel) : null;
     if (!p) { $('conName').innerHTML = '&nbsp;'; $('rLight').textContent = '0'; $('rGlow').textContent = '0'; }
     else { const lv = run.levels[p.type] || 1; $('conName').innerHTML = SC.CON[p.type].name + `<span class="lvl">lvl.${lv}</span>`; const base = p.steps[0]; $('rLight').textContent = fmt(base.light); $('rGlow').textContent = num(base.glow); }
-    $('btnPlay').disabled = !sel.length || busy; $('btnCloud').disabled = !sel.length || run.clouds <= 0 || busy;
+    $('btnPlay').disabled = sel.length < SC.minPlay(run) || busy; $('btnCloud').disabled = !sel.length || run.clouds <= 0 || busy;
   }
   function bump(el, v) { el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   function connect(els) {
@@ -334,7 +348,7 @@
     }
   }
   $('btnPlay').onclick = async () => {
-    if (busy || !sel.length || (tutLock && tutLock !== 'play')) return; busy = true; updateReadout();
+    if (busy || sel.length < SC.minPlay(run) || (tutLock && tutLock !== 'play')) return; busy = true; updateReadout();
     if (tutLock === 'play') $('coach').classList.add('hidden');
     const chosen = run.hand.filter(c => sel.includes(c.id)).sort((a, b) => sel.indexOf(a.id) - sel.indexOf(b.id));
     const before = run.score;
@@ -375,6 +389,8 @@
     // multiply
     sfx('times'); bump($('rLight'), fmt(prev.light)); bump($('rGlow'), num(prev.glow));
     const brd = $('board'); const pop = document.createElement('div'); pop.className = 'total-pop'; pop.textContent = fmt(res.total); brd.appendChild(pop);
+    if (res.zeroed) { FX.floatText(innerWidth / 2, $('board').getBoundingClientRect().top + 20, res.zeroed + '!', 'g'); sfx('deny'); FX.shake(undefined, 6); }
+    if (res.drained) toast(`Starved Sky: -${res.drained} Stardust`);
     const big = res.total >= run.target * 0.5 || before + res.total >= run.target;
     if (big) { $('handinfo').classList.add('fire'); FX.surge(1200); FX.shake(undefined, 7); const [bx, by] = centerOf(brd); FX.burst(bx, by, '#ffb000', 22); }
     sfx('total', big); buzz(big ? 60 : 30);
@@ -435,7 +451,7 @@
       const c = SC.COMET[id]; const ed = s.eds && s.eds[id]; const cost = SC.cometCost(run, id); const d = document.createElement('div'); d.className = 'offer';
       d.appendChild(cometEl(id, () => sheet(`<h2>${c.name}</h2><p style="text-align:center">${cometText(id, ed)}</p>`), true, ed || null));
       d.insertAdjacentHTML('beforeend', `<div class="desc">${c.text}${ed ? `<br><b class="ed-name">${EDITIONS[ed].name}</b>` : ''}</div><button class="btn blue">Buy ✺${cost}</button>`);
-      const b = d.querySelector('button'); b.disabled = run.dust < cost || (ed !== 'void' && SC.usedSlots(run) >= CONFIG.cometSlots);
+      const b = d.querySelector('button'); b.disabled = run.dust < cost || (ed !== 'void' && SC.usedSlots(run) >= SC.cometSlots(run));
       b.onclick = () => { try { SC.buyComet(run, id); sfx('buy'); buzz(20); const [x, y] = centerOf(b); FX.burst(x, y, '#ffc53d'); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } };
       box.appendChild(d);
     });

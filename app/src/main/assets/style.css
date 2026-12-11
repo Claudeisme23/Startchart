@@ -266,3 +266,11 @@ td.gold,th.gold{color:var(--gold)}
   .shop-panel{gap:7px;padding:7px}
   .shop-btns .btn{padding:10px 4px}
 }
+
+/* v0.4 deck picker */
+.deck-pick{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;padding:2px}
+.dk{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;background:var(--panel2);border:3px solid transparent;cursor:pointer;font-size:12px;line-height:1.25;color:#cfd6e6}
+.dk b{font-size:15px;color:#fff}
+.dk.picked{border-color:#ffd36e;box-shadow:0 0 12px #ffd36e66}
+.dk-back{flex:0 0 34px;height:46px;border-radius:5px;border:3px solid #fff;background:repeating-linear-gradient(45deg,var(--dc),var(--dc) 4px,#0003 4px,#0003 8px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #0008}
+.dk-back span{font-size:16px;color:#fff;text-shadow:0 1px 0 #000}

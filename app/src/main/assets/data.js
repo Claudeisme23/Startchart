@@ -143,7 +143,32 @@
     { id: 'storm', name: 'Storm Front', text: 'No Clouds this night', clouds: 0 },
     { id: 'faceless', name: 'Faceless Dark', text: 'J, Q and K are eclipsed', blockFaces: true },
     { id: 'dim', name: 'Dim Horizon', text: 'Lone Star and Binary score half', halve: ['lone', 'binary'] },
-    { id: 'greed', name: 'Black Hole', text: 'Target is 50% higher', targetMul: 1.5 }
+    { id: 'greed', name: 'Black Hole', text: 'Target is 50% higher', targetMul: 1.5 },
+    { id: 'shadow_star', name: 'Umbra of the Star', text: 'Star cards are eclipsed', blockSuit: 'star' },
+    { id: 'shadow_neb', name: 'Umbra of the Nebula', text: 'Nebula cards are eclipsed', blockSuit: 'nebula' },
+    { id: 'thin', name: 'Thin Air', text: 'One less Sighting this night', sightings: -1, min: 1 },
+    { id: 'silence', name: 'Comet Silence', text: 'Your Comets do nothing this night', noComets: true, min: 2 },
+    { id: 'ebb', name: 'Low Ebb', text: 'Cards ranked 2 to 5 are eclipsed', blockLow: true },
+    { id: 'lens', name: 'Tight Lens', text: 'Play 4 cards at most', maxPlay: 4 },
+    { id: 'entropy', name: 'Entropy', text: 'Constellations play at level 1', noLevels: true, min: 2 },
+    { id: 'pale', name: 'Pale Night', text: 'Base Glow of every hand is halved', halfGlow: true },
+    { id: 'blind', name: 'Blind Start', text: 'Your first Sighting scores nothing', firstZero: true },
+    { id: 'starve', name: 'Starved Sky', text: 'Lose 1 Stardust for every Sighting', dustPerPlay: 1 },
+    { id: 'dull', name: 'Dull Sky', text: 'Star upgrades do nothing this night', noUpgrades: true, min: 2 },
+    { id: 'fullsky', name: 'Full Sky', text: 'You must play exactly 5 cards', minPlay: 5, min: 1 },
+    { id: 'repeat', name: 'Fixed Stars', text: 'A constellation already played this night scores nothing', noRepeat: true, min: 3 }
+  ];
+
+  // Starting decks, chosen on the title screen.
+  const DECKS = [
+    { id: 'classic', name: 'Classic Sky', text: 'The standard 52 stars. No twists.', color: '#3aa0ff' },
+    { id: 'lantern', name: 'Lantern Deck', text: '+1 Sighting every night', sightings: 1, color: '#ff8a3d' },
+    { id: 'twilight', name: 'Twilight Deck', text: '+1 Cloud every night', clouds: 1, color: '#7a3cff' },
+    { id: 'golden', name: 'Golden Deck', text: 'Start with 12 Stardust instead of 4', dust: 12, color: '#ffc53d' },
+    { id: 'dual', name: 'Dual Sky', text: 'Only Suns and Moons: every star has a twin suit', dual: true, color: '#cfd8ff' },
+    { id: 'gilt', name: 'Gilt Deck', text: '8 random stars start upgraded', upgrades: 8, color: '#3dd68c' },
+    { id: 'chartist', name: 'Chartist Deck', text: '+1 Chart slot. Start with The Forge and The Rise', chartSlots: 1, charts: ['forge', 'rise'], color: '#c792ff' },
+    { id: 'wide', name: 'Wide Sky', text: '+1 Comet slot, but 1 less Cloud each night', cometSlots: 1, clouds: -1, color: '#2fd3c8' }
   ];
 
   const CONFIG = {
@@ -171,6 +196,6 @@
     cometEditionChance: 0.12
   };
 
-  const DATA = { SUITS, RANK_LABEL, lightOf, isFace, CONSTELLATIONS, ENHANCEMENTS, EDITIONS, SEALS, COMETS, TRACK, CHARTS, PACKS, ECLIPSES, CONFIG };
+  const DATA = { SUITS, RANK_LABEL, lightOf, isFace, DECKS, CONSTELLATIONS, ENHANCEMENTS, EDITIONS, SEALS, COMETS, TRACK, CHARTS, PACKS, ECLIPSES, CONFIG };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.SC_DATA = DATA;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -128,9 +128,34 @@ t('all comets have unique ids', () => eq(new Set(SC.D.COMETS.map(c => c.id)).siz
 t('save resume with pack open', () => { const r = SC.newRun('SR'); r.dust = 50; SC.openShop(r); SC.buyPack(r, 0); const b = SC.migrate(JSON.parse(JSON.stringify(r))); eq(b.pack, r.pack); });
 t('old v1 save migrates', () => { const r = SC.newRun('OLD'); delete r.cards; delete r.charts; delete r.cometEd; delete r.cstate; const m = SC.migrate(r); eq(m.cards.length, 52); SC.startNight(m); eq(m.hand.length, 8); });
 
+// ---- v0.4: eclipses and decks ----
+const E = (id, extra = {}) => ({ ...S, eclipse: id, ...extra });
+t('20 eclipses', () => eq(SC.D.ECLIPSES.length, 20));
+t('no repeat eclipses in a run', () => { for (let i = 0; i < 30; i++) { const r = SC.newRun('E' + i); eq(new Set(r.eclipses).size, 8); r.eclipses.forEach((id, s) => { if ((SC.ECL[id].min || 0) > s) throw new Error(id + ' too early'); }); } });
+t('comet silence', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('silence', { comets: ['ember'] })).total, 48));
+t('low ebb', () => eq(SC.scoreHand([C(3), C(3, 'moon')], E('ebb')).total, 20));
+t('entropy ignores levels', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('entropy', { levels: { binary: 3 } })).total, 48));
+t('pale halves base glow', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('pale')).total, 24));
+t('blind start', () => { eq(SC.scoreHand([C(7), C(7, 'moon')], E('blind', { sightings: 4, maxSightings: 4 })).total, 0); eq(SC.scoreHand([C(7), C(7, 'moon')], E('blind', { sightings: 3, maxSightings: 4 })).total, 48); });
+t('fixed stars', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('repeat', { played: ['binary'] })).total, 0));
+t('dull sky strips upgrades', () => eq(SC.scoreHand([K(7, 'sun', { enh: 'bright' }), C(7, 'moon')], E('dull')).total, 48));
+const boss = (id, deck) => { const r = SC.newRun('B', deck); r.eclipses[0] = id; r.night = 2; return SC.startNight(r); };
+t('thin air', () => eq(boss('thin').sightings, 3));
+t('tight lens', () => { const r = boss('lens'); let th = false; try { SC.play(r, r.hand.slice(0, 5).map(c => c.id)); } catch (e) { th = true; } if (!th) throw new Error('allowed 5'); });
+t('full sky', () => { const r = boss('fullsky'); let th = false; try { SC.play(r, [r.hand[0].id]); } catch (e) { th = true; } if (!th) throw new Error('allowed 1'); });
+t('starved sky', () => { const r = boss('starve'); r.dust = 5; r.target = 1e9; SC.play(r, [r.hand[0].id]); eq(r.dust, 4); });
+t('lantern deck', () => eq(SC.startNight(SC.newRun('D', 'lantern')).sightings, 5));
+t('twilight deck', () => eq(SC.startNight(SC.newRun('D', 'twilight')).clouds, 4));
+t('golden deck', () => eq(SC.newRun('D', 'golden').dust, 12));
+t('dual deck', () => eq(new Set(SC.newRun('D', 'dual').cards.map(c => c.suit)).size, 2));
+t('gilt deck', () => eq(SC.newRun('D', 'gilt').cards.filter(c => c.enh).length, 8));
+t('chartist deck', () => { const r = SC.newRun('D', 'chartist'); eq(r.charts, ['forge', 'rise']); eq(SC.chartSlots(r), 3); });
+t('wide deck', () => { const r = SC.startNight(SC.newRun('D', 'wide')); eq(SC.cometSlots(r), 6); eq(r.clouds, 2); });
+
 // Balance smoke test: a simple greedy bot should clear sector 1 often but not win easily.
-function bot(seed) {
-  const r = SC.newRun(seed);
+function bot(seed) { return botDeck(seed, 'classic'); }
+function botDeck(seed, deck) {
+  const r = SC.newRun(seed, deck);
   while (true) {
     if (r.phase === 'map') SC.startNight(r);
     if (r.phase === 'play') {
@@ -138,7 +163,7 @@ function bot(seed) {
       let best = null; const h = r.hand; const n = h.length;
       for (let m = 1; m < (1 << n); m++) {
         const ids = []; for (let i = 0; i < n; i++) if (m & (1 << i)) ids.push(h[i].id);
-        if (ids.length > 5) continue; const p = SC.preview(r, ids); if (!best || p.total > best.p.total) best = { ids, p };
+        if (ids.length > SC.maxPlay(r) || ids.length < SC.minPlay(r)) continue; const p = SC.preview(r, ids); if (!best || p.total > best.p.total) best = { ids, p };
       }
       if (best.p.total * r.sightings < r.target - r.score && r.clouds > 0) {
         const keep = new Set(best.p.scoring.map(c => c.id));
@@ -157,6 +182,7 @@ function bot(seed) {
   }
 }
 const results = []; for (let i = 0; i < 40; i++) results.push(bot('BOT' + i));
+for (const dk of SC.D.DECKS) { const rs = []; for (let i = 0; i < 20; i++) rs.push(botDeck('BD' + i, dk.id)); console.log(`deck ${dk.id}: avg sector ${(rs.reduce((a, r) => a + r.sector, 0) / 20 + 1).toFixed(2)}`); }
 const s1 = results.filter(r => r.sector >= 1 || r.phase === 'won').length;
 const wins = results.filter(r => r.phase === 'won').length;
 const avgSector = results.reduce((a, r) => a + r.sector, 0) / results.length;
