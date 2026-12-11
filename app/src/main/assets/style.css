@@ -340,3 +340,19 @@ td.gold,th.gold{color:var(--gold)}
 /* v0.12 legible numbers */
 .card .c{font-size:calc(var(--cw)*.24);font-weight:700;letter-spacing:-2px;line-height:1;text-shadow:0 0 1px #f6efdc}
 .card .c{z-index:3;background:#f6efdc;border-radius:2px;padding:1px 1px 0;letter-spacing:-3px}
+
+/* v0.13 Camflix Studios ident (matches Tidy Rooms, 100 BPM, beat .6s) */
+#camflix{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;--ease:cubic-bezier(.45,0,.2,1)}
+#camflix.out{animation:cfFade .65s var(--ease) forwards}
+@keyframes cfFade{to{opacity:0;visibility:hidden}}
+#camflix .cf-sun{width:min(150px,40vw);height:auto;overflow:visible;margin-bottom:18px}
+#camflix .cf-line{transform-origin:80px 74px;transform:scaleX(0);animation:cfLine .6s var(--ease) 0s forwards}
+@keyframes cfLine{to{transform:scaleX(1)}}
+#camflix .cf-disc{transform:translateY(52px);animation:cfRise 1.8s var(--ease) .6s forwards}
+@keyframes cfRise{to{transform:translateY(0)}}
+#camflix .cf-halo{opacity:0;animation:cfIn 1.2s var(--ease) 1.2s forwards}
+@keyframes cfIn{to{opacity:1}}
+#camflix .cf-name{font-family:"Roboto","Helvetica Neue","Segoe UI",system-ui,sans-serif;font-weight:300;font-size:min(38px,9.5vw);letter-spacing:.5em;margin-right:-.5em;color:#f6efe6;display:flex}
+#camflix .cf-name b{font-weight:300;display:inline-block;opacity:0;transform:translateY(10px);animation:cfLetter .9s var(--ease) calc(1.2s + var(--i)*.15s) forwards}
+@keyframes cfLetter{to{opacity:1;transform:none}}
+#camflix .cf-sub{font-family:"Roboto","Helvetica Neue",system-ui,sans-serif;font-weight:400;font-size:10px;letter-spacing:1.1em;margin-right:-1.1em;color:rgba(246,239,230,.55);margin-top:14px;opacity:0;animation:cfIn 1.2s var(--ease) 2.1s forwards}
