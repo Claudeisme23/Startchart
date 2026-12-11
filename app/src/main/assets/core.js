@@ -443,8 +443,31 @@
     return msg;
   }
 
+  // ---------- Progression helpers ----------
+  function deckUnlocked(dk, meta) {
+    const u = (typeof dk === 'string' ? DECK[dk] : dk).unlock; if (!u) return true;
+    return (meta.runs || 0) >= (u.runs || 0) && (meta.bestSector || 0) >= (u.sector || 0) && (meta.wins || 0) >= (u.wins || 0);
+  }
+  function dailySeed(date) { const d = date || new Date(); return 'DAY' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+  // Best play in hand (by score now). Used by the Hint button.
+  function bestPlay(run) {
+    const h = run.hand, n = h.length; let best = null;
+    for (let m = 1; m < (1 << n); m++) {
+      const ids = []; for (let i = 0; i < n; i++) if (m & (1 << i)) ids.push(h[i].id);
+      if (ids.length > maxPlay(run) || ids.length < minPlay(run)) continue;
+      const p = preview(run, ids);
+      // prefer higher score, then fewer cards (keeps good cards for later)
+      if (!best || p.total > best.p.total || (p.total === best.p.total && ids.length < best.ids.length)) best = { ids, p };
+    }
+    if (!best) return null;
+    const keep = new Set(best.p.scoring.map(c => c.id));
+    // play only scoring cards unless extra cards are needed (Full Sky)
+    let ids = best.ids.filter(id => keep.has(id)); if (ids.length < minPlay(run)) ids = best.ids;
+    return { ids, total: best.p.total, type: best.p.type };
+  }
+
   const SC = {
-    rand, shuffle, seedFrom, randomSeedText, fullDeck, evaluate, scoreHand, isSuit, suitsOf, optsFor,
+    deckUnlocked, dailySeed, bestPlay, rand, shuffle, seedFrom, randomSeedText, fullDeck, evaluate, scoreHand, isSuit, suitsOf, optsFor,
     newRun, migrate, startNight, play, discard, preview, advance, openShop, buyComet, sellComet, sellValue, moveComet, cometCost,
     reroll, buyTelescope, buyPack, pickFromPack, leaveShop, useChart, chartUsable, interestFor, usedSlots, levelUp,
     currentEclipse, targetFor, handSize, cometSlots, chartSlots, maxPlay, minPlay, maxSightings, deckOf, CON, DECK, COMET, CHART, ECL, D

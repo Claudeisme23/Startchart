@@ -152,6 +152,12 @@ t('gilt deck', () => eq(SC.newRun('D', 'gilt').cards.filter(c => c.enh).length, 
 t('chartist deck', () => { const r = SC.newRun('D', 'chartist'); eq(r.charts, ['forge', 'rise']); eq(SC.chartSlots(r), 3); });
 t('wide deck', () => { const r = SC.startNight(SC.newRun('D', 'wide')); eq(SC.cometSlots(r), 6); eq(r.clouds, 2); });
 
+// ---- v0.5: hints, unlocks, daily ----
+t('hint finds a pair over a lone', () => { const r = SC.startNight(SC.newRun('H')); r.hand = [C(7), C(7, 'moon'), C(2, 'star'), C(4, 'nebula'), C(9, 'star'), C(11, 'moon'), C(13, 'sun'), C(3, 'moon')]; const b = SC.bestPlay(r); eq(b.type, 'binary'); eq(b.ids.length, 2); });
+t('hint obeys full sky', () => { const r = SC.newRun('H2'); r.eclipses[0] = 'fullsky'; r.night = 2; SC.startNight(r); eq(SC.bestPlay(r).ids.length, 5); });
+t('deck unlocks', () => { eq(SC.deckUnlocked('classic', {}), true); eq(SC.deckUnlocked('dual', { bestSector: 2 }), false); eq(SC.deckUnlocked('dual', { bestSector: 3 }), true); eq(SC.deckUnlocked('wide', { bestSector: 8 }), false); });
+t('daily seed stable', () => eq(SC.dailySeed(new Date(2026, 11, 11)), 'DAY20261211'));
+
 // Balance smoke test: a simple greedy bot should clear sector 1 often but not win easily.
 function bot(seed) { return botDeck(seed, 'classic'); }
 function botDeck(seed, deck) {

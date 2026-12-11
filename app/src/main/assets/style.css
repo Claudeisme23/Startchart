@@ -274,3 +274,16 @@ td.gold,th.gold{color:var(--gold)}
 .dk.picked{border-color:#ffd36e;box-shadow:0 0 12px #ffd36e66}
 .dk-back{flex:0 0 34px;height:46px;border-radius:5px;border:3px solid #fff;background:repeating-linear-gradient(45deg,var(--dc),var(--dc) 4px,#0003 4px,#0003 8px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #0008}
 .dk-back span{font-size:16px;color:#fff;text-shadow:0 1px 0 #000}
+
+/* v0.5 clarity */
+.prog{height:8px;width:100%;background:#0006;border-radius:4px;margin-top:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3aa0ff,#7ad3ff);transition:width .5s steps(10)}
+.prog i.full{background:linear-gradient(90deg,#ffc53d,#ffe28a)}
+.prog-txt{font-size:11px;color:var(--mute);margin-top:2px}
+.con-name .proj{margin-left:8px;font-size:.85em;color:#9fd2ff}
+.con-name .proj.win{color:#ffd36e}
+.tapnote{font-size:.75em;color:var(--mute)}
+.dk.locked{opacity:.55}
+.end-unlock{font-size:13px;color:#ffd36e;text-align:center;min-height:16px}
+.streak{font-size:.8em}
+@media (max-height:700px){.prog-txt{display:none}.prog{margin-top:2px;height:6px}}

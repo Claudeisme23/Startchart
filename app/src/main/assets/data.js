@@ -164,11 +164,11 @@
     { id: 'classic', name: 'Classic Sky', text: 'The standard 52 stars. No twists.', color: '#3aa0ff' },
     { id: 'lantern', name: 'Lantern Deck', text: '+1 Sighting every night', sightings: 1, color: '#ff8a3d' },
     { id: 'twilight', name: 'Twilight Deck', text: '+1 Cloud every night', clouds: 1, color: '#7a3cff' },
-    { id: 'golden', name: 'Golden Deck', text: 'Start with 12 Stardust instead of 4', dust: 12, color: '#ffc53d' },
-    { id: 'dual', name: 'Dual Sky', text: 'Only Suns and Moons: every star has a twin suit', dual: true, color: '#cfd8ff' },
-    { id: 'gilt', name: 'Gilt Deck', text: '8 random stars start upgraded', upgrades: 8, color: '#3dd68c' },
-    { id: 'chartist', name: 'Chartist Deck', text: '+1 Chart slot. Start with The Forge and The Rise', chartSlots: 1, charts: ['forge', 'rise'], color: '#c792ff' },
-    { id: 'wide', name: 'Wide Sky', text: '+1 Comet slot, but 1 less Cloud each night', cometSlots: 1, clouds: -1, color: '#2fd3c8' }
+    { id: 'golden', name: 'Golden Deck', text: 'Start with 12 Stardust instead of 4', dust: 12, unlock: { runs: 2, text: 'Play 2 runs' }, color: '#ffc53d' },
+    { id: 'dual', name: 'Dual Sky', text: 'Only Suns and Moons: every star has a twin suit', dual: true, unlock: { sector: 3, text: 'Reach sector 3' }, color: '#cfd8ff' },
+    { id: 'gilt', name: 'Gilt Deck', text: '8 random stars start upgraded', upgrades: 8, unlock: { sector: 4, text: 'Reach sector 4' }, color: '#3dd68c' },
+    { id: 'chartist', name: 'Chartist Deck', text: '+1 Chart slot. Start with The Forge and The Rise', chartSlots: 1, charts: ['forge', 'rise'], unlock: { sector: 5, text: 'Reach sector 5' }, color: '#c792ff' },
+    { id: 'wide', name: 'Wide Sky', text: '+1 Comet slot, but 1 less Cloud each night', cometSlots: 1, clouds: -1, unlock: { wins: 1, text: 'Chart a whole sky (win a run)' }, color: '#2fd3c8' }
   ];
 
   const CONFIG = {

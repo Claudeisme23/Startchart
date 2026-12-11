@@ -198,6 +198,9 @@
     FX.mood('calm');
     const saved = localStorage.getItem(SAVE);
     $('btnContinue').classList.toggle('hidden', !saved);
+    const dl = meta.daily, today = new Date().toISOString().slice(0, 10), yest = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    const streak = dl && (dl.last === today || dl.last === yest) ? dl.streak : 0;
+    $('btnDaily').innerHTML = `Daily Sky${streak ? ` <span class="streak">🔥${streak}</span>` : ''}${dl && dl.last === today ? ' ✓' : ''}`;
     $('bestLine').textContent = meta.runs ? `Best hand ${fmt(meta.best)}  ·  Furthest sector ${meta.bestSector}  ·  Skies charted ${meta.wins}` : '';
     const tc = $('titleCards'); tc.innerHTML = '';
     [[14, 'sun'], [13, 'nebula'], [7, 'star'], [12, 'moon'], [10, 'sun']].forEach(([r, s], i) => {
@@ -209,20 +212,30 @@
   const logo = 'STARCHART'; $('logo').innerHTML = [...logo].map((ch, i) => `<span style="animation-delay:${i * -0.18}s">${ch}</span>`).join('');
   function begin(seed, deck) { run = SC.newRun(seed, deck); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); }
   function deckPicker(seed) {
-    let pickD = meta.lastDeck || 'classic';
+    let pickD = meta.lastDeck && SC.deckUnlocked(meta.lastDeck, meta) ? meta.lastDeck : 'classic';
     sheet(`<h2>Choose a deck</h2><div class="deck-pick" id="deckPick"></div><div class="btns"><button class="btn blue big" id="dGo">Start run</button></div>`, s => {
       const box = s.querySelector('#deckPick');
       const paint = () => box.querySelectorAll('.dk').forEach(x => x.classList.toggle('picked', x.dataset.id === pickD));
       SC_DATA.DECKS.forEach(dk => {
-        const d = document.createElement('div'); d.className = 'dk'; d.dataset.id = dk.id;
-        d.innerHTML = `<div class="dk-back" style="--dc:${dk.color}"><span>✦</span></div><div><b>${dk.name}</b><br><span>${dk.text}</span></div>`;
-        d.onclick = () => { pickD = dk.id; paint(); sfx('select'); }; box.appendChild(d);
+        const open = SC.deckUnlocked(dk, meta);
+        const d = document.createElement('div'); d.className = 'dk' + (open ? '' : ' locked'); d.dataset.id = dk.id;
+        d.innerHTML = `<div class="dk-back" style="--dc:${open ? dk.color : '#555'}"><span>${open ? '✦' : '🔒'}</span></div><div><b>${dk.name}</b><br><span>${open ? dk.text : 'Locked · ' + dk.unlock.text}</span></div>`;
+        d.onclick = () => { if (!open) { sfx('deny'); return toast(dk.unlock.text + ' to unlock'); } pickD = dk.id; paint(); sfx('select'); }; box.appendChild(d);
       });
       paint();
       s.querySelector('#dGo').onclick = () => { meta.lastDeck = pickD; closeSheet(); begin(seed, pickD); };
     });
   }
   $('btnNew').onclick = () => deckPicker();
+  const dayKey = d => d.toISOString().slice(0, 10);
+  $('btnDaily').onclick = () => {
+    const today = new Date(), y = new Date(today.getTime() - 864e5);
+    const dl = meta.daily || { last: null, streak: 0, best: {} };
+    if (dl.last !== dayKey(today)) { dl.streak = dl.last === dayKey(y) ? dl.streak + 1 : 1; dl.last = dayKey(today); }
+    meta.daily = dl; saveMeta();
+    begin(SC.dailySeed(today), 'classic'); run.daily = dayKey(today); save();
+    toast(`Daily Sky · everyone gets this same sky today · streak ${dl.streak}`);
+  };
   $('btnContinue').onclick = () => { try { run = SC.migrate(JSON.parse(localStorage.getItem(SAVE))); route(); } catch (e) { localStorage.removeItem(SAVE); title(); } };
   $('btnHow').onclick = rules;
   $('btnSettings1').onclick = settings;
@@ -292,6 +305,8 @@
     $('target').textContent = fmt(run.target); $('score').textContent = fmt(run.score);
     $('sightings').textContent = run.sightings; $('clouds').textContent = run.clouds; $('dust').textContent = run.dust;
     $('deckCount').textContent = `${run.deck.length}/${run.cards.length} in deck`;
+    const f = Math.min(1, run.score / run.target); $('progFill').style.width = (f * 100) + '%'; $('progFill').classList.toggle('full', f >= 1);
+    $('progTxt').textContent = f >= 1 ? 'Charted!' : `${fmt(run.target - run.score)} to go`;
   }
   function drawHand(deal) {
     const box = $('hand'); box.innerHTML = '';
@@ -333,8 +348,9 @@
   }
   function updateReadout() {
     const p = sel.length ? SC.preview(run, sel) : null;
-    if (!p) { $('conName').innerHTML = '&nbsp;'; $('rLight').textContent = '0'; $('rGlow').textContent = '0'; }
-    else { const lv = run.levels[p.type] || 1; $('conName').innerHTML = SC.CON[p.type].name + `<span class="lvl">lvl.${lv}</span>`; const base = p.steps[0]; $('rLight').textContent = fmt(base.light); $('rGlow').textContent = num(base.glow); }
+    if (!p) { $('conName').innerHTML = busy ? '&nbsp;' : '<span class="tapnote">Tap up to ' + SC.maxPlay(run) + ' stars</span>'; $('rLight').textContent = '0'; $('rGlow').textContent = '0'; }
+    else { const lv = run.levels[p.type] || 1; const wins = run.score + p.total >= run.target;
+      $('conName').innerHTML = SC.CON[p.type].name + `<span class="lvl">lvl.${lv}</span><span class="proj${wins ? ' win' : ''}">= ${fmt(p.total)}${wins ? ' ✓' : ''}</span>`; const base = p.steps[0]; $('rLight').textContent = fmt(base.light); $('rGlow').textContent = num(base.glow); }
     $('btnPlay').disabled = sel.length < SC.minPlay(run) || busy; $('btnCloud').disabled = !sel.length || run.clouds <= 0 || busy;
   }
   function bump(el, v) { el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
@@ -347,6 +363,14 @@
       l.style.animationDelay = (i - 1) * 80 + 'ms'; svg.appendChild(l);
     }
   }
+  $('conName').onclick = () => { if (!busy) sheet(`<h2>Constellations</h2><p style="text-align:center">Stronger ones are lower. Score = Light × Glow.</p>${conTable()}`); };
+  $('btnHint').onclick = () => {
+    if (busy || !run || run.phase !== 'play') return;
+    const b = SC.bestPlay(run); if (!b) return;
+    sel = b.ids.slice(); sfx('select'); buzz(10); drawHand(); updateReadout();
+    const need = run.target - run.score;
+    if (b.total * run.sightings < need && run.clouds > 0) toast(`Best now: ${SC.CON[b.type].name}. Tip: use a Cloud on your low stars to dig for better.`);
+  };
   $('btnPlay').onclick = async () => {
     if (busy || sel.length < SC.minPlay(run) || (tutLock && tutLock !== 'play')) return; busy = true; updateReadout();
     if (tutLock === 'play') $('coach').classList.add('hidden');
@@ -394,6 +418,8 @@
     const big = res.total >= run.target * 0.5 || before + res.total >= run.target;
     if (big) { $('handinfo').classList.add('fire'); FX.surge(1200); FX.shake(undefined, 7); const [bx, by] = centerOf(brd); FX.burst(bx, by, '#ffb000', 22); }
     sfx('total', big); buzz(big ? 60 : 30);
+    { const r = res.total / run.target; const w = r >= 1 ? 'STELLAR!' : r >= 0.6 ? 'Brilliant!' : r >= 0.33 ? 'Great!' : r >= 0.2 ? 'Nice!' : '';
+      if (w) { const bb = brd.getBoundingClientRect(); FX.floatText(bb.left + bb.width / 2, bb.top - 10, w, r >= 0.6 ? 'x' : 'l'); } }
     await wait(300);
     const t0 = performance.now(); const dur = 520;
     await new Promise(done => { (function tick(now) { const k = Math.min(1, (now - t0) / dur); $('score').textContent = fmt(before + res.total * k); k < 1 ? requestAnimationFrame(tick) : done(); })(t0); });
@@ -520,17 +546,27 @@
   // ---------- end ----------
   function endScreen() {
     const won = run.phase === 'won';
+    const before = SC_DATA.DECKS.filter(dk => SC.deckUnlocked(dk, meta)).map(dk => dk.id);
     if (won) meta.wins++;
+    const newBest = run.sector + 1 > meta.bestSector;
     meta.bestSector = Math.max(meta.bestSector, run.sector + 1); saveMeta();
+    const fresh = SC_DATA.DECKS.filter(dk => SC.deckUnlocked(dk, meta) && !before.includes(dk.id));
+    const next = SC_DATA.DECKS.find(dk => !SC.deckUnlocked(dk, meta));
+    $('endUnlock').innerHTML = fresh.length ? `<b>New deck unlocked: ${fresh.map(d => d.name).join(', ')}!</b>` : next ? `Next unlock: <b>${next.name}</b> · ${next.unlock.text}` : '';
+    if (fresh.length) setTimeout(() => { sfx('chart'); FX.surge(1200); }, 600);
+    lastRun = { seed: run.seed, deck: run.deckType };
     FX.mood(won ? 'win' : 'eclipse'); sfx(won ? 'win' : 'lose');
     $('endGlyph').textContent = won ? '✦' : '☾' + VS;
-    $('endTitle').textContent = won ? 'Sky Charted!' : 'Game Over';
-    $('endSub').textContent = won ? 'Every Eclipse cleared. Try a new seed.' : `${fmt(run.score)} of ${fmt(run.target)} · Sector ${run.sector + 1}, ${CONFIG.nightNames[run.night]}`;
+    const short = run.target - run.score, close = !won && short <= run.target * 0.25;
+    $('endTitle').textContent = won ? 'Sky Charted!' : close ? 'So close!' : 'Game Over';
+    $('endSub').textContent = won ? 'Every Eclipse cleared. Try a harder deck.' : `Only ${fmt(short)} short · Sector ${run.sector + 1}, ${CONFIG.nightNames[run.night]}${newBest ? ' · New record!' : ''}`;
     $('endStats').innerHTML = [['Best hand', fmt(run.stats.best)], ['Top constellation', run.stats.bestType ? SC.CON[run.stats.bestType].name : '—'], ['Hands sighted', run.stats.hands], ['Seed', run.seed]].map(([k, v]) => `<div><span class="lbl">${k}</span><b>${v}</b></div>`).join('');
     localStorage.removeItem(SAVE);
     show('end');
   }
-  $('btnAgain').onclick = () => begin();
+  let lastRun = null;
+  $('btnAgain').onclick = () => deckPicker();
+  $('btnRetry').onclick = () => lastRun && begin(lastRun.seed, lastRun.deck);
   $('btnHome').onclick = () => { run = null; title(); };
 
   window.handleBack = () => {

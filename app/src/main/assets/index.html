@@ -19,6 +19,7 @@
     <div class="menu">
       <button id="btnContinue" class="btn blue hidden">Continue</button>
       <button id="btnNew" class="btn blue big">Play</button>
+      <button id="btnDaily" class="btn orange">Daily Sky</button>
       <div class="menu-row">
         <button id="btnSeed" class="btn orange">Seed</button>
         <button id="btnHow" class="btn green">Rules</button>
@@ -48,7 +49,7 @@
         <div class="badge" id="nightBadge">✦</div>
         <div class="blind-txt"><div class="blind-name" id="nightName">Dusk</div><div class="lbl">Score at least</div><div class="target" id="target">300</div><div class="eclipse-note hidden" id="eclipseNote"></div></div>
       </div>
-      <div class="panel round"><div class="lbl">Round score</div><div class="round-score" id="score">0</div></div>
+      <div class="panel round"><div class="lbl">Round score</div><div class="round-score" id="score">0</div><div class="prog"><i id="progFill"></i></div><div class="prog-txt" id="progTxt"></div></div>
     </div>
     <div class="panel handinfo" id="handinfo">
       <div class="con-name" id="conName">&nbsp;</div>
@@ -66,7 +67,7 @@
     <div class="deck-count" id="deckCount"></div>
     <div class="controls">
       <button class="btn blue" id="btnPlay">Sight</button>
-      <div class="sorts"><div class="lbl">Sort</div><div class="sort-btns"><button class="btn orange tiny" id="sortRank">Rank</button><button class="btn orange tiny" id="sortSuit">Suit</button></div></div>
+      <div class="sorts"><div class="lbl">Sort</div><div class="sort-btns"><button class="btn orange tiny" id="sortRank">Rank</button><button class="btn orange tiny" id="sortSuit">Suit</button><button class="btn green tiny" id="btnHint">Hint</button></div></div>
       <button class="btn red" id="btnCloud">Cloud</button>
     </div>
   </section>
@@ -99,7 +100,9 @@
       <h2 id="endTitle">The sky goes dark</h2>
       <p id="endSub"></p>
       <div class="end-stats" id="endStats"></div>
+      <div class="end-unlock" id="endUnlock"></div>
       <button class="btn blue big" id="btnAgain">New Run</button>
+      <button class="btn orange" id="btnRetry">Retry this seed</button>
       <button class="btn grey" id="btnHome">Main Menu</button>
     </div>
   </section>
