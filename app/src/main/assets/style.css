@@ -1,4 +1,5 @@
 @font-face{font-family:Pix;src:url(fonts/PixelifySans.ttf) format('truetype');font-weight:400 700;font-display:block}
+@font-face{font-family:Pix;src:url(fonts/PressStart2P.ttf) format('truetype');font-weight:400 700;font-display:block;unicode-range:U+0030-0039;size-adjust:78%;ascent-override:95%}
 :root{
   --ink:#fff; --mute:#b9c3d6; --panel:#2a3646; --panel2:#1d2733; --edge:#0f151d; --rim:#4a5a70;
   --blue:#0093ff; --blue-d:#0062ad; --red:#fe5f55; --red-d:#a9322b; --orange:#ff9a00; --orange-d:#b66d00;
@@ -335,3 +336,7 @@ td.gold,th.gold{color:var(--gold)}
 .credit{position:fixed;z-index:1;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:1px;color:#ffffff80;text-shadow:0 1px 0 #000;pointer-events:none}
 .credit b{color:#ffd36ecc;font-weight:700}
 #title{position:relative}
+
+/* v0.12 legible numbers */
+.card .c{font-size:calc(var(--cw)*.24);font-weight:700;letter-spacing:-2px;line-height:1;text-shadow:0 0 1px #f6efdc}
+.card .c{z-index:3;background:#f6efdc;border-radius:2px;padding:1px 1px 0;letter-spacing:-3px}
