@@ -155,6 +155,8 @@
       <div class="btns"><button class="btn orange" id="tTut">Replay tutorial</button></div>`, s => {
       s.querySelector('#tSfx').onclick = () => { SFX.setSfx(!SFX.sfx); settings(); };
       s.querySelector('#tMus').onclick = () => { SFX.setMusic(!SFX.music); settings(); };
+      { const b = document.createElement('button'); b.className = 'btn orange'; b.textContent = 'Replay intro'; b.style.cssText = 'display:block;margin:10px auto 0';
+        b.onclick = () => { closeSheet(); INTRO.play({ full: true }); }; (s.querySelector('#tMus').closest('.toggle') || s).after(b); }
       s.querySelector('#tTut').onclick = () => { meta.tut = {}; saveMeta(); closeSheet(); toast('Tutorial on for your next run'); };
     });
   }
@@ -579,4 +581,6 @@
   };
   window.__sc = { get run() { return run; }, meta, cardEl };
   sizeCards(); title();
+  { const q = new URLSearchParams(location.search).get('intro');
+    if (q !== '0' && (!navigator.webdriver || q)) window.INTRO && INTRO.play({ full: q === 'full' }); }
 })();

@@ -45,7 +45,10 @@
     win() { [0, 4, 7, 12, 16, 19, 24].forEach((s, i) => tone({ f: N(60 + s), type: 'square', dur: 0.18, vol: 0.13, at: i * 0.08 })); },
     lose() { [12, 7, 3, 0].forEach((s, i) => tone({ f: N(55 + s), type: 'triangle', dur: 0.35, vol: 0.16, at: i * 0.18 })); },
     chart() { [0, 7, 12, 19, 24].forEach((x, i) => tone({ f: N(72 + x), type: 'triangle', dur: 0.3, vol: 0.12, at: i * 0.05 })); noise({ dur: 0.3, vol: 0.06, hp: 6000 }); },
-    eclipse() { tone({ f: 80, f2: 40, type: 'sawtooth', dur: 1.2, vol: 0.2, q: 600 }); }
+    eclipse() { tone({ f: 80, f2: 40, type: 'sawtooth', dur: 1.2, vol: 0.2, q: 600 }); },
+    whoosh() { noise({ dur: 1.6, vol: 0.12, hp: 300 }); tone({ f: 110, f2: 55, type: 'sawtooth', dur: 1.8, vol: 0.1, q: 500 }); },
+    beam() { tone({ f: 220, f2: 880, type: 'sawtooth', dur: 0.9, vol: 0.12, q: 2500 }); tone({ f: N(64), type: 'triangle', dur: 1.2, vol: 0.08, at: 0.2 }); },
+    boom() { tone({ f: 90, f2: 30, type: 'sine', dur: 0.9, vol: 0.4 }); noise({ dur: 0.5, vol: 0.18, hp: 200 }); [0, 7, 12, 16, 19].forEach((x, i) => tone({ f: N(60 + x), type: 'square', dur: 0.9, vol: 0.07, at: 0.05 + i * 0.03 })); }
   };
   // ---- Music: slow cosmic lounge loop, 4 chords, pad + arpeggio + soft kick ----
   const BPM = 84, BEAT = 60 / BPM;

@@ -315,3 +315,9 @@ td.gold,th.gold{color:var(--gold)}
 .card .pips i.sp{width:calc(var(--cw)*.155);height:calc(var(--cw)*.155)}
 .card .c{font-size:calc(var(--cw)*.18)}.card .tl{left:2px;top:3px}.card .br{right:2px;bottom:3px}
 .card .c i.sp{width:calc(var(--cw)*.13);height:calc(var(--cw)*.13)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;background:#0a0720;touch-action:none}
+#intro canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.intro-skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:100%;text-align:center;font-family:Pix,monospace;font-size:13px;color:#ffffff66;pointer-events:none;animation:blinkskip 1.4s steps(2) infinite}
+@keyframes blinkskip{50%{opacity:.35}}
