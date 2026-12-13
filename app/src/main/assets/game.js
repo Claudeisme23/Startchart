@@ -84,7 +84,7 @@
   }
   function chartEl(id, onTap) {
     const ch = SC.CHART[id]; const el = document.createElement('div'); el.className = 'chart'; el.dataset.id = id;
-    el.innerHTML = `<span class="g">${(CGLYPH[id] || '✦') + VS}</span><span class="nm">${ch.name.replace('The ', '')}</span>`;
+    el.innerHTML = `<span class="g">${(CGLYPH[id] || '✦') + VS}</span><span class="nm">${ch.name.replace(/^(The |Le |La |Les |L')/, '')}</span>`;
     if (onTap) el.onclick = () => onTap(id); return el;
   }
   function chartRow(box) {
@@ -146,6 +146,7 @@
     return `<table><tr><th>Constellation</th><th><span class="chipL">Light</span> × <span class="chipG">Glow</span></th><th>Lv</th></tr>${CONSTELLATIONS.slice().reverse().map(c => { const l = lv[c.id] || 1; return `<tr><td>${c.name}<br><small style="color:var(--mute)">${c.desc}</small></td><td><span class="chipL">${c.light + (l - 1) * c.perLevel[0]}</span> × <span class="chipG">${c.glow + (l - 1) * c.perLevel[1]}</span></td><td>${l}</td></tr>`; }).join('')}</table>`;
   }
   function rules() {
+    if (LANG.fr) return sheet(RULES_FR + conTable());
     sheet(`<h2>Rules</h2>
       <p>Each night you hold 8 stars. Pick up to 5 and tap <b>Sight</b> to play a constellation. Its score is <span class="chipL">Light</span> × <span class="chipG">Glow</span>. Every scoring star adds its own Light.</p>
       <p>Hit the target before your 4 Sightings run out. <b>Cloud</b> swaps up to 5 stars for new ones.</p>
@@ -163,6 +164,8 @@
       s.querySelector('#tMus').onclick = () => { SFX.setMusic(!SFX.music); settings(); };
       { const b = document.createElement('button'); b.className = 'btn orange'; b.textContent = 'Replay intro'; b.style.cssText = 'display:block;margin:10px auto 0';
         b.onclick = () => { closeSheet(); CAMFLIX.play(() => INTRO.play({ full: true })); }; (s.querySelector('#tMus').closest('.toggle') || s).after(b); }
+      { const d = document.createElement('div'); d.className = 'toggle'; d.innerHTML = `Language <span class="lang-btns"><button class="btn tiny ${LANG.fr ? 'grey' : 'green'}" id="lEn">EN</button><button class="btn tiny ${LANG.fr ? 'green' : 'grey'}" id="lFr">FR</button></span>`;
+        s.querySelector('#tMus').closest('.toggle').after(d); d.querySelector('#lEn').onclick = () => LANG.set('en'); d.querySelector('#lFr').onclick = () => LANG.set('fr'); }
       s.querySelector('#tTut').onclick = () => { meta.tut = {}; saveMeta(); closeSheet(); toast('Tutorial on for your next run'); };
     });
   }
@@ -172,7 +175,7 @@
       s.querySelector('#mRules').onclick = rules;
       s.querySelector('#mSet').onclick = settings;
       s.querySelector('#mTitle').onclick = () => { closeSheet(); title(); };
-      s.querySelector('#mQuit').onclick = () => { if (confirm('Abandon this run?')) { localStorage.removeItem(SAVE); run = null; closeSheet(); title(); } };
+      s.querySelector('#mQuit').onclick = () => { if (confirm(TR('Abandon this run?'))) { localStorage.removeItem(SAVE); run = null; closeSheet(); title(); } };
     });
   }
   ['btnMenu1', 'btnMenu2'].forEach(id => $(id).onclick = menu);
@@ -192,7 +195,7 @@
         if (r.top + r.height / 2 > innerHeight / 2) { cb.style.top = Math.max(10, r.top - p - cb.offsetHeight - 14) + 'px'; cb.style.bottom = ''; }
         else { cb.style.top = Math.min(innerHeight - cb.offsetHeight - 10, r.bottom + p + 14) + 'px'; cb.style.bottom = ''; }
       };
-      $('coachText').innerHTML = st.text;
+      $('coachText').innerHTML = L(st.text);
       $('coachNext').classList.toggle('hidden', !!st.wait);
       place(); requestAnimationFrame(place);
       tutLock = st.lock || null;

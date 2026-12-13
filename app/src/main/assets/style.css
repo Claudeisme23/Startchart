@@ -387,3 +387,20 @@ body{width:var(--vw,100vw)}
 #btnEndless{width:100%;margin-bottom:6px}
 .card.drag{filter:drop-shadow(0 10px 8px #000a);cursor:grabbing}
 #hand .card{touch-action:none}
+
+/* v0.15 languages: text shrinks to fit, boxes keep their size, never an ellipsis */
+.fit1{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.lang-btns{display:inline-flex;gap:4px}
+.comet .nm,.chart .nm{overflow:hidden;max-width:100%;word-break:normal;overflow-wrap:normal;hyphens:manual}
+.comet .nm,.chart .nm{white-space:normal}
+.packs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pack-offer,.telescope,.shop-bottom>*{min-width:0}
+.telescope .t-txt,.pack-offer .t-txt,.offer .desc{min-width:0;overflow-wrap:normal;word-break:keep-all}
+.telescope .btn,.pack-offer .btn,.telescope .pack,.pack-offer .pack{flex:none}
+b.fit1,.lbl.fit1,h2.fit1{display:block;max-width:100%}
+b.fit1+br{display:none}
+.t-txt{overflow:hidden}
+
+.telescope .t-txt b,.pack-offer .t-txt b{display:block;max-width:100%}
+.telescope .t-txt b+br,.pack-offer .t-txt b+br{display:none}
+@media (max-height:700px){#instrument small,#instrument small+br{display:none}}
