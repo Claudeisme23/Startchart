@@ -641,5 +641,25 @@
   window.__sc = { get run() { return run; }, meta, cardEl };
   sizeCards(); title();
   { const q = new URLSearchParams(location.search).get('intro');
-    if (q !== '0' && (!navigator.webdriver || q)) { const go = () => window.INTRO && INTRO.play({ full: q === 'full' }); window.CAMFLIX ? CAMFLIX.play(go) : go(); } }
+    let skip = false; try { skip = sessionStorage.getItem('sc.skipIntro') === '1'; sessionStorage.removeItem('sc.skipIntro'); } catch (e) {}
+    const ask = () => { let has = true; try { has = !!localStorage.getItem('starchart.lang'); } catch (e) {} if (!has || q === 'lang') langPicker(); };
+    if (skip) {}
+    else if (q !== '0' && (!navigator.webdriver || q)) { const go = () => window.INTRO ? INTRO.play({ full: q === 'full', onDone: ask }) : ask(); window.CAMFLIX ? CAMFLIX.play(go) : go(); } }
+  // First launch: choose a language right after the intro.
+  function langPicker() {
+    const cur = LANG.code === 'fr' ? 'fr' : 'en';
+    const w = document.createElement('div'); w.id = 'langPick';
+    w.innerHTML = `<div class="lp-box panel"><div class="lp-glyph">✦</div><h2 class="lp-t">Language · Langue</h2>
+      <button class="btn big ${cur === 'en' ? 'blue' : 'grey'}" data-l="en">English</button>
+      <button class="btn big ${cur === 'fr' ? 'blue' : 'grey'}" data-l="fr">Français</button>
+      <p class="lp-note">You can change it later in Settings<br>Modifiable plus tard dans Réglages</p></div>`;
+    document.body.appendChild(w);
+    w.querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
+      const l = b.dataset.l; sfx('select');
+      try { localStorage.setItem('starchart.lang', l); } catch (e) {}
+      if (l === cur) { w.classList.add('out'); setTimeout(() => w.remove(), 300); }
+      else { try { sessionStorage.setItem('sc.skipIntro', '1'); } catch (e) {} location.reload(); }
+    });
+  }
+  window.__sc.langPicker = langPicker;
 })();
