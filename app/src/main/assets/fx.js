@@ -57,7 +57,7 @@
   }
   requestAnimationFrame(frame);
   window.FX = {
-    mood(name) { target = palettes[name] || palettes.calm; },
+    mood(name) { target = palettes[name] || palettes[{ map: 'calm', dusk2: 'midnight', endless: 'eclipse' }[name]] || palettes.calm; },
     surge(ms = 900) { tSpeed = 6; clearTimeout(FX._s); FX._s = setTimeout(() => tSpeed = 1, ms); },
     shake(el = document.getElementById('app'), power = 6) {
       el.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${power}px,${-power / 2}px)` }, { transform: `translate(${-power}px,${power / 2}px)` }, { transform: `translate(${power / 2}px,${power}px)` }, { transform: 'translate(0,0)' }], { duration: 260, easing: 'steps(5)' });

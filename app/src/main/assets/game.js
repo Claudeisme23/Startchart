@@ -17,7 +17,31 @@
   const sfx = (n, a) => window.SFX && SFX.play(n, a);
   if (window.FX && FX.mood) { const m0 = FX.mood.bind(FX); FX.mood = n => { m0(n); window.SFX && SFX.track && SFX.track(n); }; }
   const buzz = ms => { try { window.SCNative && SCNative.vibrate(ms); } catch (e) {} };
-  const save = () => { if (run && run.phase !== 'won' && run.phase !== 'lost') localStorage.setItem(SAVE, JSON.stringify(run)); else localStorage.removeItem(SAVE); };
+  const save = () => { noteRun(); if (run && run.phase !== 'won' && run.phase !== 'lost') localStorage.setItem(SAVE, JSON.stringify(run)); else localStorage.removeItem(SAVE); };
+  // Collection + achievements: every save folds what this run has seen into meta.
+  meta.seen = Object.assign({ comets: {}, charts: {}, eclipses: {} }, meta.seen || {}); meta.ach = meta.ach || {};
+  function noteRun() {
+    if (!run) return;
+    const S = meta.seen; let ch = false;
+    const add = (box, id) => { if (id && !box[id]) { box[id] = 1; ch = true; } };
+    (run.comets || []).forEach(id => add(S.comets, id)); (run.charts || []).forEach(id => add(S.charts, id)); if (run.lastChart) add(S.charts, run.lastChart);
+    if (run.phase === 'play') add(S.eclipses, SC.currentEclipse(run));
+    if (run.dust > (meta.maxDust || 0)) { meta.maxDust = run.dust; ch = true; }
+    meta.typesPlayed = meta.typesPlayed || {}; for (const t of Object.keys(run.typeCount || {})) if (!meta.typesPlayed[t]) { meta.typesPlayed[t] = 1; ch = true; }
+    const sk = (run.stats && run.stats.skips) || 0; if (sk > (meta.maxSkips || 0)) { meta.maxSkips = sk; ch = true; }
+    if (ch) { saveMeta(); checkAch(); }
+  }
+  function checkAch() {
+    const fresh = SC.newAchievements(meta); if (!fresh.length) return;
+    fresh.forEach(id => { meta.ach[id] = Date.now(); }); saveMeta();
+    const A = SC_DATA.ACHIEVEMENTS.find(a => a.id === fresh[0]);
+    setTimeout(() => { sfx('chart'); buzz(30); achToast(A.name + (fresh.length > 1 ? ` +${fresh.length - 1}` : '')); }, 400);
+  }
+  function banner(text) { const b = document.createElement('div'); b.className = 'banner'; b.textContent = text; document.body.appendChild(b); FX.shake(undefined, 8); buzz(50); setTimeout(() => b.remove(), 1700); }
+  function achToast(name) {
+    const t = document.createElement('div'); t.className = 'ach-toast'; t.innerHTML = `<span>🏆${VS}</span><div><small>Achievement</small><b>${name}</b></div>`;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+  }
   const saveMeta = () => localStorage.setItem(META, JSON.stringify(meta));
   const fmt = n => (n >= 1e12 ? (n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e7 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n).toLocaleString('en-US'));
   const num = g => (Math.round(g * 100) / 100).toString();
@@ -214,6 +238,8 @@
     const dl = meta.daily, today = new Date().toISOString().slice(0, 10), yest = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
     const streak = dl && (dl.last === today || dl.last === yest) ? dl.streak : 0;
     $('btnDaily').innerHTML = `Daily Sky${streak ? ` <span class="streak">🔥${streak}</span>` : ''}${dl && dl.last === today ? ' ✓' : ''}`;
+    checkAch();
+    $('btnCol').innerHTML = `Collection <small>${Object.keys(meta.ach || {}).length}🏆${VS}</small>`;
     $('bestLine').textContent = meta.runs ? `Best hand ${fmt(meta.best)}  ·  Furthest sector ${meta.bestSector}  ·  Skies charted ${meta.wins}` : '';
     const tc = $('titleCards'); tc.innerHTML = '';
     [[14, 'sun'], [13, 'nebula'], [7, 'star'], [12, 'moon'], [10, 'sun']].forEach(([r, s], i) => {
@@ -223,7 +249,32 @@
     show('title');
   }
   const logo = 'STARCHART'; $('logo').innerHTML = [...logo].map((ch, i) => `<span style="animation-delay:${i * -0.18}s">${ch}</span>`).join('');
-  function begin(seed, deck, opts = {}) { run = SC.newRun(seed, deck, opts); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); }
+  function begin(seed, deck, opts = {}) { run = SC.newRun(seed, deck, opts); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); if (run.chal) toast(SC.CHAL[run.chal].name + ': ' + SC.CHAL[run.chal].text); }
+  function challenges() {
+    const open = SC.chalUnlocked(null, meta), won = meta.chalWins || {};
+    sheet(`<h2>Challenges</h2><p style="text-align:center;font-size:13px">${open ? 'Fixed rules, one goal: chart the sky.' : 'Play 3 runs to unlock Challenges'}</p><div class="deck-pick" id="chalList"></div>`, sh => {
+      const box = sh.querySelector('#chalList');
+      SC_DATA.CHALLENGES.forEach(c => {
+        const d = document.createElement('div'); d.className = 'dk' + (open ? '' : ' locked');
+        d.innerHTML = `<div class="dk-back" style="--dc:${won[c.id] ? '#3dd68c' : open ? '#ff8a3d' : '#555'}"><span>${open ? c.g + VS : '🔒'}</span></div><div><b>${c.name}${won[c.id] ? ' ✓' : ''}</b><br><span>${c.text}</span></div>`;
+        d.onclick = () => { if (!open) { sfx('deny'); return toast('Play 3 runs to unlock Challenges'); } sfx('select'); closeSheet(); begin(null, 'classic', { hero: 'astra', chal: c.id }); };
+        box.appendChild(d);
+      });
+    });
+  }
+  function collection(tab = 'comets') {
+    const D = SC_DATA, S = meta.seen, A = meta.ach || {};
+    const tabs = [['comets', 'Comets', D.COMETS.length, Object.keys(S.comets).length], ['charts', 'Cards', D.CHARTS.length, Object.keys(S.charts).length], ['eclipses', 'Eclipses', D.ECLIPSES.length, Object.keys(S.eclipses).length], ['ach', 'Trophies', D.ACHIEVEMENTS.length, Object.keys(A).length]];
+    sheet(`<h2>Collection</h2><div class="col-tabs">${tabs.map(([id, n, tot, got]) => `<button class="btn tiny ${id === tab ? 'blue' : 'grey'}" data-tab="${id}">${n}<br><small>${got}/${tot}</small></button>`).join('')}</div><div class="col-grid ${tab}" id="colGrid"></div>`, sh => {
+      sh.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { sfx('select'); collection(b.dataset.tab); });
+      const g = sh.querySelector('#colGrid');
+      if (tab === 'comets') D.COMETS.forEach(c => { if (S.comets[c.id]) g.appendChild(cometEl(c.id, () => sheet(`<h2>${c.name}</h2><p style="text-align:center">${c.text}</p>`, s2 => s2.querySelector('[data-close]').onclick = () => collection('comets')), false, null)); else g.insertAdjacentHTML('beforeend', `<div class="comet unknown r${c.rarity}"><span class="g">?</span></div>`); });
+      else if (tab === 'charts') D.CHARTS.forEach(c => { if (S.charts[c.id]) g.appendChild(chartEl(c.id, () => sheet(`<h2>${c.name}</h2><p style="text-align:center">${c.text}</p>`, s2 => s2.querySelector('[data-close]').onclick = () => collection('charts')))); else g.insertAdjacentHTML('beforeend', `<div class="chart unknown${c.kind ? ' k-' + c.kind : ''}"><span class="g">?</span></div>`); });
+      else if (tab === 'eclipses') D.ECLIPSES.forEach(e => g.insertAdjacentHTML('beforeend', S.eclipses[e.id] ? `<div class="col-row"><b>◉ ${e.name}</b><span>${e.text}</span></div>` : `<div class="col-row unknown"><b>◉ ???</b><span>Not faced yet</span></div>`));
+      else D.ACHIEVEMENTS.forEach(a => g.insertAdjacentHTML('beforeend', `<div class="col-row${A[a.id] ? ' got' : ' unknown'}"><b>${A[a.id] ? '🏆' : '🔒'}${VS} ${a.name}</b><span>${a.text}</span></div>`));
+    });
+  }
+  $('btnChal').onclick = challenges; $('btnCol').onclick = () => collection();
   function deckPicker(seed) {
     let pickD = meta.lastDeck && SC.deckUnlocked(meta.lastDeck, meta) ? meta.lastDeck : 'classic';
     const H = SC_DATA.HEROES, ST = SC_DATA.STAKES, maxStake = Math.min(ST.length - 1, meta.stakeMax || 0);
@@ -283,7 +334,7 @@
 
   // ---------- night select ----------
   function mapScreen() {
-    FX.mood('calm');
+    FX.mood('map');
     $('mapDust').textContent = run.dust; $('mapSeed').textContent = run.seed; $('mapSector').textContent = (run.sector + 1) + (run.endless ? ' ∞' : ''); $('mapSector').nextElementSibling.style.display = run.endless ? 'none' : '';
     const box = $('nights'); box.innerHTML = '';
     for (let n = 0; n < CONFIG.nightsPerSector; n++) {
@@ -327,7 +378,7 @@
   }
   function playScreen(deal) {
     const e = SC.currentEclipse(run) && SC.ECL[SC.currentEclipse(run)];
-    FX.mood(e ? 'eclipse' : run.night === 1 ? 'midnight' : 'calm');
+    FX.mood(e ? 'eclipse' : run.endless ? 'endless' : run.night === 1 ? 'midnight' : run.sector % 2 ? 'dusk2' : 'calm');
     const ns = NIGHT_STYLE[run.night];
     $('nightName').textContent = `${CONFIG.nightNames[run.night]}  ${run.sector + 1}${run.endless ? ' ∞' : '/8'}`;
     $('nightBadge').style.background = ns.c; $('nightBadge').textContent = ns.g + VS;
@@ -476,6 +527,7 @@
     await wait(300);
     const t0 = performance.now(); const dur = 520;
     await new Promise(done => { (function tick(now) { const k = Math.min(1, (now - t0) / dur); $('score').textContent = fmt(before + res.total * k); k < 1 ? requestAnimationFrame(tick) : done(); })(t0); });
+    $('score').closest('.round').classList.toggle('hot', run.score >= run.target * 0.75 && run.score < run.target);
     await wait(500); pop.remove(); $('handinfo').classList.remove('fire');
     if (res.total > meta.best) { meta.best = res.total; saveMeta(); }
     busy = false;
@@ -513,6 +565,8 @@
     meta.bestSector = Math.max(meta.bestSector, run.sector + 1); saveMeta();
     const r = run.reward || { base: 0, sightings: 0, comets: 0, total: 0 };
     hud(); sfx('win'); FX.mood('win'); FX.surge(1500);
+    if (SC.currentEclipse(run)) banner('Eclipse cleared!');
+    { const [x, y] = centerOf($('score')); for (let i = 0; i < 3; i++) setTimeout(() => FX.burst(x + (i - 1) * 60, y, ['#ffc53d', '#7ad7ff', '#ff8a3d'][i], 18), i * 140); }
     sheet(`<h2>${CONFIG.nightNames[run.night]} charted!</h2><p style="text-align:center">Scored <b>${fmt(run.score)}</b> of ${fmt(run.target)}</p>
       <table><tr><td>Night reward</td><td class="gold">+${r.base} ✺</td></tr><tr><td>${run.sightings} Sightings left</td><td class="gold">+${r.sightings} ✺</td></tr>${r.comets ? `<tr><td>Comets</td><td class="gold">+${r.comets} ✺</td></tr>` : ''}${r.gilded ? `<tr><td>Gilded stars held</td><td class="gold">+${r.gilded} ✺</td></tr>` : ''}${r.interest ? `<tr><td>Interest</td><td class="gold">+${r.interest} ✺</td></tr>` : ''}${(r.leveled || []).map(t => `<tr><td>Chart Seal</td><td>${SC.CON[t].name} +1 lvl</td></tr>`).join('')}${r.chart ? `<tr><td>Astrologer</td><td>${SC.CHART[r.chart].name}</td></tr>` : ''}<tr><th>Cash out</th><th class="gold">+${r.total} ✺</th></tr></table>
       <div class="btns"><button class="btn orange big" id="toShop">Cash Out</button></div>`, s => {
@@ -532,7 +586,7 @@
       d.insertAdjacentHTML('beforeend', `<div class="desc">${c.text}${ed ? `<br><b class="ed-name">${EDITIONS[ed].name}</b>` : ''}</div><button class="btn blue">Buy ✺${cost}</button>`);
       const b = d.querySelector('button'); b.disabled = run.dust < cost || (ed !== 'void' && SC.usedSlots(run) >= SC.cometSlots(run));
       b.onclick = () => { try { SC.buyComet(run, id); sfx('buy'); buzz(20); const [x, y] = centerOf(b); FX.burst(x, y, '#ffc53d'); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } };
-      box.appendChild(d);
+      d.style.animationDelay = (box.children.length * 70) + 'ms'; d.classList.add('enter'); box.appendChild(d);
     });
     const pk = $('packs'); pk.innerHTML = '';
     s.packs.forEach((p, i) => {
@@ -606,6 +660,7 @@
   function endScreen() {
     const won = run.phase === 'won';
     const before = SC_DATA.DECKS.filter(dk => SC.deckUnlocked(dk, meta)).map(dk => dk.id);
+    if (won && !run.endless) { meta.deckWins = meta.deckWins || {}; meta.deckWins[run.deckType] = 1; if (run.hero) { meta.heroWins = meta.heroWins || {}; meta.heroWins[run.hero] = 1; } if (run.chal) { meta.chalWins = meta.chalWins || {}; meta.chalWins[run.chal] = 1; } }
     if (won && !run.endless) { meta.wins++; if ((run.stake || 0) >= (meta.stakeMax || 0) && (meta.stakeMax || 0) < SC_DATA.STAKES.length - 1) { meta.stakeMax = (run.stake || 0) + 1; meta.newStake = 1; } }
     if (run.endless) meta.bestEndless = Math.max(meta.bestEndless || 0, run.sector + 1);
     const newBest = run.sector + 1 > meta.bestSector;
@@ -626,6 +681,7 @@
     $('endSub').textContent = won ? 'Every Eclipse cleared. Keep going in Endless, or try a harder sky.' : `Only ${fmt(short)} short · Sector ${run.sector + 1}, ${CONFIG.nightNames[run.night]}${newBest ? ' · New record!' : ''}`;
     $('endStats').innerHTML = [['Best hand', fmt(run.stats.best)], ['Top constellation', run.stats.bestType ? SC.CON[run.stats.bestType].name : '—'], ['Hands sighted', run.stats.hands], ['Seed', run.seed]].map(([k, v]) => `<div><span class="lbl">${k}</span><b>${v}</b></div>`).join('');
     localStorage.removeItem(SAVE);
+    checkAch();
     show('end');
   }
   let lastRun = null;

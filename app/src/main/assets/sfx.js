@@ -59,9 +59,32 @@
     midnight: { ch: [[52, 55, 59, 62], [48, 52, 55, 59], [50, 53, 57, 60], [47, 50, 54, 57]], arp: [0, 2, 1, 3, 0, 2, 3, 2], cut: 700, kick: true },
     shop: { ch: [[60, 64, 67, 71], [57, 60, 64, 67], [65, 69, 72, 76], [67, 71, 74, 77]], arp: [0, 2, 3, 2, 1, 2, 3, 1], cut: 1400, kick: false, wave: 'square' },
     eclipse: { ch: [[50, 53, 57, 60], [46, 50, 53, 57], [49, 52, 56, 59], [50, 53, 56, 60]], arp: [0, 1, 0, 2, 0, 3, 2, 1], cut: 600, kick: true, dbl: true },
-    win: { ch: [[60, 64, 67, 72], [65, 69, 72, 77], [67, 71, 74, 79], [60, 64, 67, 72]], arp: [0, 1, 2, 3, 3, 2, 1, 0], cut: 1800, kick: true, wave: 'square' }
+    win: { ch: [[60, 64, 67, 72], [65, 69, 72, 77], [67, 71, 74, 79], [60, 64, 67, 72]], arp: [0, 1, 2, 3, 3, 2, 1, 0], cut: 1800, kick: true, wave: 'square', lead: [3, -1, 2, 1, 0, -1, 2, 3] },
+    map: { ch: [[55, 59, 62, 66], [52, 55, 59, 62], [57, 60, 64, 67], [54, 57, 61, 64]], arp: [0, 3, 1, 2, 0, 3, 2, 1], cut: 1100, kick: false, lead: [2, -1, -1, 1, 3, -1, 2, -1] },
+    dusk2: { ch: [[50, 54, 57, 61], [55, 59, 62, 66], [52, 55, 59, 62], [57, 61, 64, 67]], arp: [0, 1, 2, 3, 1, 2, 3, 2], cut: 1000, kick: true, lead: [0, -1, 2, -1, 3, 2, 1, -1] },
+    endless: { ch: [[45, 48, 52, 55], [41, 45, 48, 52], [43, 47, 50, 53], [40, 44, 47, 50]], arp: [0, 2, 3, 2, 0, 2, 3, 1], cut: 800, kick: true, dbl: true, lead: [3, -1, 3, 2, -1, 1, 0, -1] }
   };
+  TRACKS.calm.lead = [2, -1, 3, -1, 1, -1, 0, -1]; TRACKS.midnight.lead = [0, -1, -1, 2, 3, -1, 1, -1]; TRACKS.shop.lead = [3, 2, -1, 1, 2, -1, 0, -1]; TRACKS.eclipse.lead = [0, 0, -1, 1, -1, 0, 3, -1];
   let track = TRACKS.calm;
+  // Every 4 bars the lead line breathes out for 2 bars, so the loop never feels static.
+  function lead(t, i, ch) {
+    const T = track; if (!T.lead || (i % 4) === 3) return;
+    T.lead.forEach((k, j) => {
+      if (k < 0) return; const at = t + j * BEAT / 2, o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = 'square'; o.frequency.value = N(ch[k] + 24 - (i % 2 ? 0 : 12 * (j % 4 === 3))); f.type = 'lowpass'; f.frequency.value = 2200;
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.035, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + BEAT * 0.45);
+      o.connect(f); f.connect(g); g.connect(musicBus); o.start(at); o.stop(at + BEAT * 0.5);
+    });
+  }
+  function hats(t) {
+    if (!track.kick) return;
+    for (let b = 0; b < 8; b++) {
+      const at = t + b * BEAT / 2, len = Math.floor(ctx.sampleRate * 0.03), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = buf; f.type = 'highpass'; f.frequency.value = 7000; g.gain.value = b % 2 ? 0.05 : 0.025;
+      src.connect(f); f.connect(g); g.connect(musicBus); src.start(at);
+    }
+  }
   function schedBar(t, i) {
     const T = track, ch = T.ch[i % T.ch.length];
     for (const m of ch) {
@@ -85,6 +108,7 @@
       g.gain.setValueAtTime(b % 2 ? 0.12 : 0.22, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2);
       o.connect(g); g.connect(musicBus); o.start(at); o.stop(at + 0.25);
     }
+    lead(t, i, ch); hats(t);
     const bo = ctx.createOscillator(), bg = ctx.createGain(); bo.type = 'square'; bo.frequency.value = N(ch[0] - 24);
     const bf = ctx.createBiquadFilter(); bf.type = 'lowpass'; bf.frequency.value = 300;
     bg.gain.setValueAtTime(0.0001, t); bg.gain.linearRampToValueAtTime(0.12, t + 0.02); bg.gain.linearRampToValueAtTime(0.0001, t + BEAT * 3.8);

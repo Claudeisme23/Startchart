@@ -168,6 +168,28 @@
     if (k === 'STAKES') DATA_FR.STAKES = DATA_FR.STAKES.concat(MORE_FR.STAKES);
     else DATA_FR[k] = Object.assign({}, DATA_FR[k] || {}, MORE_FR[k]);
   }
+  DATA_FR.CHALLENGES = {
+    omelette: ['Nid vide', 'Aucune Comète en vente. Dépense ta Poussière ailleurs'], city: ['Ciel solitaire', 'Seule l\'Étoile seule marque. Elle commence au niveau 6'],
+    rich: ['L\'argent parle', 'Commence avec Moteur stellaire et Banque stellaire. Pas de gain de nuit'], tiny: ['Petit ciel', '5 cartes en main, mais +2 Visées'],
+    blind: ['Banc de brume', 'Jamais de Nuages'], faces: ['Cour royale', 'Ton paquet n\'a que des V, D, R et As'], mono: ['Une couleur', 'Toutes les étoiles sont des Soleils'],
+    jokerless: ['Télescope nu', '2 places de Comète. Les Télescopes donnent 2 niveaux'], hoarder: ['Accumulateur', 'Aucune relance. +1 place de Comète'],
+    gamble: ['Merveilles folles', 'Commence avec 2 Merveilles. Seulement des Packs Merveille'], speedrun: ['Heure de pointe', '2 Visées par nuit, +3 Nuages'],
+    stone: ['Rocher', '12 étoiles commencent en Météorites'], crystal: ['Ciel de verre', 'Toutes les étoiles sont en Cristal. Gare à la casse'],
+    instrument: ['Boîte à outils', 'Commence avec 4 Instruments, mais Comètes 3 de plus'], eclipse: ['Saison des éclipses', 'Chaque nuit est une Éclipse'],
+    echo: ['Chambre d\'écho', 'Commence avec Écho, Dernier écho et Écho royal. 4 places'], poor: ['Petit budget', 'Commence à 0 Poussière. Intérêts tous les 3'],
+    packed: ['Ciel bondé', '+26 étoiles au hasard dans ton paquet'], lean: ['Paquet fin', 'Seulement 26 étoiles, du 8 à l\'As'], gauntlet: ['L\'épreuve', 'Objectifs +50 %. Commence avec une Comète rare']
+  };
+  DATA_FR.ACHIEVEMENTS = {
+    first: ['Première lueur', 'Termine ta première partie'], s3: ['Astronome', 'Atteins le secteur 3'], s6: ['Espace lointain', 'Atteins le secteur 6'], win: ['Ciel cartographié', 'Gagne une partie'],
+    win5: ['Cartographe', 'Gagne 5 parties'], stake3: ['Chevaucheur d\'orage', 'Débloque le Ciel orageux'], stake7: ['Vers le Vide', 'Débloque le Ciel du Vide'], end12: ['Nuit sans fin', 'Atteins le secteur 12 en Infini'],
+    h1e4: ['Idée lumineuse', 'Marque 10 000 en une main'], h1e5: ['Supernova', 'Marque 100 000 en une main'], h1e6: ['Big Bang', 'Marque 1 000 000 en une main'], h1e8: ['Singularité', 'Marque 100 000 000 en une main'],
+    c25: ['Guetteur de comètes', 'Découvre 25 Comètes'], c75: ['Chasseur de comètes', 'Découvre 75 Comètes'], c143: ['Maître des comètes', 'Découvre toutes les Comètes'],
+    ch25: ['Liseur d\'atlas', 'Découvre 25 cartes à usage unique'], chall: ['Toutes les cartes', 'Découvre toutes les cartes à usage unique'], e20: ['Chasseur d\'éclipses', 'Affronte 20 Éclipses différentes'],
+    eall: ['Totalité', 'Affronte toutes les Éclipses'], decks: ['Collectionneur', 'Débloque tous les paquets'], heroes: ['Équipage complet', 'Gagne avec 3 héros différents'], deckw: ['Polyvalent', 'Gagne avec 3 paquets différents'],
+    chal1: ['Challenger', 'Réussis un Défi'], chal5: ['Gladiateur', 'Réussis 5 Défis'], chal20: ['Légende', 'Réussis tous les Défis'], daily3: ['Habitude', 'Joue au Ciel du jour 3 jours de suite'],
+    daily7: ['Dévotion', 'Joue au Ciel du jour 7 jours de suite'], runs25: ['Habitué', 'Joue 25 parties'], rich: ['Magot', 'Détiens 100 Poussières d\'un coup'], nova: ['Ciel parfait', 'Joue une Supernova'],
+    all9: ['Atlas stellaire', 'Joue les 9 constellations'], skip5: ['Sauteur', 'Passe 5 nuits dans une partie']
+  };
   function applyData(D) {
     if (!FR || !D) return;
     const F = DATA_FR;
@@ -186,6 +208,8 @@
     byId(D.HEROES || [], F.HEROES, (o, t) => { o.name = t[0]; o.role = t[1]; o.text = t[2]; if (o.unlock && t[3]) o.unlock = Object.assign({}, o.unlock, { text: t[3] }); });
     byId(D.INSTRUMENTS || [], F.INSTRUMENTS, (o, t) => { o.name = t[0]; o.text = t[1]; });
     byId(D.TAGS || [], F.TAGS, (o, t) => { o.name = t[0]; o.text = t[1]; });
+    byId(D.CHALLENGES || [], F.CHALLENGES, (o, t) => { o.name = t[0]; o.text = t[1]; });
+    byId(D.ACHIEVEMENTS || [], F.ACHIEVEMENTS, (o, t) => { o.name = t[0]; o.text = t[1]; });
     (D.STAKES || []).forEach((o, i) => { const t = F.STAKES[i]; if (t) { o.name = t[0]; o.text = t[1]; } });
     D.CONFIG.nightNames = F.nightNames.slice();
     D.RANK_LABEL[11] = 'V'; D.RANK_LABEL[12] = 'D'; D.RANK_LABEL[13] = 'R';
@@ -221,6 +245,9 @@
     'discard 1 to 5 cards': 'Choisis 1 à 5 cartes', 'cannot play': 'Impossible de jouer', 'card not in hand': 'Carte absente de la main', 'not owned': 'Non possédée', 'bad choice': 'Choix invalide',
     'Instrument': 'Instrument', 'Telescope': 'Télescope',
     'A Crystal star shattered': 'Une étoile Cristal s\'est brisée', 'Ranks lowered': 'Rangs baissés', 'Ranks changed': 'Rangs changés', 'Every constellation leveled up': 'Toutes les constellations montent d\'un niveau',
+    'Challenges': 'Défis', 'Collection': 'Collection', 'Cards': 'Cartes', 'Eclipses': 'Éclipses', 'Trophies': 'Trophées', 'Achievement': 'Succès', 'Not faced yet': 'Pas encore affrontée',
+    'Fixed rules, one goal: chart the sky.': 'Règles fixes, un seul but : cartographier le ciel.', 'Play 3 runs to unlock Challenges': 'Joue 3 parties pour débloquer les Défis', 'Eclipse cleared!': 'Éclipse vaincue !',
+    'no rerolls in this challenge': 'Pas de relance dans ce défi',
     'No Comet for that': 'Aucune Comète pour ça', 'No Chart used yet': 'Aucun Atlas utilisé pour l\'instant', 'Your hand is too small': 'Ta main est trop petite'
   };
   const PAT = [
@@ -268,6 +295,8 @@
     [/^play 1 to (\d+) cards$/, 'Joue 1 à $1 cartes'],
     [/^play exactly (\d+) cards$/, 'Joue exactement $1 cartes'],
     [/^play at least (\d+) cards$/, 'Joue au moins $1 cartes'],
+    [/^Only (.+)!$/, 'Seulement $1 !'],
+    [/^Only (.+)$/, 'Seulement $1'],
     [/^(\d+) Crystal stars shattered$/, '$1 étoiles Cristal se sont brisées'],
     [/^ · saves automatically$/, ' · sauvegarde auto'],
     [/^Paused$/, 'Pause']

@@ -11,6 +11,8 @@
   const HERO = Object.fromEntries(HEROES.map(c => [c.id, c]));
   const INST = Object.fromEntries(INSTRUMENTS.map(c => [c.id, c]));
   const TAG = Object.fromEntries(TAGS.map(c => [c.id, c]));
+  const CHAL = Object.fromEntries((D.CHALLENGES || []).map(c => [c.id, c]));
+  const chalOf = run => (run && run.chal && CHAL[run.chal]) || null;
   const SUIT_IDS = SUITS.map(s => s.id);
 
   // ---------- Seeded RNG (mulberry32); state lives in run.rng so saves resume exactly ----------
@@ -169,6 +171,7 @@
     let zeroed = null;
     if (ecl && ecl.firstZero && state.sightings === state.maxSightings) zeroed = 'Blind Start';
     if (ecl && ecl.noRepeat && state.played.includes(ev.type)) zeroed = 'Already charted';
+    if (state.onlyType && ev.type !== state.onlyType) zeroed = 'Only ' + CON[state.onlyType].name;
     if (zeroed) total = 0;
     return { type: ev.type, scoring: ev.scoring, light: ctx.light, glow: Math.round(ctx.glow * 100) / 100, total, steps: ctx.steps, dust: ctx.dust, zeroed };
   }
@@ -184,6 +187,7 @@
     for (const id of run.instruments || []) v += (INST[id] && INST[id][key]) || 0;
     for (const id of run.comets || []) { const c = COMET[id]; if (c && typeof c[key] === 'number' && !['cost', 'rarity'].includes(key)) v += c[key]; }
     if (run.bonus && run.bonus[key]) v += run.bonus[key];
+    { const ch = chalOf(run); if (ch && typeof ch[key] === 'number' && !['dust', 'targetMul'].includes(key)) v += ch[key]; }
     for (const st of STAKES) if (st.id <= (run.stake || 0) && typeof st[key] === 'number' && key !== 'targetMul') v += st[key];
     return v;
   }
@@ -202,7 +206,7 @@
       cards: fullDeck(), nextId: 52, eclipses: [], deck: [], hand: [], discardPile: [], score: 0,
       sightings: 0, clouds: 0, target: 0, shop: null, pack: null, last: null, lastType: null, typeCount: {},
       stats: { hands: 0, best: 0, bestType: null, clouds: 0, skips: 0 }, deckType: DECK[deckType] ? deckType : 'classic', playedTypes: [],
-      hero: HERO[opts.hero] ? opts.hero : null, stake: Math.max(0, Math.min(STAKES.length - 1, opts.stake | 0)), instruments: [], endless: false, tags: {}, bonus: {}, lastChart: null
+      chal: CHAL[opts.chal] ? opts.chal : null, hero: HERO[opts.hero] ? opts.hero : null, stake: Math.max(0, Math.min(STAKES.length - 1, opts.stake | 0)), instruments: [], endless: false, tags: {}, bonus: {}, lastChart: null
     };
     // Eclipses: no repeats in a run, harder ones only from their min sector (0-based).
     const used = new Set();
@@ -218,6 +222,20 @@
       if (hero.startComet) run.comets.push(pickOne(run, COMETS.filter(c => c.rarity === 1)).id);
     }
     if (dk.charts) run.charts = dk.charts.slice();
+    const ch = chalOf(run);
+    if (ch) {
+      if (ch.deckOnly) run.cards = run.cards.filter(c => ch.deckOnly.includes(c.rank) && (!ch.deckSuits || ch.deckSuits.includes(c.suit)));
+      if (ch.deckSuit) run.cards.forEach(c => { c.suit = ch.deckSuit; });
+      if (ch.enhAll) run.cards.forEach(c => { c.enh = ch.enhAll; });
+      if (ch.enhRandom) shuffle(run, run.cards.slice()).slice(0, ch.enhRandom.n).forEach(c => { c.enh = ch.enhRandom.enh; });
+      if (ch.extraCards) for (let i = 0; i < ch.extraCards; i++) run.cards.push({ id: run.nextId++, suit: pickOne(run, SUIT_IDS), rank: 2 + randInt(run, 13) });
+      if (ch.comets) run.comets = run.comets.concat(ch.comets.filter(id => COMET[id] && !run.comets.includes(id)));
+      if (ch.rareComet) run.comets.push(pickOne(run, COMETS.filter(c => c.rarity === 3)).id);
+      if (ch.charts) run.charts = run.charts.concat(ch.charts);
+      if (ch.instruments) run.instruments = ch.instruments.slice();
+      if (ch.levels) Object.assign(run.levels, ch.levels);
+      if (ch.dust) run.dust = Math.max(0, run.dust + ch.dust);
+    }
     if (dk.noFaces) run.cards = run.cards.filter(c => !isFace(c));
     if (dk.chaos) run.cards.forEach(c => { c.rank = 2 + randInt(run, 13); c.suit = pickOne(run, SUIT_IDS); });
     if (dk.startWonder) run.charts.push(pickOne(run, CHARTS.filter(c => c.kind === 'wonder')).id);
@@ -237,12 +255,13 @@
     if (run.shop && !run.shop.packs) { run.shop.packs = []; run.shop.eds = {}; }
     return run;
   }
-  const currentEclipse = run => (run.night === CONFIG.nightsPerSector - 1 ? run.eclipses[run.sector] : null);
+  const currentEclipse = run => ((run.night === CONFIG.nightsPerSector - 1 || (chalOf(run) || {}).allEclipse) ? run.eclipses[run.sector] : null);
   function targetFor(run, sector = run.sector, night = run.night) {
     const last = CONFIG.baseTarget.length - 1;
     let t = (sector <= last ? CONFIG.baseTarget[sector] : CONFIG.baseTarget[last] * Math.pow(CONFIG.endlessGrowth, sector - last)) * CONFIG.nightMul[night];
     for (const st of STAKES) if (st.id <= (run.stake || 0) && st.targetMul) t *= st.targetMul;
-    const e = night === CONFIG.nightsPerSector - 1 ? ECL[run.eclipses[sector]] : null;
+    const e = (night === CONFIG.nightsPerSector - 1 || (chalOf(run) || {}).allEclipse) ? ECL[run.eclipses[sector]] : null;
+    { const ch = chalOf(run); if (ch && ch.targetMul) t *= ch.targetMul; }
     if (e && e.targetMul) t *= e.targetMul;
     if (e) t *= Math.max(0.4, 1 - mod(run, 'eclipseEase'));
     return Math.round(t);
@@ -284,7 +303,7 @@
       levels: run.levels, comets: run.comets, cometEd: run.cometEd, eclipse: currentEclipse(run), clouds: run.clouds,
       sightings: run.sightings, maxSightings: maxSightings(run), dust: run.dust, deckLeft: run.deck.length, cometSlots: cometSlots(run), played: run.playedTypes,
       maxClouds: run.maxClouds === undefined ? run.clouds : run.maxClouds, deckSize: run.cards.length, sector: run.sector, night: run.night,
-      held: run.hand.filter(c => !set.has(c.id)), cstate: run.cstate
+      held: run.hand.filter(c => !set.has(c.id)), cstate: run.cstate, onlyType: (chalOf(run) || {}).onlyType || null
     };
   }
   function preview(run, ids) {
@@ -313,7 +332,7 @@
     draw(run);
     run.last = res;
     if (run.score >= run.target) endNight(run, true);
-    else if (run.sightings === 0) endNight(run, false);
+    else if (run.sightings === 0 || !run.hand.length) endNight(run, false);
     return res;
   }
   function discard(run, ids) {
@@ -326,6 +345,7 @@
     { const e = currentEclipse(run) && ECL[currentEclipse(run)]; if (e && e.dustPerCloud) run.dust = Math.max(0, run.dust - e.dustPerCloud); }
     track(run, 'snow');
     draw(run);
+    if (!run.hand.length) endNight(run, run.score >= run.target);
   }
   function interestFor(run, dust = run.dust) {
     const cap = (owns(run, 'bank') ? 5 : CONFIG.interestMax) + mod(run, 'interest');
@@ -334,7 +354,7 @@
   function endNight(run, won) {
     run.juggle = 0;
     if (!won) { run.phase = 'lost'; return; }
-    const base = (run.night === 0 && (run.stake || 0) >= 2) ? 0 : CONFIG.nightReward[run.night], sight = run.sightings * (CONFIG.perSightingLeft + mod(run, 'perSight'));
+    const base = ((run.night === 0 && (run.stake || 0) >= 2) || (chalOf(run) || {}).noNightReward) ? 0 : CONFIG.nightReward[run.night], sight = run.sightings * (CONFIG.perSightingLeft + mod(run, 'perSight'));
     const info = { used: maxSightings(run) - run.sightings };
     let comets = 0; for (const id of run.comets) { const c = COMET[id]; if (c && c.end) comets += c.end(run, info) || 0; }
     comets += mod(run, 'nightDust');
@@ -367,7 +387,7 @@
   }
   // Skip tags: one per Dusk and Midnight, decided by the seed.
   function tagFor(run, sector = run.sector, night = run.night) {
-    if (night >= CONFIG.nightsPerSector - 1) return null;
+    if (night >= CONFIG.nightsPerSector - 1 || (chalOf(run) || {}).allEclipse) return null;
     const k = sector + ':' + night;
     if (!run.tags[k]) { const s = run.rng; run.rng = seedFrom(run.seed + 'tag' + k); run.tags[k] = pickOne(run, TAGS).id; run.rng = s; }
     return run.tags[k];
@@ -426,6 +446,7 @@
 
   // ---------- Shop ----------
   function rollComets(run, n = CONFIG.shopComets) {
+    if ((chalOf(run) || {}).noComets) return [];
     const owned = new Set(run.comets);
     const pool = COMETS.filter(c => !owned.has(c.id));
     const weighted = [], rareW = 1 + mod(run, 'rareMul');
@@ -442,7 +463,7 @@
   }
   function openShop(run) {
     const comets = rollComets(run, CONFIG.shopComets + mod(run, 'shopComets'));
-    const kinds = ['star', 'star', 'chart', 'chart', 'scope', 'scope', 'wonder'];
+    const kinds = (chalOf(run) || {}).onlyPack ? [chalOf(run).onlyPack] : ['star', 'star', 'chart', 'chart', 'scope', 'scope', 'wonder'];
     run.shop = {
       comets, eds: rollEditions(run, comets),
       packs: Array.from({ length: CONFIG.shopPacks }, () => ({ kind: pickOne(run, kinds), bought: false })),
@@ -478,6 +499,7 @@
   }
   function reroll(run) {
     const s = run.shop;
+    if ((chalOf(run) || {}).noReroll) throw new Error('no rerolls in this challenge');
     if (run.dust < s.reroll) throw new Error('not enough stardust');
     run.dust -= s.reroll; s.reroll = s.rerollNext !== undefined && s.reroll === 0 && s.rerollNext > 0 ? s.rerollNext : s.reroll + 1; s.rerollNext = undefined; s.comets = rollComets(run, CONFIG.shopComets + mod(run, 'shopComets')); s.eds = rollEditions(run, s.comets); track(run, 'reroll');
   }
@@ -591,6 +613,9 @@
     const u = (typeof dk === 'string' ? DECK[dk] : dk).unlock; if (!u) return true;
     return (meta.runs || 0) >= (u.runs || 0) && (meta.bestSector || 0) >= (u.sector || 0) && (meta.wins || 0) >= (u.wins || 0);
   }
+  const chalUnlocked = (id, meta) => (meta.runs || 0) >= 3 || (meta.wins || 0) >= 1;
+  // Achievements newly earned by this meta (ids not yet in meta.ach).
+  function newAchievements(meta) { const got = meta.ach || {}; return (D.ACHIEVEMENTS || []).filter(a => !got[a.id] && (() => { try { return a.test(meta, D); } catch (e) { return false; } })()).map(a => a.id); }
   function dailySeed(date) { const d = date || new Date(); return 'DAY' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
   // Best play in hand (by score now). Used by the Hint button.
   function bestPlay(run) {
@@ -610,7 +635,7 @@
   }
 
   const SC = {
-    deckUnlocked, dailySeed, bestPlay, rand, shuffle, seedFrom, randomSeedText, fullDeck, evaluate, scoreHand, isSuit, suitsOf, optsFor,
+    deckUnlocked, dailySeed, chalUnlocked, newAchievements, CHAL, chalOf, bestPlay, rand, shuffle, seedFrom, randomSeedText, fullDeck, evaluate, scoreHand, isSuit, suitsOf, optsFor,
     newRun, migrate, startNight, play, discard, preview, advance, openShop, buyComet, sellComet, sellValue, moveComet, cometCost,
     reroll, buyTelescope, buyPack, packCost, teleCost, pickFromPack, leaveShop, useChart, chartUsable, interestFor, usedSlots, levelUp,
     currentEclipse, targetFor, mod, heroOf, goEndless, skipNight, tagFor, buyInstrument, HERO, INST, TAG, handSize, cometSlots, chartSlots, maxPlay, minPlay, maxSightings, deckOf, CON, DECK, COMET, CHART, ECL, D

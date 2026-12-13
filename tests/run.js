@@ -212,10 +212,30 @@ t('double tag', () => { const r = SC.newRun('DT'); r.tags['0:0'] = 'double'; r.t
 t('beacon grows per night', () => { const r = SC.startNight(SC.newRun('BC')); r.comets = ['beacon']; r.target = 1; SC.play(r, [r.hand[0].id]); eq(r.cstate.beacon, 2); });
 t('lucky star free reroll', () => { const r = SC.newRun('LS'); r.comets = ['freeroll']; SC.openShop(r); eq(r.shop.reroll, 0); r.dust = 10; SC.reroll(r); eq(r.dust, 10); eq(r.shop.reroll, 3); });
 
+// ---- v0.18: challenges, achievements, balance across modes ----
+t('20 challenges, 32 achievements', () => { eq(SC.D.CHALLENGES.length, 20); eq(SC.D.ACHIEVEMENTS.length, 32); });
+t('challenge setups', () => {
+  eq(SC.newRun('C', 'classic', { chal: 'faces' }).cards.length, 16);
+  eq(new Set(SC.newRun('C', 'classic', { chal: 'mono' }).cards.map(c => c.suit)).size, 1);
+  eq(SC.newRun('C', 'classic', { chal: 'lean' }).cards.length, 14);
+  eq(SC.newRun('C', 'classic', { chal: 'packed' }).cards.length, 78);
+  eq(SC.newRun('C', 'classic', { chal: 'crystal' }).cards.every(c => c.enh === 'crystal'), true);
+  eq(SC.newRun('C', 'classic', { chal: 'poor' }).dust, 0);
+  eq(SC.handSize(SC.newRun('C', 'classic', { chal: 'tiny' })), 5);
+  eq(SC.cometSlots(SC.newRun('C', 'classic', { chal: 'jokerless' })), 2);
+});
+t('empty nest has no comets for sale', () => { const r = SC.newRun('C', 'classic', { chal: 'omelette' }); SC.openShop(r); eq(r.shop.comets.length, 0); });
+t('lone sky zeroes other hands', () => { const r = SC.startNight(SC.newRun('C', 'classic', { chal: 'city' })); r.hand = [C(7), C(7, 'moon'), C(2), C(3), C(4), C(9), C(10), C(12)]; eq(SC.preview(r, [r.hand[0].id, r.hand[1].id]).total, 0); ok(SC.preview(r, [r.hand[0].id]).total > 0); });
+t('eclipse season: every night has an eclipse, no skips', () => { const r = SC.newRun('C', 'classic', { chal: 'eclipse' }); ok(SC.currentEclipse(r)); eq(SC.tagFor(r), null); });
+t('hoarder blocks reroll', () => { const r = SC.newRun('C', 'classic', { chal: 'hoarder' }); r.dust = 50; SC.openShop(r); let e = null; try { SC.reroll(r); } catch (x) { e = x; } ok(e); });
+t('achievements detect', () => { const m = { runs: 1, wins: 1, bestSector: 8, best: 2e5, seen: { comets: {}, charts: {}, eclipses: {} }, ach: {} }; const a = SC.newAchievements(m); ok(a.includes('first') && a.includes('win') && a.includes('h1e5') && !a.includes('h1e6')); m.ach.first = 1; ok(!SC.newAchievements(m).includes('first')); });
+t('every challenge plays to the end without errors', () => { for (const c of SC.D.CHALLENGES) for (let i = 0; i < 3; i++) botDeck('CH' + c.id + i, 'classic', { chal: c.id, hero: 'astra' }); });
+t('every stake plays to the end without errors', () => { for (const st of SC.D.STAKES) for (let i = 0; i < 4; i++) botDeck('ST' + st.id + i, 'classic', { stake: st.id }); });
+
 // Balance smoke test: a simple greedy bot should clear sector 1 often but not win easily.
 function bot(seed) { return botDeck(seed, 'classic'); }
-function botDeck(seed, deck) {
-  const r = SC.newRun(seed, deck);
+function botDeck(seed, deck, opts) {
+  const r = SC.newRun(seed, deck, opts || {});
   while (true) {
     if (r.phase === 'map') SC.startNight(r);
     if (r.phase === 'play') {
@@ -236,6 +256,7 @@ function botDeck(seed, deck) {
     if (r.phase === 'shop') {
       if (!r.shop.telescopeBought && r.dust >= 4) SC.buyTelescope(r);
       for (const id of r.shop.comets.slice()) { try { SC.buyComet(r, id); } catch (e) {} }
+      for (let i = 0; i < r.charts.length; i++) { try { SC.useChart(r, i, []); i--; } catch (e) {} }
       SC.leaveShop(r); continue;
     }
     return r;
@@ -248,6 +269,11 @@ const wins = results.filter(r => r.phase === 'won').length;
 const avgSector = results.reduce((a, r) => a + r.sector, 0) / results.length;
 console.log(`balance: bot cleared sector 1 in ${s1}/40, won ${wins}/40, avg sector reached ${(avgSector + 1).toFixed(2)}`);
 t('balance: sector 1 is beatable', () => { if (s1 < 20) throw new Error('too hard: ' + s1); });
+const deckAvg = {}; for (const dk of SC.D.DECKS) { let a = 0; for (let i = 0; i < 20; i++) a += botDeck('BD' + i, dk.id).sector; deckAvg[dk.id] = a / 20 + 1; }
+t('balance: every deck within a fair band', () => { for (const [k, v] of Object.entries(deckAvg)) if (v < 1.5 || v > 4.5) throw new Error(k + ' avg sector ' + v); });
+const stakeAvg = SC.D.STAKES.map(st => { let a = 0; for (let i = 0; i < 12; i++) a += botDeck('SK' + i, 'classic', { stake: st.id }).sector; return a / 12; });
+console.log('stakes avg sector', stakeAvg.map(x => (x + 1).toFixed(2)).join(' '));
+t('balance: higher skies are not easier', () => { if (stakeAvg[7] > stakeAvg[0] + 0.01) throw new Error('void sky easier than clear: ' + stakeAvg); });
 t('balance: not trivially winnable', () => { if (wins > 20) throw new Error('too easy: ' + wins); });
 
 console.log(`${pass} passed, ${fail} failed`);

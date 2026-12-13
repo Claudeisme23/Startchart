@@ -466,6 +466,66 @@
     { id: 'speed', name: 'Speed Tag', text: '+4 Stardust for every night you have skipped', g: '»' }
   );
 
-  const DATA = { SUITS, RANK_LABEL, lightOf, isFace, DECKS, CONSTELLATIONS, ENHANCEMENTS, EDITIONS, SEALS, COMETS, TRACK, CHARTS, PACKS, ECLIPSES, CONFIG, HEROES, INSTRUMENTS, STAKES, TAGS };
+  // =================== v0.18: challenges and achievements ===================
+  // Challenges: fixed runs with their own rules. Numeric keys stack with deck/hero mods.
+  const CHALLENGES = [
+    { id: 'omelette', name: 'Empty Nest', text: 'No Comets for sale. Earn Stardust and spend it on everything else', noComets: true, dust: 10, g: '◌' },
+    { id: 'city', name: 'Lone Sky', text: 'Only Lone Star scores. Lone Star starts at level 6', onlyType: 'lone', levels: { lone: 6 }, g: '☆' },
+    { id: 'rich', name: 'Money Talks', text: 'Start with Stardust Engine and Starbank. No interest cap but no night rewards', comets: ['engine', 'bank'], noNightReward: true, interest: 5, g: '$' },
+    { id: 'tiny', name: 'Tiny Sky', text: '5 cards in hand, but +2 Sightings', handSize: -3, sightings: 2, g: '▪' },
+    { id: 'blind', name: 'Fog Bank', text: 'No Clouds ever', clouds: -3, g: '☁' },
+    { id: 'faces', name: 'Royal Court', text: 'Your deck is only J, Q, K and A', deckOnly: [11, 12, 13, 14], g: '♛' },
+    { id: 'mono', name: 'One Suit', text: 'Every star is a Sun', deckSuit: 'sun', g: '☀' },
+    { id: 'jokerless', name: 'Bare Telescope', text: '2 Comet slots only. Telescopes give 2 levels', cometSlots: -3, teleLevels: 1, g: '◎' },
+    { id: 'hoarder', name: 'Hoarder', text: 'No Observatory rerolls. +1 Comet slot', noReroll: true, cometSlots: 1, g: '¤' },
+    { id: 'gamble', name: 'Wild Wonders', text: 'Start with 2 Wonders. Only Wonder Packs for sale', charts: ['wraith', 'singularity'], onlyPack: 'wonder', g: '❂' },
+    { id: 'speedrun', name: 'Rush Hour', text: '2 Sightings per night, +3 Clouds', sightings: -2, clouds: 3, g: '»' },
+    { id: 'stone', name: 'Rock Bottom', text: '12 stars start as Meteorites', enhRandom: { enh: 'meteor', n: 12 }, g: '●' },
+    { id: 'crystal', name: 'Glass Sky', text: 'Every star is Crystal. Watch them shatter', enhAll: 'crystal', g: '◆' },
+    { id: 'instrument', name: 'Toolkit', text: 'Start with 4 Instruments, but Comets cost 3 more', instruments: ['lens', 'tripod', 'fan', 'rack'], cometDiscount: -3, g: '⚒' },
+    { id: 'eclipse', name: 'Eclipse Season', text: 'Every night is an Eclipse night with its twist', allEclipse: true, g: '◉' },
+    { id: 'echo', name: 'Echo Chamber', text: 'Start with Echo, Last Echo and Royal Echo. 4 Comet slots', comets: ['echo', 'lastecho', 'royalecho'], cometSlots: -1, g: '⟲' },
+    { id: 'poor', name: 'Shoestring', text: 'Start with 0 Stardust. Interest every 3 instead of 5', dust: -999, interestPer: -2, g: '○' },
+    { id: 'packed', name: 'Bulk Sky', text: '+26 extra random stars in your deck', extraCards: 26, g: '▤' },
+    { id: 'lean', name: 'Thin Deck', text: 'Your deck has only 26 stars, ranks 8 to A', deckOnly: [8, 9, 10, 11, 12, 13, 14], deckSuits: ['sun', 'moon'], g: '▥' },
+    { id: 'gauntlet', name: 'The Gauntlet', text: 'Targets are 50% higher. Start with a rare Comet', targetMul: 1.5, rareComet: true, g: '⚔' }
+  ];
+  // Achievements: checked against meta at the end of each run and after key moments.
+  const ACHIEVEMENTS = [
+    { id: 'first', name: 'First Light', text: 'Finish your first run', test: m => m.runs >= 1 },
+    { id: 's3', name: 'Stargazer', text: 'Reach sector 3', test: m => m.bestSector >= 3 },
+    { id: 's6', name: 'Deep Space', text: 'Reach sector 6', test: m => m.bestSector >= 6 },
+    { id: 'win', name: 'Sky Charted', text: 'Win a run', test: m => m.wins >= 1 },
+    { id: 'win5', name: 'Cartographer', text: 'Win 5 runs', test: m => m.wins >= 5 },
+    { id: 'stake3', name: 'Storm Rider', text: 'Unlock Stormy Sky', test: m => (m.stakeMax || 0) >= 3 },
+    { id: 'stake7', name: 'Into the Void', text: 'Unlock Void Sky', test: m => (m.stakeMax || 0) >= 7 },
+    { id: 'end12', name: 'Endless Night', text: 'Reach sector 12 in Endless', test: m => (m.bestEndless || 0) >= 12 },
+    { id: 'h1e4', name: 'Bright Idea', text: 'Score 10,000 in one hand', test: m => m.best >= 1e4 },
+    { id: 'h1e5', name: 'Supernova', text: 'Score 100,000 in one hand', test: m => m.best >= 1e5 },
+    { id: 'h1e6', name: 'Big Bang', text: 'Score 1,000,000 in one hand', test: m => m.best >= 1e6 },
+    { id: 'h1e8', name: 'Singularity', text: 'Score 100,000,000 in one hand', test: m => m.best >= 1e8 },
+    { id: 'c25', name: 'Comet Spotter', text: 'Discover 25 Comets', test: m => Object.keys(m.seen.comets).length >= 25 },
+    { id: 'c75', name: 'Comet Hunter', text: 'Discover 75 Comets', test: m => Object.keys(m.seen.comets).length >= 75 },
+    { id: 'c143', name: 'Comet Master', text: 'Discover every Comet', test: (m, D) => Object.keys(m.seen.comets).length >= D.COMETS.length },
+    { id: 'ch25', name: 'Chart Reader', text: 'Discover 25 one-use cards', test: m => Object.keys(m.seen.charts).length >= 25 },
+    { id: 'chall', name: 'Every Card', text: 'Discover every one-use card', test: (m, D) => Object.keys(m.seen.charts).length >= D.CHARTS.length },
+    { id: 'e20', name: 'Eclipse Chaser', text: 'Face 20 different Eclipses', test: m => Object.keys(m.seen.eclipses).length >= 20 },
+    { id: 'eall', name: 'Totality', text: 'Face every Eclipse', test: (m, D) => Object.keys(m.seen.eclipses).length >= D.ECLIPSES.length },
+    { id: 'decks', name: 'Deck Collector', text: 'Unlock every deck', test: (m, D) => D.DECKS.every(d => !d.unlock || ((m.runs || 0) >= (d.unlock.runs || 0) && (m.bestSector || 0) >= (d.unlock.sector || 0) && (m.wins || 0) >= (d.unlock.wins || 0))) },
+    { id: 'heroes', name: 'Full Crew', text: 'Win with 3 different heroes', test: m => Object.keys(m.heroWins || {}).length >= 3 },
+    { id: 'deckw', name: 'Versatile', text: 'Win with 3 different decks', test: m => Object.keys(m.deckWins || {}).length >= 3 },
+    { id: 'chal1', name: 'Challenger', text: 'Beat a Challenge', test: m => Object.keys(m.chalWins || {}).length >= 1 },
+    { id: 'chal5', name: 'Gladiator', text: 'Beat 5 Challenges', test: m => Object.keys(m.chalWins || {}).length >= 5 },
+    { id: 'chal20', name: 'Legend', text: 'Beat every Challenge', test: (m, D) => Object.keys(m.chalWins || {}).length >= D.CHALLENGES.length },
+    { id: 'daily3', name: 'Habit', text: 'Play the Daily Sky 3 days in a row', test: m => ((m.daily || {}).streak || 0) >= 3 },
+    { id: 'daily7', name: 'Devotion', text: 'Play the Daily Sky 7 days in a row', test: m => ((m.daily || {}).streak || 0) >= 7 },
+    { id: 'runs25', name: 'Regular', text: 'Play 25 runs', test: m => m.runs >= 25 },
+    { id: 'rich', name: 'Hoard', text: 'Hold 100 Stardust at once', test: m => (m.maxDust || 0) >= 100 },
+    { id: 'nova', name: 'Perfect Sky', text: 'Play a Supernova', test: m => !!(m.typesPlayed || {}).supernova },
+    { id: 'all9', name: 'Star Atlas', text: 'Play all 9 constellations', test: (m, D) => D.CONSTELLATIONS.every(c => (m.typesPlayed || {})[c.id]) },
+    { id: 'skip5', name: 'Skipper', text: 'Skip 5 nights in one run', test: m => (m.maxSkips || 0) >= 5 }
+  ];
+
+  const DATA = { SUITS, RANK_LABEL, lightOf, isFace, DECKS, CONSTELLATIONS, ENHANCEMENTS, EDITIONS, SEALS, COMETS, TRACK, CHARTS, PACKS, ECLIPSES, CONFIG, HEROES, INSTRUMENTS, STAKES, TAGS, CHALLENGES, ACHIEVEMENTS };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.SC_DATA = DATA;
 })(typeof window !== 'undefined' ? window : globalThis);
