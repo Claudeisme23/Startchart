@@ -131,7 +131,7 @@ t('old v1 save migrates', () => { const r = SC.newRun('OLD'); delete r.cards; de
 
 // ---- v0.4: eclipses and decks ----
 const E = (id, extra = {}) => ({ ...S, eclipse: id, ...extra });
-t('20 eclipses', () => eq(SC.D.ECLIPSES.length, 20));
+t('33 eclipses', () => eq(SC.D.ECLIPSES.length, 33));
 t('no repeat eclipses in a run', () => { for (let i = 0; i < 30; i++) { const r = SC.newRun('E' + i); eq(new Set(r.eclipses).size, 8); r.eclipses.forEach((id, s) => { if ((SC.ECL[id].min || 0) > s) throw new Error(id + ' too early'); }); } });
 t('comet silence', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('silence', { comets: ['ember'] })).total, 48));
 t('low ebb', () => eq(SC.scoreHand([C(3), C(3, 'moon')], E('ebb')).total, 20));
@@ -173,6 +173,44 @@ t('hint finds a pair over a lone', () => { const r = SC.startNight(SC.newRun('H'
 t('hint obeys full sky', () => { const r = SC.newRun('H2'); r.eclipses[0] = 'fullsky'; r.night = 2; SC.startNight(r); eq(SC.bestPlay(r).ids.length, 5); });
 t('deck unlocks', () => { eq(SC.deckUnlocked('classic', {}), true); eq(SC.deckUnlocked('dual', { bestSector: 2 }), false); eq(SC.deckUnlocked('dual', { bestSector: 3 }), true); eq(SC.deckUnlocked('wide', { bestSector: 8 }), false); });
 t('daily seed stable', () => eq(SC.dailySeed(new Date(2026, 11, 11)), 'DAY20261211'));
+
+
+// ---- v0.17: content expansion ----
+const K2 = (rank, suit, extra) => Object.assign({ id: nid++, rank, suit }, extra || {});
+t('content counts', () => { const D = SC.D; eq([D.COMETS.length, D.CHARTS.length, D.ECLIPSES.length, D.DECKS.length, D.STAKES.length, D.INSTRUMENTS.length, D.TAGS.length], [143, 50, 33, 15, 8, 31, 23]); eq(Object.keys(D.ENHANCEMENTS).length + Object.keys(D.EDITIONS).length + Object.keys(D.SEALS).length, 17); });
+t('unique chart ids', () => eq(new Set(SC.D.CHARTS.map(c => c.id)).size, 50));
+t('meteorite always scores, no rank', () => { const r = SC.scoreHand([C(7), C(7, 'moon'), K2(3, 'star', { enh: 'meteor' })], S); eq(r.type, 'binary'); eq(r.scoring.length, 3); eq(r.total, (10 + 14 + 50) * 2); });
+t('crystal x2', () => eq(SC.scoreHand([K2(7, 'sun', { enh: 'crystal' }), C(7, 'moon')], S).total, 24 * 4));
+t('ember grows with sightings', () => eq(SC.scoreHand([K2(7, 'sun', { enh: 'ember' }), C(7, 'moon')], { ...S, sightings: 2, maxSightings: 4 }).total, 24 * 6));
+t('meteor shower: all cards score', () => eq(SC.scoreHand([C(7), C(7, 'moon'), C(3, 'star')], { ...S, comets: ['shower'] }).total, (10 + 17) * 2));
+t('masquerade makes faces', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['masq', 'jack'] }).total, 24 * 2));
+t('masq + crown', () => eq(SC.scoreHand([C(7), C(7, 'moon')], { ...S, comets: ['masq', 'royal'] }).total, (24 + 30) * 6));
+t('mirage eclipse', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('mirage')).total, 20));
+t('cold tail disables leftmost', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('cold', { comets: ['ember', 'halley'] })).total, (24 + 30) * 2));
+t('flint halves both', () => eq(SC.scoreHand([C(7), C(7, 'moon')], E('flint')).total, (5 + 14) * 1));
+t('every new comet scores without error', () => { for (const cm of SC.D.COMETS) { const r = SC.scoreHand([C(14), C(14, 'moon'), C(5)], { ...S, comets: [cm.id], held: [C(13)], cstate: {} }); ok(r.total > 0, cm.id); } });
+t('juggler comet adds hand size', () => { const r = SC.newRun('J'); r.comets = ['juggler']; eq(SC.handSize(r), 9); });
+t('starmap levels up', () => { const r = SC.newRun('M'); r.charts = ['map_trio']; SC.useChart(r, 0, []); eq(r.levels.trio, 2); eq(r.lastChart, 'map_trio'); });
+t('wanderer copies last chart', () => { const r = SC.newRun('W'); r.charts = ['map_trio', 'wanderer']; SC.useChart(r, 0, []); SC.useChart(r, 0, []); eq(r.charts, ['map_trio']); });
+t('singularity levels all', () => { const r = SC.newRun('SG'); r.charts = ['singularity']; SC.useChart(r, 0, []); eq(r.levels.supernova, 2); });
+t('wraith zeroes dust', () => { const r = SC.newRun('WR'); r.dust = 30; r.charts = ['wraith']; SC.useChart(r, 0, []); eq(r.dust, 0); eq(SC.COMET[r.comets[0]].rarity, 3); });
+t('grim adds aces', () => { const r = SC.startNight(SC.newRun('G')); r.charts = ['grim']; SC.useChart(r, 0, [r.hand[0].id]); eq(r.cards.length, 53); eq(r.cards.filter(c => c.rank === 14).length >= 5, true); });
+t('ouija shrinks hand', () => { const r = SC.startNight(SC.newRun('O')); r.charts = ['ouija']; SC.useChart(r, 0, []); eq(new Set(r.hand.map(c => c.rank)).size, 1); eq(SC.handSize(r), 7); });
+t('seal chart', () => { const r = SC.startNight(SC.newRun('SL')); r.charts = ['twinseal']; const id = r.hand[0].id; SC.useChart(r, 0, [id]); eq(r.cards.find(c => c.id === id).seal, 'twin'); });
+t('nova seal pays on cloud', () => { const r = SC.startNight(SC.newRun('NS')); r.hand[0].seal = 'nova'; const d = r.dust; SC.discard(r, [r.hand[0].id]); eq(r.dust, d + 2); });
+t('wonder pack', () => { const r = SC.newRun('WP'); r.dust = 50; SC.openShop(r); r.shop.packs[0].kind = 'wonder'; SC.buyPack(r, 0); eq(r.pack.options.length, 2); ok(SC.CHART[r.pack.options[0]].kind === 'wonder'); SC.pickFromPack(r, 0); eq(r.charts.length, 1); });
+t('bare deck has 40', () => eq(SC.newRun('B', 'bare').cards.length, 40));
+t('zodiac deck levels', () => eq(SC.newRun('Z', 'zodiac').levels.arc, 2));
+t('spirit deck wonder', () => ok(SC.CHART[SC.newRun('SP', 'spirit').charts[0]].kind === 'wonder'));
+t('stake 7 hand size', () => eq(SC.handSize(SC.newRun('S7', 'classic', { stake: 7 })), 7));
+t('stake 6 pack cost', () => eq(SC.packCost(SC.newRun('S6', 'classic', { stake: 6 }), 'star'), 5));
+t('tier-2 instrument needs tier 1', () => { for (let i = 0; i < 40; i++) { const r = SC.newRun('T' + i); r.phase = 'cleared'; SC.advance(r); ok(!SC.INST[r.shop.instrument].req); } });
+t('eclipse ward', () => { const a = SC.newRun('EW'); a.night = 2; const b = SC.newRun('EW'); b.night = 2; b.instruments = ['ward']; eq(SC.targetFor(b), Math.round(SC.targetFor(a) * 0.85)); });
+t('great dome 2 levels', () => { const r = SC.newRun('GD'); r.instruments = ['dome', 'dome2']; r.dust = 20; SC.openShop(r); SC.buyTelescope(r); eq(r.levels[r.shop.telescope], 3); eq(r.dust, 18); });
+t('juggle tag', () => { const r = SC.newRun('JT'); r.tags['0:0'] = 'juggle'; SC.skipNight(r); SC.startNight(r); eq(r.hand.length, 11); });
+t('double tag', () => { const r = SC.newRun('DT'); r.tags['0:0'] = 'double'; r.tags['0:1'] = 'dust'; const d = r.dust; SC.skipNight(r); SC.skipNight(r); eq(r.dust, d + 24); });
+t('beacon grows per night', () => { const r = SC.startNight(SC.newRun('BC')); r.comets = ['beacon']; r.target = 1; SC.play(r, [r.hand[0].id]); eq(r.cstate.beacon, 2); });
+t('lucky star free reroll', () => { const r = SC.newRun('LS'); r.comets = ['freeroll']; SC.openShop(r); eq(r.shop.reroll, 0); r.dust = 10; SC.reroll(r); eq(r.dust, 10); eq(r.shop.reroll, 3); });
 
 // Balance smoke test: a simple greedy bot should clear sector 1 often but not win easily.
 function bot(seed) { return botDeck(seed, 'classic'); }

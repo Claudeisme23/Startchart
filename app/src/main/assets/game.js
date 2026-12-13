@@ -6,7 +6,7 @@
   const VS = '\uFE0E';
   const GLYPH = { ember: '✸', halley: '☄', solar: '☼', tidal: '☾', blue: '★', violet: '✺', twins: 'Ⅱ', small: '∙', royal: '♛', path: '➶', swarm: '✷', frugal: '≋', echo: '◎', miser: '¤', core: '◉', aurora: '❖', ace: '✧', nova: '✶', odd: '⁂', even: '∷', tri: '△', longarc: '⌒', bloom: '❀', first: '☉', steady: '◌', deep: '⊙', opening: '▶', mine: '⛏', snow: '❄', empty: '○', engine: '⚙', accrete: '◍', queen: '♕', kingdom: '♔', lastlight: '☽', sunpair: '☀', wax: '✉', royalecho: '♚', lowtide: '≈', four: '⊞', smear: '◐', bank: '₪', astro: '✡', holo: '◫', trinary: '⟁', tetrad: '✠', spectrum: '✺', gravity: '⊛', horizon: '◎' };
   const CGLYPH = { forge: '✦', flame: '♨', pulse: '◈', hoard: '¤', anvil: '▣', prism: '◇', dawn: '☀', tide: '☾', spark: '★', veil: '✺', rise: '▲', cull: '✕', mirror: '⧉', purse: '✚', seer: '◉', gift: '☄', gleam: '✧' };
-  const PGLYPH = { star: '★', chart: '✦', scope: '◎' };
+  const PGLYPH = { star: '★', chart: '✦', scope: '◎', wonder: '❂' };
   const NIGHT_STYLE = [{ c: '#2f7de1', g: '◐' }, { c: '#7b4fe0', g: '●' }, { c: '#d62a4f', g: '◉' }];
   const $ = id => document.getElementById(id);
   const SAVE = 'starchart.run.v1', META = 'starchart.meta.v1';
@@ -72,19 +72,19 @@
     const ed = edOverride !== undefined ? edOverride : (run && run.cometEd && run.cometEd[id]);
     el.className = 'comet r' + c.rarity + (idle ? ' idle' : '') + (ed ? ' ed-' + ed : ''); el.dataset.id = id;
     el.style.animationDelay = (Math.random() * -3) + 's';
-    el.innerHTML = `<span class="g">${(GLYPH[id] || '☄') + VS}</span><span class="nm">${c.name}</span>${ed ? `<div class="edl ed-${ed}"></div>` : ''}`;
+    el.innerHTML = `<span class="g">${(GLYPH[id] || c.g || '☄') + VS}</span><span class="nm">${c.name}</span>${ed ? `<div class="edl ed-${ed}"></div>` : ''}`;
     el.onclick = () => onTap ? onTap(id) : sheet(`<h2>${c.name}</h2><p style="text-align:center">${cometText(id, ed)}</p>`);
     return el;
   }
   function cometText(id, ed) {
     const c = SC.COMET[id]; let t = c.text;
-    if (c.track && run && run.cstate && run.cstate[c.track]) t += `<br><span class="lbl">Now: ${c.track === 'gravity' ? '×' + num(1 + run.cstate.gravity) : '+' + run.cstate[c.track]}</span>`;
+    if (c.track && run && run.cstate && run.cstate[c.track]) t += `<br><span class="lbl">Now: ${(c.track === 'gravity' || c.xtrack) ? '×' + num(1 + run.cstate.gravity) : '+' + run.cstate[c.track]}</span>`;
     if (ed) t += `<br><b class="ed-name">${EDITIONS[ed].name}</b>: ${EDITIONS[ed].text}`;
     return t;
   }
   function chartEl(id, onTap) {
-    const ch = SC.CHART[id]; const el = document.createElement('div'); el.className = 'chart'; el.dataset.id = id;
-    el.innerHTML = `<span class="g">${(CGLYPH[id] || '✦') + VS}</span><span class="nm">${ch.name.replace(/^(The |Le |La |Les |L')/, '')}</span>`;
+    const ch = SC.CHART[id]; const el = document.createElement('div'); el.className = 'chart' + (ch.kind ? ' k-' + ch.kind : ''); el.dataset.id = id;
+    el.innerHTML = `<span class="g">${(CGLYPH[id] || '✦') + VS}</span><span class="nm">${ch.name.replace(/^(The |Le |La |Les |L')/, '').replace(/ Map$/, '').replace(/^Carte : /, '')}</span>`;
     if (onTap) el.onclick = () => onTap(id); return el;
   }
   function chartRow(box) {
@@ -151,8 +151,9 @@
       <p>Each night you hold 8 stars. Pick up to 5 and tap <b>Sight</b> to play a constellation. Its score is <span class="chipL">Light</span> × <span class="chipG">Glow</span>. Every scoring star adds its own Light.</p>
       <p>Hit the target before your 4 Sightings run out. <b>Cloud</b> swaps up to 5 stars for new ones.</p>
       <p>A sector has three nights. The third is an <b>Eclipse</b> with a twist. Clear 8 sectors to chart the sky.</p>
-      <p>Between nights, spend Stardust on <b>Comets</b> that bend every hand, <b>Telescopes</b> that level up a constellation, and <b>Packs</b>.</p>
+      <p>Between nights, spend Stardust on <b>Comets</b> that bend every hand, <b>Telescopes</b> that level up a constellation, <b>Packs</b> and <b>Instruments</b>.</p>
       <p><b>Charts</b> are one-use cards you hold (2 at most). Select stars, then tap a Chart to upgrade them. Upgraded stars stay in your deck for the whole run. Hold a star to see what it does.</p>
+      <p><b>Starmaps</b> level up one constellation. <b>Wonders</b> are rare and strong, but each one has a cost.</p>
       <p>You earn 1 Stardust interest for every 5 you hold at the end of a night, up to 3.</p>${conTable()}`);
   }
   function settings() {
@@ -428,6 +429,7 @@
     const chosen = run.hand.filter(c => sel.includes(c.id)).sort((a, b) => sel.indexOf(a.id) - sel.indexOf(b.id));
     const before = run.score;
     const res = SC.play(run, sel.slice()); sel = []; save();
+    if (res.shattered && res.shattered.length) setTimeout(() => { sfx('deny'); toast(res.shattered.length > 1 ? `${res.shattered.length} Crystal stars shattered` : 'A Crystal star shattered'); }, 900);
     const pbox = $('played'); pbox.innerHTML = ''; const scoringIds = new Set(res.scoring.map(c => c.id));
     const els = chosen.map(c => { const el = cardEl(c, scoringIds.has(c.id) ? '' : 'dim'); pbox.appendChild(el); return el; });
     document.querySelectorAll('#hand .card').forEach(el => { if (chosen.some(c => c.id === +el.dataset.id)) el.style.visibility = 'hidden'; });
@@ -522,7 +524,7 @@
   function shopScreen() {
     FX.mood('shop');
     const s = run.shop; $('shopDust').textContent = run.dust;
-    const box = $('offers'); box.innerHTML = '';
+    const box = $('offers'); box.innerHTML = ''; box.classList.toggle('three', s.comets.length > 2);
     if (!s.comets.length) box.innerHTML = '<p class="hint" style="align-self:center">Sold out. Reroll for more.</p>';
     s.comets.forEach(id => {
       const c = SC.COMET[id]; const ed = s.eds && s.eds[id]; const cost = SC.cometCost(run, id); const d = document.createElement('div'); d.className = 'offer';
@@ -535,7 +537,7 @@
     const pk = $('packs'); pk.innerHTML = '';
     s.packs.forEach((p, i) => {
       const def = PACKS[p.kind]; const d = document.createElement('div'); d.className = 'pack-offer' + (p.bought ? ' sold' : '');
-      d.innerHTML = `<div class="pack p-${p.kind}"><span>${PGLYPH[p.kind] + VS}</span></div><div class="t-txt"><b>${def.name}</b><span class="pdesc"><br>${def.text}</span></div><button class="btn blue tiny" ${p.bought || run.dust < def.cost ? 'disabled' : ''}>${p.bought ? 'Opened' : '✺' + def.cost}</button>`;
+      d.innerHTML = `<div class="pack p-${p.kind}"><span>${PGLYPH[p.kind] + VS}</span></div><div class="t-txt"><b>${def.name}</b><span class="pdesc"><br>${def.text}</span></div><button class="btn blue tiny" ${p.bought || run.dust < SC.packCost(run, p.kind) ? 'disabled' : ''}>${p.bought ? 'Opened' : '✺' + SC.packCost(run, p.kind)}</button>`;
       d.querySelector('button').onclick = () => { try { SC.buyPack(run, i); sfx('buy'); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } };
       pk.appendChild(d);
     });
@@ -547,8 +549,8 @@
     const bi = $('buyInst'); if (bi) bi.onclick = () => { try { SC.buyInstrument(run); sfx('buy'); buzz(25); const [x, y] = centerOf(bi); FX.burst(x, y, '#7ad7ff'); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } };
     const con = SC.CON[s.telescope]; const lv = run.levels[s.telescope] || 1;
     $('telescope').innerHTML = s.telescopeBought ? `<div class="pack p-scope" style="opacity:.4"><span>🔭${VS}</span></div><div class="t-txt"><b>${con.name}</b> is now lvl.${lv}</div>` :
-      `<div class="pack p-scope"><span>🔭${VS}</span></div><div class="t-txt"><b>Telescope: ${con.name}</b><br>lvl.${lv} → ${lv + 1}<br><span class="chipL">+${con.perLevel[0]} Light</span> <span class="chipG">+${con.perLevel[1]} Glow</span></div><button class="btn blue tiny" id="buyTel">✺${CONFIG.telescopeCost}</button>`;
-    const bt = $('buyTel'); if (bt) { bt.disabled = run.dust < CONFIG.telescopeCost; bt.onclick = () => { try { SC.buyTelescope(run); sfx('buy'); buzz(20); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } }; }
+      `<div class="pack p-scope"><span>🔭${VS}</span></div><div class="t-txt"><b>Telescope: ${con.name}</b><br>lvl.${lv} → ${lv + 1}<br><span class="chipL">+${con.perLevel[0]} Light</span> <span class="chipG">+${con.perLevel[1]} Glow</span></div><button class="btn blue tiny" id="buyTel">✺${SC.teleCost(run)}</button>`;
+    const bt = $('buyTel'); if (bt) { bt.disabled = run.dust < SC.teleCost(run); bt.onclick = () => { try { SC.buyTelescope(run); sfx('buy'); buzz(20); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } }; }
     $('btnReroll').innerHTML = `Reroll<br>✺${s.reroll}`; $('btnReroll').disabled = run.dust < s.reroll;
     $('interestNote').textContent = `Interest next night: +${SC.interestFor(run)} ✺`;
     cometRow($('shopComets'), ownedComet); chartRow($('shopCharts'));
@@ -576,7 +578,7 @@
           const el = cardEl(o); el.style.position = 'relative'; el.style.top = '0'; d.appendChild(el);
           const bits = [o.enh && ENHANCEMENTS[o.enh].name, o.ed && EDITIONS[o.ed].name, o.seal && SEALS[o.seal].name].filter(Boolean);
           d.insertAdjacentHTML('beforeend', `<div class="desc">${rankLabel(o.rank)} ${SUIT[o.suit].name}<br>${bits.join(', ')}</div>`);
-        } else if (pk.kind === 'chart') { d.appendChild(chartEl(o)); d.insertAdjacentHTML('beforeend', `<div class="desc">${SC.CHART[o].text}</div>`); }
+        } else if (pk.kind === 'chart' || pk.kind === 'wonder') { d.appendChild(chartEl(o)); d.insertAdjacentHTML('beforeend', `<div class="desc">${SC.CHART[o].text}</div>`); }
         else { const c = SC.CON[o], lv = run.levels[o] || 1; d.insertAdjacentHTML('beforeend', `<div class="pack p-scope"><span>◎</span></div><div class="desc"><b>${c.name}</b><br>lvl.${lv} → ${lv + 1}</div>`); }
         d.onclick = () => { choice = i; box.querySelectorAll('.pack-opt').forEach((x, j) => x.classList.toggle('picked', j === i)); sh.querySelector('#pTake').disabled = false; sfx('select'); };
         box.appendChild(d);

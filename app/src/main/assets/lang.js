@@ -84,6 +84,90 @@
     },
     nightNames: ['Crépuscule', 'Minuit', 'Éclipse']
   };
+  // ---- v0.17 French content ----
+  const MORE_FR = {
+    ENHANCEMENTS: { crystal: ['Cristal', '×2 Halo quand elle marque. 1 chance sur 4 de se briser'], meteor: ['Météorite', '+50 Lumière. Marque toujours, sans rang ni couleur'], ember: ['Braise', '+2 Halo par Visée déjà jouée cette nuit'] },
+    SEALS: { nova: ['Sceau nova', '+2 Poussière quand tu la chasses d\'un Nuage'] },
+    PACKS: { wonder: ['Pack Merveille', 'Choisis 1 Merveille sur 2 : des cartes rares à double tranchant'] },
+    COMETS: {
+      sunflare: ['Éruption solaire', 'Les Soleils donnent +30 Lumière'], moonbeam: ['Rayon de lune', 'Les Lunes donnent +30 Lumière'], starlit: ['Étoilé', 'Les Étoiles donnent +30 Lumière'], nebdust: ['Poudre de nébuleuse', 'Les Nébuleuses donnent +30 Lumière'],
+      helios: ['Hélios', 'Les Soleils donnent ×1,25 Halo'], selene: ['Séléné', 'Les Lunes donnent ×1,25 Halo'], zenith: ['Zénith', 'Les Étoiles donnent ×1,25 Halo'], nyx: ['Nyx', 'Les Nébuleuses donnent ×1,25 Halo'],
+      dayguard: ['Garde du jour', 'Chaque Soleil gardé en main donne +3 Halo'], nightguard: ['Garde de nuit', 'Chaque Lune gardée en main donne +3 Halo'], skyguard: ['Garde du ciel', 'Chaque Étoile gardée en main donne +3 Halo'], mistguard: ['Garde des brumes', 'Chaque Nébuleuse gardée en main donne +3 Halo'],
+      deuce: ['Étincelle double', 'Les 2 donnent ×1,5 Halo'], seven: ['Septième ciel', 'Les 7 donnent +7 Halo'], ten: ['Decima', 'Les 10 donnent +10 Lumière et +4 Halo'], jack: ['Valet de givre', 'Les Valets donnent +6 Halo'],
+      king: ['Roi Soleil', 'Les Rois donnent ×1,5 Halo'], aceheld: ['As caché', 'Chaque As gardé en main donne +8 Halo'], fib: ['Spirale d\'or', 'A, 2, 3, 5 et 8 donnent +8 Halo'], primes: ['Orbite première', '2, 3, 5 et 7 donnent +20 Lumière et +2 Halo'],
+      plain: ['Ciel simple', 'Les cartes de 2 à 10 donnent +2 Halo'], faceheld: ['Garde royale', 'Chaque V, D ou R gardé en main donne +3 Halo'], facex: ['Décret royal', 'V, D et R donnent ×1,25 Halo'], lowx: ['Outsider', 'Les cartes de 2 à 6 donnent ×1,2 Halo'],
+      twinlight: ['Feux jumeaux', '+60 Lumière si la main contient un Double binaire'], binlight: ['Étoile double', '+50 Lumière si la main contient un Binaire'], trilight: ['Triade', '+80 Lumière si la main contient un Trio'],
+      quadglow: ['Quadrastre', '+20 Halo si la main contient un Quatuor'], quadlight: ['Ciel carré', '+150 Lumière si la main contient un Quatuor'], orbitg: ['Orbital', '+15 Halo si la main est une Orbite'],
+      orbitx: ['Orbite parfaite', '×2,5 Halo si la main est une Orbite'], twinx: ['Pulsar binaire', '×2 Halo si la main contient un Double binaire'], arcx: ['Lumière d\'arc', '×2,5 Halo si la main est un Arc'],
+      flushx: ['Cœur d\'amas', '×2 Halo si la main est un Amas'], novax: ['Hypernova', '×4 Halo si la main est une Supernova'], loner: ['Loup solitaire', '×3 Halo si la main est une Étoile seule'],
+      lonel: ['Solitude', '+100 Lumière si la main est une Étoile seule'], bigbang: ['Big Bang', '+40 Halo si la main est une Supernova'], rainbow: ['Arc-en-ciel', '+15 Halo si la main est un Arc ou un Amas'],
+      five: ['Main pleine', '×1,5 Halo si tu joues 5 cartes'], single: ['Tête d\'épingle', '+20 Halo si tu joues une seule carte'], duo: ['Duo', '+10 Halo si tu joues exactement 2 cartes'],
+      noclouds: ['Nuit claire', '×2 Halo quand il ne te reste aucun Nuage'], stormchase: ['Chasseur d\'orage', '+4 Halo par Nuage utilisé cette nuit'], rich: ['Ciel riche', '+2 Lumière par Poussière détenue'],
+      poor: ['Humble étoile', '+12 Halo si tu as 5 Poussières ou moins'], fat: ['Paquet plein', '×1,5 Halo si ton paquet a 52 étoiles ou plus'], lean: ['Paquet maigre', '+3 Halo par étoile en dessous de 52'],
+      heavy: ['Main lourde', '+10 Lumière par carte restant en main'], midoil: ['Veille de minuit', '×1,5 Halo pendant les nuits Minuit'], dusksong: ['Chant du soir', '+10 Halo pendant les Crépuscules'],
+      corona: ['Couronne', '×2 Halo pendant les Éclipses'], distant: ['Lumière lointaine', '+2 Halo par secteur atteint'], choir: ['Chœur de comètes', '+3 Halo par Comète possédée'],
+      mono: ['Monochrome', '×2 Halo si toutes les cartes jouées ont la même couleur'], kaleido: ['Kaléidoscope', '+4 Halo par couleur parmi les cartes jouées'], sorted: ['Ciel trié', '+40 Lumière si tu joues de la plus basse à la plus haute'],
+      second: ['Seconde vue', '×1,5 Halo à la deuxième Visée de la nuit'], encore: ['Bis', '+15 Halo si cette constellation a déjà été jouée cette nuit'], fresh: ['Œil neuf', '+8 Halo si cette constellation est nouvelle cette nuit'],
+      carto: ['Cartographe', '+3 Halo par niveau de la constellation jouée'], grinder: ['Polisseur', '+15 Lumière par niveau de la constellation jouée'], grandatlas: ['Grand atlas', '+1 Halo par niveau de Télescope gagné'],
+      lastecho: ['Dernier écho', 'La dernière carte qui marque compte deux fois'], aceecho: ['Écho des As', 'Les As marquent deux fois'], midecho: ['Écho du milieu', '6, 7, 8 et 9 marquent deux fois'],
+      forgeecho: ['Écho de forge', 'Les étoiles améliorées marquent deux fois'], pairecho: ['Écho binaire', 'Si la main est un Binaire, les deux cartes marquent deux fois'], triple: ['Triple écho', 'La première carte qui marque compte 3 fois'],
+      tithe: ['Dîme dorée', '+1 Poussière par Comète possédée chaque nuit'], sectorpay: ['Solde de secteur', '+ le numéro du secteur en Poussière chaque nuit'], bounty: ['Prime', '+8 Poussière après chaque Éclipse'],
+      piggy: ['Tirelire', '+4 Poussière si tu en as 20 ou plus'], swift: ['Étoile rapide', '+2 Poussière par Visée restante'], collector: ['Collectionneur', '+1 Poussière par tranche de 10 étoiles du paquet'],
+      treasury: ['Trésorerie', '+2 Poussière par V, D ou R restant en main'], fullmoon: ['Pleine lune', '+6 Poussière si tu réussis une nuit en une Visée'],
+      beacon: ['Phare', 'Gagne +2 Halo par nuit réussie'], archive: ['Archives stellaires', 'Gagne +15 Lumière par nuit réussie'], scrap: ['Ferraille stellaire', 'Gagne +3 Halo par étoile détruite'],
+      reader: ['Lecteur d\'atlas', 'Gagne +2 Halo par Atlas utilisé'], gambler: ['Joueur', 'Gagne +1 Halo par relance'], salvage: ['Récupérateur', 'Gagne ×0,25 Halo par Comète vendue'],
+      wander: ['Vagabond', 'Gagne +4 Halo par nuit passée'], mule: ['Mule', 'Gagne +10 Lumière par pack ouvert'], riptide: ['Contre-courant', 'Gagne +1 Halo à chaque Nuage'],
+      massive: ['Supermassif', 'Gagne ×0,05 Halo par Visée jouée'], shower: ['Pluie de météores', 'Chaque carte jouée marque'], masq: ['Mascarade', 'Chaque étoile compte comme V, D ou R pour les Comètes'],
+      freeroll: ['Bonne étoile', 'La première relance de chaque Observatoire est gratuite'], juggler: ['Jongleur', '+1 carte en main'], drifter: ['Dériveur', '+1 Nuage chaque nuit'],
+      nightwatch: ['Veilleur', '+1 Visée chaque nuit'], prismx: ['Comète prisme', 'Les étoiles Prisme donnent ×2 Halo']
+    },
+    CHARTS: {
+      crystal: ['Le Cristal', 'Rends 1 étoile choisie Cristal'], meteor: ['Le Météore', 'Change jusqu\'à 2 étoiles choisies en Météorites'], hearth: ['Le Foyer', 'Donne Braise à jusqu\'à 2 étoiles choisies'],
+      twinseal: ['Les Jumeaux', 'Pose un Sceau jumeau sur 1 étoile choisie'], coinseal: ['La Pièce', 'Pose un Sceau d\'or sur 1 étoile choisie'], scroll: ['Le Parchemin', 'Pose un Sceau d\'atlas sur 1 étoile choisie'],
+      fall: ['La Chute', 'Baisse jusqu\'à 2 étoiles choisies d\'un rang'], lantern: ['La Lanterne', 'Rends 1 étoile choisie Miroitante'], scales: ['La Balance', 'Gagne la valeur de revente de tes Comètes (max 30)'],
+      wanderer: ['Le Voyageur', 'Copie le dernier Atlas utilisé'], emperor: ['L\'Empereur', 'Crée 2 Atlas au hasard (si place)'], oracle: ['L\'Oracle', 'Crée 2 Cartes célestes au hasard (si place)'],
+      aura: ['Aura', 'Donne une édition au hasard à 1 étoile choisie'], wraith: ['Spectre', 'Crée une Comète rare. Ta Poussière tombe à 0'], sigil: ['Sigil', 'Change toutes tes étoiles en main en une couleur au hasard'],
+      ouija: ['Ouija', 'Change toutes tes étoiles en main en un rang au hasard. -1 carte en main'], ecto: ['Ectoplasme', 'Rends une Comète au hasard Vide. -1 carte en main'],
+      immolate: ['Immolation', 'Détruis 5 étoiles au hasard en main. +20 Poussière'], hex: ['Maléfice', 'Rends une Comète au hasard Prismatique. Détruis les autres'],
+      incant: ['Incantation', 'Détruis 1 étoile choisie. Ajoute 4 étoiles chiffrées améliorées'], familiar: ['Familier', 'Détruis 1 étoile choisie. Ajoute 3 V, D ou R améliorés'],
+      grim: ['Faucheuse', 'Détruis 1 étoile choisie. Ajoute 2 As améliorés'], singularity: ['Singularité', 'Monte toutes les constellations d\'un niveau'], cryptid: ['Cryptide', 'Ajoute 2 copies d\'1 étoile choisie à ton paquet']
+    },
+    ECLIPSES: {
+      mirage: ['Mirage', 'Les cartes de 6 à 10 sont éclipsées'], heist: ['Vol de couronne', 'Les As sont éclipsés'], heavy: ['Ciel lourd', 'Deux cartes de moins en main'],
+      longnight: ['Longue nuit', 'Objectif doublé'], drought: ['Sécheresse', 'Un seul Nuage cette nuit'], tax: ['Taxe des nuages', 'Perds 2 Poussières par Nuage'],
+      crowd: ['Ciel bondé', 'Joue au moins 3 cartes'], halflight: ['Lumière faible', 'La Lumière de base de chaque main est divisée par deux'], cold: ['Queue froide', 'Ta Comète la plus à gauche ne fait rien'],
+      hollow: ['Main creuse', 'Les étoiles gardées en main ne font rien'], flint: ['Silex', 'Lumière et Halo de base divisés par deux'], dimarc: ['Ciel tordu', 'Arc et Amas marquent moitié moins'],
+      vessel: ['Vase violet', 'Objectif 2,5 fois plus haut']
+    },
+    DECKS: {
+      bare: ['Ciel nu', 'Ni V, ni D, ni R : 40 étoiles', 'Joue 3 parties'], chaos: ['Paquet Chaos', 'Chaque étoile a un rang et une couleur au hasard', 'Atteins le secteur 2'],
+      spirit: ['Paquet Esprit', 'Commence avec une Merveille au hasard', 'Atteins le secteur 3'], merchant: ['Paquet Marchand', 'Relances -2. Comètes 1 de moins', 'Joue 5 parties'],
+      zodiac: ['Paquet Zodiaque', 'Toutes les constellations au niveau 2, mais 1 Nuage de moins', 'Atteins le secteur 6'], painted: ['Paquet peint', '+2 cartes en main, mais 1 place de Comète de moins', 'Atteins le secteur 7'],
+      voiddeck: ['Paquet du Vide', '+2 places de Comète, mais 1 Visée de moins', 'Gagne 2 parties']
+    },
+    STAKES: [['Ciel cendré', 'Les packs coûtent 1 de plus'], ['Ciel du Vide', '1 carte de moins en main']],
+    INSTRUMENTS: {
+      lens2: ['Grande lentille', '+1 carte en main en plus'], tripod2: ['Monture stellaire', '+1 Visée de plus chaque nuit'], fan2: ['Souffleur d\'orage', '+1 Nuage de plus chaque nuit'],
+      rack2: ['Coffre à comètes', '+1 place de Comète en plus'], ledger2: ['Trésor stellaire', 'Plafond d\'intérêts +5 encore'], coupon2: ['Coupon doré', 'Relances encore 2 moins chères'],
+      satchel2: ['Malle d\'atlas', '+1 place d\'Atlas en plus'], mirror2: ['Réseau prismatique', 'Éditions de Comète encore plus fréquentes'], scanner: ['Scanner céleste', '+1 Comète en vente dans chaque Observatoire'],
+      clearance: ['Soldes', 'Les Comètes coûtent 1 de moins'], clearance2: ['Liquidation', 'Les Comètes coûtent encore 1 de moins'], packdeal: ['Bon plan', 'Les packs coûtent 1 de moins'],
+      packdeal2: ['Gros lot', 'Les packs coûtent encore 1 de moins'], dome: ['Dôme stellaire', 'Le Télescope coûte 2 de moins'], dome2: ['Grand dôme', 'Le Télescope donne 2 niveaux'],
+      seedbank: ['Banque de graines', '+1 Poussière par Visée restante'], seedbank2: ['Coffre à graines', '+1 Poussière de plus par Visée restante'], ward: ['Garde d\'éclipse', 'Objectifs d\'Éclipse 15 % plus bas'],
+      ward2: ['Bouclier d\'éclipse', 'Objectifs d\'Éclipse encore 15 % plus bas'], filter: ['Filtre de rareté', 'Comètes rares deux fois plus fréquentes'], course: ['Cap tracé', 'Les packs offrent 1 choix de plus'],
+      magnet: ['Aimant à poussière', '+3 Poussière après chaque nuit'], vault: ['Coffre stellaire', 'Intérêts par tranche de 4 au lieu de 5']
+    },
+    TAGS: {
+      rare: ['Rare', 'Une Comète rare gratuite'], tshimmer: ['Miroitant', 'Une Comète devient Miroitante'], tradiant: ['Radieux', 'Une Comète devient Radieuse'], tprism: ['Prismatique', 'Une Comète devient Prismatique'],
+      tvoid: ['Vide', 'Une Comète devient Vide'], wonder: ['Merveille', 'Une Merveille gratuite'], map: ['Carte', 'Une Carte céleste gratuite'], double: ['Double', 'Le prochain bonus compte deux fois'],
+      juggle: ['Jonglage', '+3 cartes en main la nuit suivante'], eclreroll: ['Relance', 'Change l\'Éclipse de ce secteur'], windfall: ['Aubaine', 'Double ta Poussière (max +25)'],
+      handy: ['Habile', '+1 par Visée jouée (max 25)'], cloudy: ['Nuageux', '+1 par Nuage utilisé (max 25)'], meteor: ['Météore', 'Ta constellation favorite +2 niveaux'],
+      orbital: ['Orbital', 'Une constellation au hasard +3 niveaux'], topup: ['Recharge', 'Jusqu\'à 2 Comètes communes'], speed: ['Vitesse', '+4 par nuit passée']
+    }
+  };
+  for (const k of Object.keys(MORE_FR)) {
+    if (k === 'STAKES') DATA_FR.STAKES = DATA_FR.STAKES.concat(MORE_FR.STAKES);
+    else DATA_FR[k] = Object.assign({}, DATA_FR[k] || {}, MORE_FR[k]);
+  }
   function applyData(D) {
     if (!FR || !D) return;
     const F = DATA_FR;
@@ -96,6 +180,7 @@
     for (const [k, t] of Object.entries(F.PACKS)) if (D.PACKS[k]) { D.PACKS[k].name = t[0]; D.PACKS[k].text = t[1]; }
     byId(D.COMETS, F.COMETS, (o, t) => { o.name = t[0]; o.text = t[1]; });
     byId(D.CHARTS, F.CHARTS, (o, t) => { o.name = t[0]; o.text = t[1]; });
+    D.CHARTS.forEach(o => { if (o.kind === 'map') { const c = D.CONSTELLATIONS.find(x => x.id === o.con); o.name = 'Carte : ' + c.name; o.text = 'Monte ' + c.name + ' d\'un niveau'; } });
     byId(D.ECLIPSES, F.ECLIPSES, (o, t) => { o.name = t[0]; o.text = t[1]; });
     byId(D.DECKS, F.DECKS, (o, t) => { o.name = t[0]; o.text = t[1]; if (o.unlock && t[2]) o.unlock = Object.assign({}, o.unlock, { text: t[2] }); });
     byId(D.HEROES || [], F.HEROES, (o, t) => { o.name = t[0]; o.role = t[1]; o.text = t[2]; if (o.unlock && t[3]) o.unlock = Object.assign({}, o.unlock, { text: t[3] }); });
@@ -134,7 +219,9 @@
     'not enough stardust': 'Pas assez de Poussière', 'comet slots full': 'Emplacements de Comète pleins', 'chart slots full': 'Emplacements d\'Atlas pleins', 'sold out': 'Épuisé',
     'no clouds left': 'Plus de Nuages', 'cannot skip an Eclipse': 'Impossible de passer une Éclipse', 'not for sale': 'Pas à vendre', 'none for sale': 'Rien à vendre',
     'discard 1 to 5 cards': 'Choisis 1 à 5 cartes', 'cannot play': 'Impossible de jouer', 'card not in hand': 'Carte absente de la main', 'not owned': 'Non possédée', 'bad choice': 'Choix invalide',
-    'Instrument': 'Instrument', 'Telescope': 'Télescope'
+    'Instrument': 'Instrument', 'Telescope': 'Télescope',
+    'A Crystal star shattered': 'Une étoile Cristal s\'est brisée', 'Ranks lowered': 'Rangs baissés', 'Ranks changed': 'Rangs changés', 'Every constellation leveled up': 'Toutes les constellations montent d\'un niveau',
+    'No Comet for that': 'Aucune Comète pour ça', 'No Chart used yet': 'Aucun Atlas utilisé pour l\'instant', 'Your hand is too small': 'Ta main est trop petite'
   };
   const PAT = [
     [/^Tap up to (\d+) stars$/, 'Choisis jusqu\'à $1 étoiles'],
@@ -180,6 +267,8 @@
     [/^Select (\d+) to (\d+) stars$/, 'Choisis $1 à $2 étoiles'],
     [/^play 1 to (\d+) cards$/, 'Joue 1 à $1 cartes'],
     [/^play exactly (\d+) cards$/, 'Joue exactement $1 cartes'],
+    [/^play at least (\d+) cards$/, 'Joue au moins $1 cartes'],
+    [/^(\d+) Crystal stars shattered$/, '$1 étoiles Cristal se sont brisées'],
     [/^ · saves automatically$/, ' · sauvegarde auto'],
     [/^Paused$/, 'Pause']
   ];
@@ -226,6 +315,7 @@
       <p>Un secteur compte trois nuits. La troisième est une <b>Éclipse</b> avec un piège. Termine 8 secteurs pour cartographier le ciel.</p>
       <p>Entre les nuits, dépense ta Poussière en <b>Comètes</b> qui modifient chaque main, en <b>Télescopes</b> qui montent une constellation, en <b>Packs</b> et en <b>Instruments</b>.</p>
       <p>Les <b>Atlas</b> sont des cartes à usage unique (2 au plus). Choisis des étoiles, puis touche un Atlas pour les améliorer. Les étoiles améliorées restent dans ton paquet toute la partie. Maintiens une étoile pour voir son effet.</p>
+      <p>Les <b>Cartes célestes</b> montent une constellation d'un niveau. Les <b>Merveilles</b> sont rares et puissantes, mais chacune a un prix.</p>
       <p>Tu gagnes 1 Poussière d'intérêt pour chaque tranche de 5 détenue en fin de nuit, jusqu'à 3.</p>`;
 
   // ---------------- live translation of the DOM ----------------
