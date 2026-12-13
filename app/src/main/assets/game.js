@@ -212,6 +212,7 @@
       const el = typeof st.el === 'function' ? st.el() : document.querySelector(st.el);
       box.classList.remove('hidden');
       box.classList.toggle('passthru', !!st.wait);
+      if (el) { const r0 = el.getBoundingClientRect(); if (r0.top < 0 || r0.bottom > innerHeight) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} } }
       const place = () => {
         if (!el) return;
         const r = el.getBoundingClientRect(), p = 6, sp = $('spot');
@@ -219,13 +220,17 @@
         const cb = $('coachBox');
         if (r.top + r.height / 2 > innerHeight / 2) { cb.style.top = Math.max(10, r.top - p - cb.offsetHeight - 14) + 'px'; cb.style.bottom = ''; }
         else { cb.style.top = Math.min(innerHeight - cb.offsetHeight - 10, r.bottom + p + 14) + 'px'; cb.style.bottom = ''; }
+        // Never let the box leave the screen, or its Next button is unreachable.
+        cb.style.top = Math.max(10, Math.min(innerHeight - cb.offsetHeight - 10, parseFloat(cb.style.top) || 10)) + 'px';
       };
+      const onRs = () => place(); addEventListener('resize', onRs); setTimeout(place, 350);
       $('coachText').innerHTML = L(st.text);
       $('coachNext').classList.toggle('hidden', !!st.wait);
       place(); requestAnimationFrame(place);
       tutLock = st.lock || null;
       if (st.wait) await st.wait();
       else await new Promise(res => { $('coachNext').onclick = res; });
+      removeEventListener('resize', onRs);
     }
     tutLock = null; box.classList.add('hidden');
   }
