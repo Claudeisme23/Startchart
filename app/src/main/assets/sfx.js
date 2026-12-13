@@ -53,24 +53,33 @@
   // ---- Music: slow cosmic lounge loop, 4 chords, pad + arpeggio + soft kick ----
   const BPM = 84, BEAT = 60 / BPM;
   const CHORDS = [[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 62]]; // Am7 Fmaj7 G7 Em7
+  // Mood tracks: each screen mood gets its own progression, arpeggio and colour.
+  const TRACKS = {
+    calm: { ch: CHORDS, arp: [0, 1, 2, 3, 2, 1, 2, 3], cut: 900, kick: true },
+    midnight: { ch: [[52, 55, 59, 62], [48, 52, 55, 59], [50, 53, 57, 60], [47, 50, 54, 57]], arp: [0, 2, 1, 3, 0, 2, 3, 2], cut: 700, kick: true },
+    shop: { ch: [[60, 64, 67, 71], [57, 60, 64, 67], [65, 69, 72, 76], [67, 71, 74, 77]], arp: [0, 2, 3, 2, 1, 2, 3, 1], cut: 1400, kick: false, wave: 'square' },
+    eclipse: { ch: [[50, 53, 57, 60], [46, 50, 53, 57], [49, 52, 56, 59], [50, 53, 56, 60]], arp: [0, 1, 0, 2, 0, 3, 2, 1], cut: 600, kick: true, dbl: true },
+    win: { ch: [[60, 64, 67, 72], [65, 69, 72, 77], [67, 71, 74, 79], [60, 64, 67, 72]], arp: [0, 1, 2, 3, 3, 2, 1, 0], cut: 1800, kick: true, wave: 'square' }
+  };
+  let track = TRACKS.calm;
   function schedBar(t, i) {
-    const ch = CHORDS[i % CHORDS.length];
+    const T = track, ch = T.ch[i % T.ch.length];
     for (const m of ch) {
       for (const det of [-6, 6]) {
         const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-        o.type = 'sawtooth'; o.frequency.value = N(m - 12); o.detune.value = det; f.type = 'lowpass'; f.frequency.value = 900;
+        o.type = 'sawtooth'; o.frequency.value = N(m - 12); o.detune.value = det; f.type = 'lowpass'; f.frequency.value = T.cut;
         g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + BEAT); g.gain.linearRampToValueAtTime(0.0001, t + BEAT * 4);
         o.connect(f); f.connect(g); g.connect(musicBus); o.start(t); o.stop(t + BEAT * 4 + 0.1);
       }
     }
-    const arp = [0, 1, 2, 3, 2, 1, 2, 3];
+    const arp = T.dbl ? T.arp.concat(T.arp) : T.arp, sub = arp.length / 4;
     arp.forEach((k, j) => {
-      const at = t + j * BEAT / 2, o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = N(ch[k] + 12);
-      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.09, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + BEAT * 0.45);
-      o.connect(g); g.connect(musicBus); o.start(at); o.stop(at + BEAT / 2);
+      const at = t + j * BEAT / sub, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = T.wave || 'triangle'; o.frequency.value = N(ch[k] + 12);
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(T.wave ? 0.05 : 0.09, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + BEAT * 0.9 / sub);
+      o.connect(g); g.connect(musicBus); o.start(at); o.stop(at + BEAT / sub);
     });
-    for (let b = 0; b < 4; b++) {
+    for (let b = 0; b < (T.kick ? 4 : 0); b++) {
       const at = t + b * BEAT, o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine'; o.frequency.setValueAtTime(110, at); o.frequency.exponentialRampToValueAtTime(40, at + 0.15);
       g.gain.setValueAtTime(b % 2 ? 0.12 : 0.22, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2);
@@ -95,6 +104,7 @@
     get sfx() { return pref.sfx; }, get music() { return pref.music; },
     setSfx(v) { pref.sfx = v; save(); if (ensure()) sfxBus.gain.value = v ? 0.55 : 0; },
     setMusic(v) { pref.music = v; save(); if (!ensure()) return; musicBus.gain.value = v ? 0.22 : 0; v ? startMusic() : stopMusic(); },
+    track(name) { if (TRACKS[name]) track = TRACKS[name]; },
     pause() { if (ctx) ctx.suspend(); }, resume() { if (ctx) ctx.resume(); }
   };
   document.addEventListener('visibilitychange', () => document.hidden ? SFX.pause() : SFX.resume());

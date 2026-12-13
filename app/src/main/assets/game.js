@@ -15,6 +15,7 @@
   meta.tut = meta.tut || {};
 
   const sfx = (n, a) => window.SFX && SFX.play(n, a);
+  if (window.FX && FX.mood) { const m0 = FX.mood.bind(FX); FX.mood = n => { m0(n); window.SFX && SFX.track && SFX.track(n); }; }
   const buzz = ms => { try { window.SCNative && SCNative.vibrate(ms); } catch (e) {} };
   const save = () => { if (run && run.phase !== 'won' && run.phase !== 'lost') localStorage.setItem(SAVE, JSON.stringify(run)); else localStorage.removeItem(SAVE); };
   const saveMeta = () => localStorage.setItem(META, JSON.stringify(meta));
@@ -32,13 +33,18 @@
   // ---------- sizing ----------
   document.documentElement.style.setProperty('--paper', `url(${ART.paper()})`);
   function sizeCards() {
-    const W = Math.min(innerWidth, 520) - 20;
+    const vv = window.visualViewport, de = document.documentElement;
+    const vw = Math.min(innerWidth || 9999, de.clientWidth || 9999, vv ? vv.width : 9999, screen.width || 9999);
+    de.style.setProperty('--vw', vw + 'px');
+    const W = Math.min(vw, 520) - 20;
     const cw = Math.max(40, Math.min(72, Math.floor((W - 8) / 6.6), Math.floor(innerHeight / 13.5)));
     document.documentElement.style.setProperty('--cw', cw + 'px');
     document.documentElement.style.setProperty('--cwb', cw + 'px');
     if (run && $('play').classList.contains('active')) layoutHand();
   }
   addEventListener('resize', sizeCards);
+  window.visualViewport && visualViewport.addEventListener('resize', sizeCards);
+  [150, 600, 1500].forEach(t => setTimeout(sizeCards, t));
 
   // ---------- pieces ----------
   const PIPS = {
@@ -213,20 +219,37 @@
     show('title');
   }
   const logo = 'STARCHART'; $('logo').innerHTML = [...logo].map((ch, i) => `<span style="animation-delay:${i * -0.18}s">${ch}</span>`).join('');
-  function begin(seed, deck) { run = SC.newRun(seed, deck); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); }
+  function begin(seed, deck, opts = {}) { run = SC.newRun(seed, deck, opts); meta.runs++; saveMeta(); sel = []; save(); mapScreen(); }
   function deckPicker(seed) {
     let pickD = meta.lastDeck && SC.deckUnlocked(meta.lastDeck, meta) ? meta.lastDeck : 'classic';
-    sheet(`<h2>Choose a deck</h2><div class="deck-pick" id="deckPick"></div><div class="btns"><button class="btn blue big" id="dGo">Start run</button></div>`, s => {
-      const box = s.querySelector('#deckPick');
-      const paint = () => box.querySelectorAll('.dk').forEach(x => x.classList.toggle('picked', x.dataset.id === pickD));
+    const H = SC_DATA.HEROES, ST = SC_DATA.STAKES, maxStake = Math.min(ST.length - 1, meta.stakeMax || 0);
+    let pickH = meta.lastHero && SC.deckUnlocked(SC.HERO[meta.lastHero] || {}, meta) ? meta.lastHero : 'astra';
+    let pickS = Math.min(meta.lastStake || 0, maxStake);
+    sheet(`<h2>Choose a hero</h2><div class="hero-pick" id="heroPick"></div><h2>Choose a deck</h2><div class="deck-pick" id="deckPick"></div>
+      <h2>Sky</h2><div class="stake-pick" id="stakePick"></div><div class="btns"><button class="btn blue big" id="dGo">Start run</button></div>`, s => {
+      const box = s.querySelector('#deckPick'), hb = s.querySelector('#heroPick'), sb = s.querySelector('#stakePick');
+      const paint = () => { box.querySelectorAll('.dk').forEach(x => x.classList.toggle('picked', x.dataset.id === pickD)); hb.querySelectorAll('.hero').forEach(x => x.classList.toggle('picked', x.dataset.id === pickH)); paintStake(); };
+      H.forEach(h => {
+        const open = SC.deckUnlocked(h, meta), d = document.createElement('div');
+        d.className = 'hero' + (open ? '' : ' locked'); d.dataset.id = h.id;
+        d.innerHTML = `<div class="h-face" style="--hc:${open ? h.color : '#555'}">${open ? h.face : '🔒'}</div><b>${h.name}</b><small>${open ? h.text : h.unlock.text}</small>`;
+        d.onclick = () => { if (!open) { sfx('deny'); return toast(h.unlock.text + ' to unlock ' + h.name); } pickH = h.id; paint(); sfx('select'); }; hb.appendChild(d);
+      });
       SC_DATA.DECKS.forEach(dk => {
         const open = SC.deckUnlocked(dk, meta);
         const d = document.createElement('div'); d.className = 'dk' + (open ? '' : ' locked'); d.dataset.id = dk.id;
         d.innerHTML = `<div class="dk-back" style="--dc:${open ? dk.color : '#555'}"><span>${open ? '✦' : '🔒'}</span></div><div><b>${dk.name}</b><br><span>${open ? dk.text : 'Locked · ' + dk.unlock.text}</span></div>`;
         d.onclick = () => { if (!open) { sfx('deny'); return toast(dk.unlock.text + ' to unlock'); } pickD = dk.id; paint(); sfx('select'); }; box.appendChild(d);
       });
+      function paintStake() {
+        const st = ST[pickS];
+        sb.innerHTML = `<button class="btn grey tiny" id="sDown" ${pickS ? '' : 'disabled'}>◀</button><div class="st-now" style="--sc:${st.color}"><b>${st.name}</b><small>${pickS ? ST.slice(1, pickS + 1).map(x => x.text).join(' · ') : st.text}</small></div><button class="btn grey tiny" id="sUp" ${pickS < maxStake ? '' : 'disabled'}>▶</button>`;
+        sb.querySelector('#sDown').onclick = () => { pickS--; sfx('select'); paintStake(); };
+        sb.querySelector('#sUp').onclick = () => { pickS++; sfx('select'); paintStake(); };
+        if (maxStake < ST.length - 1) sb.insertAdjacentHTML('beforeend', `<div class="st-lock">Win on ${ST[maxStake].name} to unlock ${ST[maxStake + 1].name}</div>`);
+      }
       paint();
-      s.querySelector('#dGo').onclick = () => { meta.lastDeck = pickD; closeSheet(); begin(seed, pickD); };
+      s.querySelector('#dGo').onclick = () => { meta.lastDeck = pickD; meta.lastHero = pickH; meta.lastStake = pickS; saveMeta(); closeSheet(); begin(seed, pickD, { hero: pickH, stake: pickS }); };
     });
   }
   $('btnNew').onclick = () => deckPicker();
@@ -236,7 +259,7 @@
     const dl = meta.daily || { last: null, streak: 0, best: {} };
     if (dl.last !== dayKey(today)) { dl.streak = dl.last === dayKey(y) ? dl.streak + 1 : 1; dl.last = dayKey(today); }
     meta.daily = dl; saveMeta();
-    begin(SC.dailySeed(today), 'classic'); run.daily = dayKey(today); save();
+    begin(SC.dailySeed(today), 'classic', { hero: 'astra' }); run.daily = dayKey(today); save();
     toast(`Daily Sky · everyone gets this same sky today · streak ${dl.streak}`);
   };
   $('btnContinue').onclick = () => { try { run = SC.migrate(JSON.parse(localStorage.getItem(SAVE))); route(); } catch (e) { localStorage.removeItem(SAVE); title(); } };
@@ -257,7 +280,7 @@
   // ---------- night select ----------
   function mapScreen() {
     FX.mood('calm');
-    $('mapDust').textContent = run.dust; $('mapSeed').textContent = run.seed; $('mapSector').textContent = run.sector + 1;
+    $('mapDust').textContent = run.dust; $('mapSeed').textContent = run.seed; $('mapSector').textContent = (run.sector + 1) + (run.endless ? ' ∞' : ''); $('mapSector').nextElementSibling.style.display = run.endless ? 'none' : '';
     const box = $('nights'); box.innerHTML = '';
     for (let n = 0; n < CONFIG.nightsPerSector; n++) {
       const isE = n === CONFIG.nightsPerSector - 1; const e = isE ? SC.ECL[run.eclipses[run.sector]] : null; const ns = NIGHT_STYLE[n];
@@ -269,6 +292,9 @@
         <div class="n-target"><span class="lbl">Score at least</span><b>${fmt(SC.targetFor(run, run.sector, n))}</b><span class="n-reward">Reward ${'✺'.repeat(CONFIG.nightReward[n])}</span></div>
         <button class="btn ${n === run.night ? 'orange' : 'grey'}" ${n === run.night ? '' : 'disabled'}>${state}</button>`;
       if (n === run.night) d.querySelector('button').onclick = startNight;
+      const tg = !isE && n >= run.night && SC.tagFor(run, run.sector, n);
+      if (tg) { const T = SC.TAG[tg]; d.insertAdjacentHTML('beforeend', `<button class="btn ${n === run.night ? 'green' : 'grey'} tiny skip" ${n === run.night ? '' : 'disabled'}>Skip for ${T.g} ${T.name}<small>${T.text}</small></button>`);
+        if (n === run.night) d.querySelector('.skip').onclick = () => { const got = SC.skipNight(run); sfx('chart'); buzz(20); FX.surge(600); toast(`${T.name}: ${T.text}`); save(); mapScreen(); }; }
       box.appendChild(d);
     }
     cometRow($('mapComets'));
@@ -277,6 +303,7 @@
       meta.tut.map = 1; saveMeta();
       setTimeout(() => coach([
         { el: '.night.now', text: 'Each sector has three nights. Beat a night\'s target score to move on. The third night is an <b>Eclipse</b> with a nasty twist.' },
+        { el: '.night.now .skip', text: 'Short on time? <b>Skip</b> a Dusk or Midnight to grab its tag reward instead. Eclipses can\'t be skipped.' },
         { el: '#mapComets', text: 'Your <b>Comets</b> sit up here. They change how every hand scores. You\'ll buy them between nights.' }
       ]), 350);
     }
@@ -288,15 +315,17 @@
   }
 
   // ---------- play ----------
+  let handOrder = [];
   function sortedHand() {
     const h = run.hand.slice(); const so = SUITS.map(s => s.id);
+    if (sortBy === 'custom') { const pos = id => { const i = handOrder.indexOf(id); return i < 0 ? 999 + id : i; }; return h.sort((a, b) => pos(a.id) - pos(b.id)); }
     return sortBy === 'rank' ? h.sort((a, b) => b.rank - a.rank || so.indexOf(a.suit) - so.indexOf(b.suit)) : h.sort((a, b) => so.indexOf(a.suit) - so.indexOf(b.suit) || b.rank - a.rank);
   }
   function playScreen(deal) {
     const e = SC.currentEclipse(run) && SC.ECL[SC.currentEclipse(run)];
     FX.mood(e ? 'eclipse' : run.night === 1 ? 'midnight' : 'calm');
     const ns = NIGHT_STYLE[run.night];
-    $('nightName').textContent = `${CONFIG.nightNames[run.night]}  ${run.sector + 1}/8`;
+    $('nightName').textContent = `${CONFIG.nightNames[run.night]}  ${run.sector + 1}${run.endless ? ' ∞' : '/8'}`;
     $('nightBadge').style.background = ns.c; $('nightBadge').textContent = ns.g + VS;
     $('blindPanel').style.borderColor = e ? '#c0455d' : '';
     $('eclipseNote').classList.toggle('hidden', !e); if (e) $('eclipseNote').textContent = e.name + ': ' + e.text;
@@ -316,10 +345,26 @@
     sortedHand().forEach((c, i) => {
       const el = cardEl(c, 'sway' + (sel.includes(c.id) ? ' sel' : ''));
       el.style.setProperty('--d', (i * -0.33) + 's');
-      let lp = null, longed = false;
-      el.addEventListener('pointerdown', () => { longed = false; lp = setTimeout(() => { longed = true; buzz(15); cardInfo(c); }, 480); });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => clearTimeout(lp)));
-      el.onclick = () => { if (longed) { longed = false; return; } toggle(c.id); }; box.appendChild(el);
+      let lp = null, longed = false, sx = 0, sy = 0, drag = false, base = '', moved = false;
+      el.addEventListener('pointerdown', e => { longed = false; moved = false; drag = false; sx = e.clientX; sy = e.clientY; base = el.style.transform;
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        lp = setTimeout(() => { if (!drag) { longed = true; buzz(15); cardInfo(c); } }, 480); });
+      el.addEventListener('pointermove', e => {
+        if (busy || !(e.buttons || e.pressure)) return;
+        const dx = e.clientX - sx;
+        if (!drag && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(e.clientY - sy)) { drag = true; clearTimeout(lp); el.classList.add('drag'); el.style.transition = 'none'; el.style.zIndex = 99; }
+        if (drag) { el.style.transform = base + ` translateX(${dx}px) translateY(-14px) rotate(${dx / 30}deg)`; moved = true; }
+      });
+      const endDrag = e => {
+        clearTimeout(lp);
+        if (!drag) return; drag = false; el.classList.remove('drag'); el.style.transition = '';
+        const cards = [...box.querySelectorAll('.card')], ids = cards.map(x => +x.dataset.id), from = ids.indexOf(c.id);
+        const r = box.getBoundingClientRect(), step = cards.length > 1 ? (r.width - el.offsetWidth) / (cards.length - 1) : 1;
+        const to = Math.max(0, Math.min(ids.length - 1, Math.round((e.clientX - r.left - el.offsetWidth / 2) / Math.max(1, Math.min(step, el.offsetWidth * 1.04)))));
+        ids.splice(from, 1); ids.splice(to, 0, c.id); handOrder = ids; sortBy = 'custom'; sfx('deal', 0); buzz(8); drawHand();
+      };
+      el.addEventListener('pointerup', endDrag); el.addEventListener('pointercancel', e => { if (drag) endDrag(e); else clearTimeout(lp); });
+      el.onclick = () => { if (longed || moved) { longed = false; moved = false; return; } toggle(c.id); }; box.appendChild(el);
     });
     layoutHand(deal);
     if (deal) box.querySelectorAll('.card').forEach((el, i) => setTimeout(() => sfx('deal', 0), i * 45));
@@ -491,6 +536,12 @@
       d.querySelector('button').onclick = () => { try { SC.buyPack(run, i); sfx('buy'); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } };
       pk.appendChild(d);
     });
+    let ib = $('instrument'); if (!ib) { ib = document.createElement('div'); ib.id = 'instrument'; ib.className = 'telescope'; $('telescope').closest('.shop-bottom').after(ib); }
+    const IN = s.instrument && SC.INST[s.instrument];
+    ib.classList.toggle('sold', !IN);
+    ib.innerHTML = IN ? `<div class="pack p-inst"><span>${IN.g}</span></div><div class="t-txt"><b>Instrument: ${IN.name}</b><br>${IN.text}<br><small>Lasts the whole run</small></div><button class="btn blue tiny" id="buyInst" ${run.dust < IN.cost ? 'disabled' : ''}>✺${IN.cost}</button>`
+      : `<div class="pack p-inst" style="opacity:.4"><span>✓</span></div><div class="t-txt">${(run.instruments || []).length ? 'Instruments: ' + run.instruments.map(i => SC.INST[i].name).join(', ') : 'Instrument sold'}</div>`;
+    const bi = $('buyInst'); if (bi) bi.onclick = () => { try { SC.buyInstrument(run); sfx('buy'); buzz(25); const [x, y] = centerOf(bi); FX.burst(x, y, '#7ad7ff'); save(); shopScreen(); } catch (e) { sfx('deny'); toast(e.message); } };
     const con = SC.CON[s.telescope]; const lv = run.levels[s.telescope] || 1;
     $('telescope').innerHTML = s.telescopeBought ? `<div class="pack p-scope" style="opacity:.4"><span>🔭${VS}</span></div><div class="t-txt"><b>${con.name}</b> is now lvl.${lv}</div>` :
       `<div class="pack p-scope"><span>🔭${VS}</span></div><div class="t-txt"><b>Telescope: ${con.name}</b><br>lvl.${lv} → ${lv + 1}<br><span class="chipL">+${con.perLevel[0]} Light</span> <span class="chipG">+${con.perLevel[1]} Glow</span></div><button class="btn blue tiny" id="buyTel">✺${CONFIG.telescopeCost}</button>`;
@@ -550,26 +601,31 @@
   function endScreen() {
     const won = run.phase === 'won';
     const before = SC_DATA.DECKS.filter(dk => SC.deckUnlocked(dk, meta)).map(dk => dk.id);
-    if (won) meta.wins++;
+    if (won && !run.endless) { meta.wins++; if ((run.stake || 0) >= (meta.stakeMax || 0) && (meta.stakeMax || 0) < SC_DATA.STAKES.length - 1) { meta.stakeMax = (run.stake || 0) + 1; meta.newStake = 1; } }
+    if (run.endless) meta.bestEndless = Math.max(meta.bestEndless || 0, run.sector + 1);
     const newBest = run.sector + 1 > meta.bestSector;
     meta.bestSector = Math.max(meta.bestSector, run.sector + 1); saveMeta();
     const fresh = SC_DATA.DECKS.filter(dk => SC.deckUnlocked(dk, meta) && !before.includes(dk.id));
     const next = SC_DATA.DECKS.find(dk => !SC.deckUnlocked(dk, meta));
     $('endUnlock').innerHTML = fresh.length ? `<b>New deck unlocked: ${fresh.map(d => d.name).join(', ')}!</b>` : next ? `Next unlock: <b>${next.name}</b> · ${next.unlock.text}` : '';
     if (fresh.length) setTimeout(() => { sfx('chart'); FX.surge(1200); }, 600);
-    lastRun = { seed: run.seed, deck: run.deckType };
+    lastRun = { seed: run.seed, deck: run.deckType, hero: run.hero, stake: run.stake };
     FX.mood(won ? 'win' : 'eclipse'); sfx(won ? 'win' : 'lose');
     $('endGlyph').textContent = won ? '✦' : '☾' + VS;
     const short = run.target - run.score, close = !won && short <= run.target * 0.25;
+    let eb = $('btnEndless'); if (!eb) { eb = document.createElement('button'); eb.id = 'btnEndless'; eb.className = 'btn orange'; eb.textContent = 'Keep going: Endless ∞'; $('btnAgain').before(eb); }
+    eb.classList.toggle('hidden', !won);
+    eb.onclick = () => { SC.goEndless(run); save(); sfx('chart'); FX.surge(900); toast('Endless sky: targets keep growing. How far can you go?'); route(); };
+    if (won && meta.newStake) { delete meta.newStake; saveMeta(); $('endUnlock').insertAdjacentHTML('beforeend', `<br><b>New sky unlocked: ${SC_DATA.STAKES[meta.stakeMax].name}!</b>`); }
     $('endTitle').textContent = won ? 'Sky Charted!' : close ? 'So close!' : 'Game Over';
-    $('endSub').textContent = won ? 'Every Eclipse cleared. Try a harder deck.' : `Only ${fmt(short)} short · Sector ${run.sector + 1}, ${CONFIG.nightNames[run.night]}${newBest ? ' · New record!' : ''}`;
+    $('endSub').textContent = won ? 'Every Eclipse cleared. Keep going in Endless, or try a harder sky.' : `Only ${fmt(short)} short · Sector ${run.sector + 1}, ${CONFIG.nightNames[run.night]}${newBest ? ' · New record!' : ''}`;
     $('endStats').innerHTML = [['Best hand', fmt(run.stats.best)], ['Top constellation', run.stats.bestType ? SC.CON[run.stats.bestType].name : '—'], ['Hands sighted', run.stats.hands], ['Seed', run.seed]].map(([k, v]) => `<div><span class="lbl">${k}</span><b>${v}</b></div>`).join('');
     localStorage.removeItem(SAVE);
     show('end');
   }
   let lastRun = null;
   $('btnAgain').onclick = () => deckPicker();
-  $('btnRetry').onclick = () => lastRun && begin(lastRun.seed, lastRun.deck);
+  $('btnRetry').onclick = () => lastRun && begin(lastRun.seed, lastRun.deck, { hero: lastRun.hero, stake: lastRun.stake });
   $('btnHome').onclick = () => { run = null; title(); };
 
   window.handleBack = () => {

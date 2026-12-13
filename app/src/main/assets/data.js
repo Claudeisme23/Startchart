@@ -165,10 +165,49 @@
     { id: 'lantern', name: 'Lantern Deck', text: '+1 Sighting every night', sightings: 1, color: '#ff8a3d' },
     { id: 'twilight', name: 'Twilight Deck', text: '+1 Cloud every night', clouds: 1, color: '#7a3cff' },
     { id: 'golden', name: 'Golden Deck', text: 'Start with 12 Stardust instead of 4', dust: 12, unlock: { runs: 2, text: 'Play 2 runs' }, color: '#ffc53d' },
-    { id: 'dual', name: 'Dual Sky', text: 'Only Suns and Moons: every star has a twin suit', dual: true, unlock: { sector: 3, text: 'Reach sector 3' }, color: '#cfd8ff' },
+    { id: 'dual', name: 'Dual Sky', text: 'Only Suns and Moons, but 1 less card in hand', dual: true, handSize: -1, unlock: { sector: 3, text: 'Reach sector 3' }, color: '#cfd8ff' },
     { id: 'gilt', name: 'Gilt Deck', text: '8 random stars start upgraded', upgrades: 8, unlock: { sector: 4, text: 'Reach sector 4' }, color: '#3dd68c' },
     { id: 'chartist', name: 'Chartist Deck', text: '+1 Chart slot. Start with The Forge and The Rise', chartSlots: 1, charts: ['forge', 'rise'], unlock: { sector: 5, text: 'Reach sector 5' }, color: '#c792ff' },
-    { id: 'wide', name: 'Wide Sky', text: '+1 Comet slot, but 1 less Cloud each night', cometSlots: 1, clouds: -1, unlock: { wins: 1, text: 'Chart a whole sky (win a run)' }, color: '#2fd3c8' }
+    { id: 'wide', name: 'Wide Sky', text: '+1 Comet slot and +1 card in hand', cometSlots: 1, handSize: 1, unlock: { wins: 1, text: 'Chart a whole sky (win a run)' }, color: '#2fd3c8' }
+  ];
+
+  // Heroes: who charts the sky. Each run picks a deck AND a hero.
+  const HEROES = [
+    { id: 'astra', name: 'Astra', role: 'the Navigator', text: '+1 Cloud every night', clouds: 1, color: '#7ad7ff', face: '✦' },
+    { id: 'orion', name: 'Orion', role: 'the Hunter', text: 'Binary and Twin Binaries start at level 3', levels: { binary: 3, twin: 3 }, color: '#ff8a3d', face: '➶' },
+    { id: 'lyra', name: 'Lyra', role: 'the Bard', text: '+1 card in hand', handSize: 1, color: '#c792ff', face: '♪', unlock: { runs: 1, text: 'Play 1 run' } },
+    { id: 'vega', name: 'Vega', role: 'the Trader', text: 'Rerolls cost 2 less. +5 Stardust at the start', reroll: -2, dust: 5, color: '#ffc53d', face: '◈', unlock: { sector: 2, text: 'Reach sector 2' } },
+    { id: 'sirius', name: 'Sirius', role: 'the Watcher', text: '+1 Sighting every night', sightings: 1, color: '#3dd68c', face: '◉', unlock: { sector: 4, text: 'Reach sector 4' } },
+    { id: 'nova', name: 'Nova', role: 'the Alchemist', text: '+1 Comet slot. Start with a random Comet', cometSlots: 1, startComet: true, color: '#ff4f6d', face: '✸', unlock: { wins: 1, text: 'Win a run' } }
+  ];
+  // Instruments: permanent upgrades for the run, one on sale in every Observatory.
+  const INSTRUMENTS = [
+    { id: 'lens', name: 'Wide Lens', text: '+1 card in hand', handSize: 1, cost: 10, g: '◎' },
+    { id: 'tripod', name: 'Steady Tripod', text: '+1 Sighting every night', sightings: 1, cost: 10, g: '⏃' },
+    { id: 'fan', name: 'Cloud Fan', text: '+1 Cloud every night', clouds: 1, cost: 10, g: '≋' },
+    { id: 'rack', name: 'Comet Rack', text: '+1 Comet slot', cometSlots: 1, cost: 10, g: '▦' },
+    { id: 'ledger', name: 'Star Ledger', text: 'Interest cap +5', interest: 5, cost: 10, g: '₪' },
+    { id: 'coupon', name: 'Lucky Coupon', text: 'Rerolls cost 2 less', reroll: -2, cost: 8, g: '✂' },
+    { id: 'satchel', name: 'Chart Satchel', text: '+1 Chart slot', chartSlots: 1, cost: 8, g: '✉' },
+    { id: 'mirror', name: 'Prism Mirror', text: 'Comets in the shop get editions 3x as often', edMul: 3, cost: 8, g: '◇' }
+  ];
+  // Skies: difficulty stakes. Each one adds its rule to all the ones before it.
+  const STAKES = [
+    { id: 0, name: 'Clear Sky', text: 'The normal game', color: '#cfd8ff' },
+    { id: 1, name: 'Hazy Sky', text: 'Targets are 25% higher', targetMul: 1.25, color: '#9fe2ff' },
+    { id: 2, name: 'Windy Sky', text: 'Dusk gives no base reward', noDusk: true, color: '#3dd68c' },
+    { id: 3, name: 'Stormy Sky', text: 'Comets cost 1 more', cometCost: 1, color: '#ffc53d' },
+    { id: 4, name: 'Blood Moon', text: '1 less Cloud every night', clouds: -1, color: '#ff4f6d' },
+    { id: 5, name: 'Black Hole', text: 'Targets are 60% higher in total', targetMul: 1.28, color: '#a06bff' }
+  ];
+  // Skip tags: skip a Dusk or Midnight and take its tag instead.
+  const TAGS = [
+    { id: 'dust', name: 'Stardust Tag', text: '+12 Stardust', g: '✧' },
+    { id: 'level', name: 'Telescope Tag', text: 'Level up 2 random constellations', g: '⌖' },
+    { id: 'chart', name: 'Chart Tag', text: 'Get a free Chart', g: '✉' },
+    { id: 'star', name: 'Star Tag', text: 'Add 2 upgraded stars to your deck', g: '★' },
+    { id: 'comet', name: 'Comet Tag', text: 'Get a free Comet (if you have room)', g: '☄' },
+    { id: 'invest', name: 'Invest Tag', text: '+1 Stardust for each 3 you hold (max 15)', g: '₪' }
   ];
 
   const CONFIG = {
@@ -193,9 +232,11 @@
     shopComets: 2,
     shopPacks: 2,
     starPack: { enh: 0.7, ed: 0.15, seal: 0.25 },
-    cometEditionChance: 0.12
+    cometEditionChance: 0.12,
+    endlessGrowth: 1.75,         // each sector past 8 multiplies the target
+    instrumentCost: 10
   };
 
-  const DATA = { SUITS, RANK_LABEL, lightOf, isFace, DECKS, CONSTELLATIONS, ENHANCEMENTS, EDITIONS, SEALS, COMETS, TRACK, CHARTS, PACKS, ECLIPSES, CONFIG };
+  const DATA = { SUITS, RANK_LABEL, lightOf, isFace, DECKS, CONSTELLATIONS, ENHANCEMENTS, EDITIONS, SEALS, COMETS, TRACK, CHARTS, PACKS, ECLIPSES, CONFIG, HEROES, INSTRUMENTS, STAKES, TAGS };
   if (typeof module !== 'undefined' && module.exports) module.exports = DATA; else root.SC_DATA = DATA;
 })(typeof window !== 'undefined' ? window : globalThis);

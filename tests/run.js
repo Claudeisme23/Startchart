@@ -3,6 +3,7 @@ const SC = require('../app/src/main/assets/core.js');
 let pass = 0, fail = 0;
 function t(name, fn) { try { fn(); pass++; } catch (e) { fail++; console.error('FAIL', name, '\n  ', e.message); } }
 function eq(a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || '') + ' expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a)); }
+function ok(v, m) { if (!v) throw new Error((m || "") + " expected truthy"); }
 let nid = 1000;
 const C = (rank, suit = 'sun') => ({ id: nid++, rank, suit });
 const S = { levels: {}, comets: [], eclipse: null, clouds: 3 };
@@ -150,7 +151,22 @@ t('golden deck', () => eq(SC.newRun('D', 'golden').dust, 12));
 t('dual deck', () => eq(new Set(SC.newRun('D', 'dual').cards.map(c => c.suit)).size, 2));
 t('gilt deck', () => eq(SC.newRun('D', 'gilt').cards.filter(c => c.enh).length, 8));
 t('chartist deck', () => { const r = SC.newRun('D', 'chartist'); eq(r.charts, ['forge', 'rise']); eq(SC.chartSlots(r), 3); });
-t('wide deck', () => { const r = SC.startNight(SC.newRun('D', 'wide')); eq(SC.cometSlots(r), 6); eq(r.clouds, 2); });
+t('wide deck', () => { const r = SC.startNight(SC.newRun('D', 'wide')); eq(SC.cometSlots(r), 6); eq(r.clouds, 3); eq(SC.handSize(r), 9); });
+
+
+// ---- v0.14: heroes, instruments, stakes, endless, skip tags ----
+t('hero astra +1 cloud', () => { const r = SC.startNight(SC.newRun('H1', 'classic', { hero: 'astra' })); eq(r.clouds, 4); });
+t('hero orion levels', () => { const r = SC.newRun('H2', 'classic', { hero: 'orion' }); eq(r.levels.binary, 3); });
+t('hero nova starts with a comet', () => { const r = SC.newRun('H3', 'classic', { hero: 'nova' }); eq(r.comets.length, 1); eq(SC.cometSlots(r), 6); });
+t('hero vega dust and reroll', () => { const r = SC.newRun('H4', 'classic', { hero: 'vega' }); eq(r.dust, 9); r.phase = 'cleared'; SC.advance(r); eq(r.shop.reroll, 1); });
+t('stake raises targets', () => { const a = SC.newRun('S', 'classic', { stake: 0 }), b = SC.newRun('S', 'classic', { stake: 1 }); eq(SC.targetFor(b), Math.round(SC.targetFor(a) * 1.25)); });
+t('stake 4 removes a cloud', () => { const r = SC.startNight(SC.newRun('S4', 'classic', { stake: 4 })); eq(r.clouds, 2); });
+t('stake 3 comets cost more', () => { const r = SC.newRun('S3', 'classic', { stake: 3 }); r.phase = 'cleared'; SC.advance(r); const id = r.shop.comets[0]; ok(SC.cometCost(r, id) >= SC.COMET[id].cost + 1); });
+t('instrument for sale and buyable', () => { const r = SC.newRun('I'); r.phase = 'cleared'; SC.advance(r); ok(r.shop.instrument); r.dust = 50; const id = r.shop.instrument; SC.buyInstrument(r); ok(r.instruments.includes(id)); eq(r.shop.instrument, null); });
+t('instrument lens adds hand size', () => { const r = SC.newRun('I2'); r.instruments = ['lens']; eq(SC.handSize(r), 9); });
+t('skip dusk gives a tag', () => { const r = SC.newRun('K'); const tag = SC.tagFor(r); ok(tag); const d = r.dust; SC.skipNight(r); eq(r.night, 1); ok(r.lastSkip.tag === tag); });
+t('cannot skip eclipse', () => { const r = SC.newRun('K2'); r.night = 2; let e = null; try { SC.skipNight(r); } catch (x) { e = x; } ok(e); });
+t('endless continues past sector 8', () => { const r = SC.newRun('E'); r.sector = 7; r.night = 2; r.phase = 'won'; SC.goEndless(r); eq(r.phase, 'cleared'); SC.advance(r); SC.leaveShop(r); eq(r.sector, 8); ok(SC.targetFor(r) > SC.targetFor(r, 7, 0)); ok(r.eclipses.length > 8); });
 
 // ---- v0.5: hints, unlocks, daily ----
 t('hint finds a pair over a lone', () => { const r = SC.startNight(SC.newRun('H')); r.hand = [C(7), C(7, 'moon'), C(2, 'star'), C(4, 'nebula'), C(9, 'star'), C(11, 'moon'), C(13, 'sun'), C(3, 'moon')]; const b = SC.bestPlay(r); eq(b.type, 'binary'); eq(b.ids.length, 2); });
