@@ -35,15 +35,18 @@
     const fresh = SC.newAchievements(meta); if (!fresh.length) return;
     fresh.forEach(id => { meta.ach[id] = Date.now(); }); saveMeta();
     const A = SC_DATA.ACHIEVEMENTS.find(a => a.id === fresh[0]);
-    setTimeout(() => { sfx('chart'); buzz(30); achToast(A.name + (fresh.length > 1 ? ` +${fresh.length - 1}` : '')); }, 400);
+    setTimeout(() => { sfx('chart'); buzz(30); achToast(A.name, fresh.length); }, 400);
   }
   function banner(text) { const b = document.createElement('div'); b.className = 'banner'; b.textContent = text; document.body.appendChild(b); FX.shake(undefined, 8); buzz(50); setTimeout(() => b.remove(), 1700); }
-  function achToast(name) {
-    const t = document.createElement('div'); t.className = 'ach-toast'; t.innerHTML = `<span>🏆${VS}</span><div><small>Achievement</small><b>${name}</b></div>`;
+  function achToast(name, n = 1) {
+    const t = document.createElement('div'); t.className = 'ach-toast'; t.innerHTML = `<span>🏆${VS}</span><div><small>Achievement</small>${n > 1 ? `<small class="ach-n">×${n}</small>` : ''}<b>${name}</b></div>`;
     document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
   }
   const saveMeta = () => localStorage.setItem(META, JSON.stringify(meta));
-  const fmt = n => (n >= 1e12 ? (n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e7 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n).toLocaleString('en-US'));
+  const fmt = n => { const fr = (document.documentElement.lang || '').startsWith('fr'), u = fr ? ['M', 'Md', 'Bn'] : ['M', 'B', 'T'];
+    const dec = x => fr ? x.replace('.', ',') : x;
+    if (n >= 999995e6) return dec((n / 1e12).toFixed(2)) + u[2]; if (n >= 999995e3) return dec((n / 1e9).toFixed(2)) + u[1];
+    if (n >= 1e7) return dec((n / 1e6).toFixed(2)) + u[0]; const s = Math.round(n).toLocaleString('en-US'); return fr ? s.replace(/,/g, ' ') : s; };
   const num = g => (Math.round(g * 100) / 100).toString();
   const rankLabel = r => RANK_LABEL[r] || String(r);
   const wait = ms => new Promise(r => setTimeout(r, ms));

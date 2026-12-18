@@ -66,8 +66,8 @@ h1,h2,h3{margin:0;font-weight:700}
 .map-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .big-num{font-size:28px;font-weight:700}.big-num small{font-size:16px;color:var(--mute)}.gold{color:var(--gold)}
 .seed{font-size:16px;color:#fff;letter-spacing:2px}
-.nights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;align-items:end;padding-bottom:6px}
-.night{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 6px 12px;transform:translateY(24px);opacity:.75;transition:transform .2s}
+.nights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;align-items:end;padding-bottom:6px}
+.night{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 6px 12px;transform:translateY(24px);opacity:.75;transition:transform .2s}
 .night.now{transform:none;opacity:1;border-color:#fff}
 .night.done{opacity:.4}
 .night .n-badge{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;border:4px solid rgba(0,0,0,.35);box-shadow:0 4px 0 #0007,inset 0 -6px 0 rgba(0,0,0,.25)}
@@ -441,7 +441,7 @@ b.fit1+br{display:none}
 @keyframes achIn{0%{opacity:0;transform:translate(-50%,-30px)}8%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-20px)}}
 #btnCol small{font-size:11px;opacity:.85}
 /* v0.18 juice */
-.banner{position:fixed;z-index:98;left:0;right:0;top:38%;text-align:center;font-family:Pix,monospace;font-size:30px;color:#fff;background:linear-gradient(90deg,transparent,#d62a4fcc 20%,#d62a4fcc 80%,transparent);padding:14px 0;text-shadow:0 3px 0 #000,0 0 18px #ffb000;animation:bannerIn 1.7s steps(14) forwards;pointer-events:none;letter-spacing:2px}
+.banner{position:fixed;z-index:98;left:0;right:0;top:15%;pointer-events:none;text-align:center;font-family:Pix,monospace;font-size:30px;color:#fff;background:linear-gradient(90deg,transparent,#d62a4fcc 20%,#d62a4fcc 80%,transparent);padding:14px 0;text-shadow:0 3px 0 #000,0 0 18px #ffb000;animation:bannerIn 1.7s steps(14) forwards;pointer-events:none;letter-spacing:2px}
 @keyframes bannerIn{0%{transform:scaleY(0)}12%{transform:scaleY(1.2)}20%,85%{transform:scaleY(1)}100%{transform:scaleY(0);opacity:0}}
 .offer.enter{animation:offerIn .45s steps(6) both}
 @keyframes offerIn{0%{opacity:0;transform:translateY(24px) scale(.8)}70%{transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:none}}
@@ -449,3 +449,7 @@ b.fit1+br{display:none}
 @keyframes hot{50%{box-shadow:0 0 0 2px #ff8a3d,0 0 18px #ff4f1a88}}
 #hand .card.sel .face{box-shadow:0 0 0 2px #fff,0 0 14px #7ad7ffaa}
 @media (prefers-reduced-motion:reduce){.banner,.offer.enter,.round.hot,.ach-toast{animation-duration:.01s!important}}
+.night>*{max-width:100%;box-sizing:border-box}.night .n-name,.night .n-target .lbl{max-width:100%;overflow:hidden}
+
+.ach-toast{pointer-events:none}.ach-toast small.ach-n{display:inline-block;margin-left:6px;color:#fff}.ach-toast div>small:first-child{display:inline-block}
+.ach-toast b{display:block}

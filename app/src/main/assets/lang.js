@@ -9,6 +9,7 @@
   try { lang = localStorage.getItem(KEY); } catch (e) {}
   if (!lang) lang = /^fr/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en';
   const FR = lang === 'fr';
+  if (FR) { try { document.documentElement.lang = 'fr'; } catch (e) {} }
   root.LANG = { code: lang, fr: FR, set(c) { try { localStorage.setItem(KEY, c); } catch (e) {} location.reload(); } };
 
   // ---------------- data ----------------
@@ -186,7 +187,7 @@
     c25: ['Guetteur de comètes', 'Découvre 25 Comètes'], c75: ['Chasseur de comètes', 'Découvre 75 Comètes'], c143: ['Maître des comètes', 'Découvre toutes les Comètes'],
     ch25: ['Liseur d\'atlas', 'Découvre 25 cartes à usage unique'], chall: ['Toutes les cartes', 'Découvre toutes les cartes à usage unique'], e20: ['Chasseur d\'éclipses', 'Affronte 20 Éclipses différentes'],
     eall: ['Totalité', 'Affronte toutes les Éclipses'], decks: ['Collectionneur', 'Débloque tous les paquets'], heroes: ['Équipage complet', 'Gagne avec 3 héros différents'], deckw: ['Polyvalent', 'Gagne avec 3 paquets différents'],
-    chal1: ['Challenger', 'Réussis un Défi'], chal5: ['Gladiateur', 'Réussis 5 Défis'], chal20: ['Légende', 'Réussis tous les Défis'], daily3: ['Habitude', 'Joue au Ciel du jour 3 jours de suite'],
+    chal1: ['Téméraire', 'Réussis un Défi'], chal5: ['Gladiateur', 'Réussis 5 Défis'], chal20: ['Légende', 'Réussis tous les Défis'], daily3: ['Habitude', 'Joue au Ciel du jour 3 jours de suite'],
     daily7: ['Dévotion', 'Joue au Ciel du jour 7 jours de suite'], runs25: ['Habitué', 'Joue 25 parties'], rich: ['Magot', 'Détiens 100 Poussières d\'un coup'], nova: ['Ciel parfait', 'Joue une Supernova'],
     all9: ['Atlas stellaire', 'Joue les 9 constellations'], skip5: ['Sauteur', 'Passe 5 nuits dans une partie']
   };
