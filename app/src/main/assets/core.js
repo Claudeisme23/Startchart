@@ -33,6 +33,8 @@
     for (const ch of String(str)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
     return h >>> 0;
   }
+  // Seeds are shown in the page, so keep them to plain letters, digits, - and _.
+  function cleanSeed(t) { return String(t == null ? '' : t).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24); }
   function randomSeedText() {
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = '';
     for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)];
@@ -199,7 +201,7 @@
   const teleCost = run => Math.max(1, CONFIG.telescopeCost + mod(run, 'teleCost'));
   function maxSightings(run) { const e = currentEclipse(run) && ECL[currentEclipse(run)]; return Math.max(1, CONFIG.sightings + mod(run, 'sightings') + ((e && e.sightings) || 0)); }
   function newRun(seedText, deckType = 'classic', opts = {}) {
-    const seed = seedText || randomSeedText();
+    const seed = cleanSeed(seedText) || randomSeedText();
     const run = {
       v: 2, seed, rng: seedFrom(seed), sector: 0, night: 0,
       dust: CONFIG.startDust, comets: [], cometEd: {}, charts: [], cstate: {}, levels: {}, phase: 'map',
@@ -248,7 +250,8 @@
     return run;
   }
   function migrate(run) {
-    if (!run) return run;
+    if (!run || typeof run !== 'object') return null;
+    run.seed = cleanSeed(run.seed) || randomSeedText();
     if (!run.cards) { run.cards = fullDeck(); run.nextId = 52; }
     for (const k of ['cometEd', 'cstate', 'typeCount', 'levels']) run[k] = run[k] || {};
     run.bonus = run.bonus || {}; run.stats = Object.assign({ hands: 0, best: 0, bestType: null, clouds: 0, skips: 0 }, run.stats); run.charts = run.charts || []; run.pack = run.pack || null; run.v = 2; run.deckType = run.deckType || 'classic'; run.instruments = run.instruments || []; run.tags = run.tags || {}; run.stake = run.stake || 0; run.hero = run.hero || null; run.endless = !!run.endless; run.playedTypes = run.playedTypes || [];

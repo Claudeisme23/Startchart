@@ -276,5 +276,25 @@ console.log('stakes avg sector', stakeAvg.map(x => (x + 1).toFixed(2)).join(' ')
 t('balance: higher skies are not easier', () => { if (stakeAvg[7] > stakeAvg[0] + 0.01) throw new Error('void sky easier than clear: ' + stakeAvg); });
 t('balance: not trivially winnable', () => { if (wins > 20) throw new Error('too easy: ' + wins); });
 
+
+// Language packs: every pack parses, covers every game id, keeps the same HTML tags as English, and has no script.
+{
+  const fs = require('fs'), path = require('path'), vm = require('vm');
+  const dir = path.join(__dirname, '../app/src/main/assets/lang');
+  const D = SC.DATA || require('../app/src/main/assets/data.js');
+  const boot = fs.readFileSync(path.join(__dirname, '../app/src/main/assets/lang-boot.js'), 'utf8');
+  const codes = [...boot.matchAll(/\['([a-z]{2})', '/g)].map(m => m[1]).filter(c => c !== 'en');
+  t('lang list has 12 languages', () => eq(codes.length, 11));
+  for (const c of codes) t('lang pack ' + c, () => {
+    const box = { self: {} }; vm.runInNewContext(fs.readFileSync(path.join(dir, c + '.js'), 'utf8'), box);
+    const P = box.self.SC_LANG_PACKS[c]; ok(P && P.meta.code === c, 'meta');
+    const src = fs.readFileSync(path.join(dir, c + '.js'), 'utf8'); ok(!/<script|javascript:|\son[a-z]+=/i.test(src), 'no script in pack');
+    for (const g of ['COMETS', 'ECLIPSES', 'DECKS', 'HEROES', 'INSTRUMENTS', 'TAGS', 'CHALLENGES', 'ACHIEVEMENTS', 'CONSTELLATIONS'])
+      (D[g] || []).forEach(o => ok(P.DATA[g][o.id], c + ' ' + g + '.' + o.id));
+    D.CHARTS.filter(o => o.kind !== 'map').forEach(o => ok(P.DATA.CHARTS[o.id], c + ' CHARTS.' + o.id));
+    eq(P.DATA.STAKES.length, D.STAKES.length, 'stakes');
+    for (const re of P.PAT.concat(P.WORDS, P.HTML_PAT)) new RegExp(re[0]);
+  });
+}
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

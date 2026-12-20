@@ -11,7 +11,7 @@
   const $ = id => document.getElementById(id);
   const SAVE = 'starchart.run.v1', META = 'starchart.meta.v1';
   let run = null, sel = [], sortBy = 'rank', busy = false, tutLock = null;
-  let meta = Object.assign({ best: 0, bestSector: 0, runs: 0, wins: 0, tut: {} }, JSON.parse(localStorage.getItem(META) || '{}'));
+  let meta = Object.assign({ best: 0, bestSector: 0, runs: 0, wins: 0, tut: {} }, (() => { try { const m = JSON.parse(localStorage.getItem(META) || '{}'); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch (e) { return {}; } })());
   meta.tut = meta.tut || {};
 
   const sfx = (n, a) => window.SFX && SFX.play(n, a);
@@ -43,10 +43,7 @@
     document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
   }
   const saveMeta = () => localStorage.setItem(META, JSON.stringify(meta));
-  const fmt = n => { const fr = (document.documentElement.lang || '').startsWith('fr'), u = fr ? ['M', 'Md', 'Bn'] : ['M', 'B', 'T'];
-    const dec = x => fr ? x.replace('.', ',') : x;
-    if (n >= 999995e6) return dec((n / 1e12).toFixed(2)) + u[2]; if (n >= 999995e3) return dec((n / 1e9).toFixed(2)) + u[1];
-    if (n >= 1e7) return dec((n / 1e6).toFixed(2)) + u[0]; const s = Math.round(n).toLocaleString('en-US'); return fr ? s.replace(/,/g, ' ') : s; };
+  const fmt = n => FMT(n);
   const num = g => (Math.round(g * 100) / 100).toString();
   const rankLabel = r => RANK_LABEL[r] || String(r);
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -173,7 +170,7 @@
     return `<table><tr><th>Constellation</th><th><span class="chipL">Light</span> × <span class="chipG">Glow</span></th><th>Lv</th></tr>${CONSTELLATIONS.slice().reverse().map(c => { const l = lv[c.id] || 1; return `<tr><td>${c.name}<br><small style="color:var(--mute)">${c.desc}</small></td><td><span class="chipL">${c.light + (l - 1) * c.perLevel[0]}</span> × <span class="chipG">${c.glow + (l - 1) * c.perLevel[1]}</span></td><td>${l}</td></tr>`; }).join('')}</table>`;
   }
   function rules() {
-    if (LANG.fr) return sheet(RULES_FR + conTable());
+    if (RULES_TR) return sheet(RULES_TR + conTable());
     sheet(`<h2>Rules</h2>
       <p>Each night you hold 8 stars. Pick up to 5 and tap <b>Sight</b> to play a constellation. Its score is <span class="chipL">Light</span> × <span class="chipG">Glow</span>. Every scoring star adds its own Light.</p>
       <p>Hit the target before your 4 Sightings run out. <b>Cloud</b> swaps up to 5 stars for new ones.</p>
@@ -192,8 +189,9 @@
       s.querySelector('#tMus').onclick = () => { SFX.setMusic(!SFX.music); settings(); };
       { const b = document.createElement('button'); b.className = 'btn orange'; b.textContent = 'Replay intro'; b.style.cssText = 'display:block;margin:10px auto 0';
         b.onclick = () => { closeSheet(); CAMFLIX.play(() => INTRO.play({ full: true })); }; (s.querySelector('#tMus').closest('.toggle') || s).after(b); }
-      { const d = document.createElement('div'); d.className = 'toggle'; d.innerHTML = `Language <span class="lang-btns"><button class="btn tiny ${LANG.fr ? 'grey' : 'green'}" id="lEn">EN</button><button class="btn tiny ${LANG.fr ? 'green' : 'grey'}" id="lFr">FR</button></span>`;
-        s.querySelector('#tMus').closest('.toggle').after(d); d.querySelector('#lEn').onclick = () => LANG.set('en'); d.querySelector('#lFr').onclick = () => LANG.set('fr'); }
+      { const d = document.createElement('div'); d.className = 'toggle'; d.innerHTML = `Language <button class="btn tiny green" id="lPick"></button>`;
+        d.querySelector('#lPick').textContent = (LANG.list.find(l => l[0] === LANG.code) || ['', 'English'])[1];
+        s.querySelector('#tMus').closest('.toggle').after(d); d.querySelector('#lPick').onclick = () => { closeSheet(); langPicker(); }; }
       s.querySelector('#tTut').onclick = () => { meta.tut = {}; saveMeta(); closeSheet(); toast('Tutorial on for your next run'); };
     });
   }
@@ -329,7 +327,7 @@
   $('btnHow').onclick = rules;
   $('btnSettings1').onclick = settings;
   $('btnSeed').onclick = () => sheet(`<h2>Play a seed</h2><p style="text-align:center">Same seed, same sky. Share one and compare scores.</p><input id="seedIn" maxlength="12" placeholder="ORION7"><div class="btns"><button class="btn blue" id="seedGo">Start</button></div>`, s => {
-    s.querySelector('#seedGo').onclick = () => { const v = s.querySelector('#seedIn').value.trim().toUpperCase(); if (!v) return; closeSheet(); deckPicker(v); };
+    s.querySelector('#seedGo').onclick = () => { const v = s.querySelector('#seedIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); if (!v) return; closeSheet(); deckPicker(v); };
   });
   function route() {
     if (!run) return title();
@@ -713,18 +711,20 @@
     else if (q !== '0' && (!navigator.webdriver || q)) { const go = () => window.INTRO ? INTRO.play({ full: q === 'full', onDone: ask }) : ask(); window.CAMFLIX ? CAMFLIX.play(go) : go(); } }
   // First launch: choose a language right after the intro.
   function langPicker() {
-    const cur = LANG.code === 'fr' ? 'fr' : 'en';
+    if (document.getElementById('langPick')) return;
+    const cur = LANG.code, M = LANG.meta;
     const w = document.createElement('div'); w.id = 'langPick';
-    w.innerHTML = `<div class="lp-box panel"><div class="lp-glyph">✦</div><h2 class="lp-t">Language · Langue</h2>
-      <button class="btn big ${cur === 'en' ? 'blue' : 'grey'}" data-l="en">English</button>
-      <button class="btn big ${cur === 'fr' ? 'blue' : 'grey'}" data-l="fr">Français</button>
-      <p class="lp-note">You can change it later in Settings<br>Modifiable plus tard dans Réglages</p></div>`;
+    const title = M.code === 'en' ? 'Language' : 'Language · ' + M.langTitle, note = M.code === 'en' ? 'You can change it later in Settings' : M.langNote;
+    w.innerHTML = `<div class="lp-box panel"><div class="lp-glyph">✦</div><h2 class="lp-t"></h2><div class="lp-grid"></div><p class="lp-note"></p></div>`;
+    w.querySelector('.lp-t').textContent = title; w.querySelector('.lp-note').textContent = note;
+    const g = w.querySelector('.lp-grid');
+    LANG.list.forEach(([c, name]) => { const b = document.createElement('button'); b.className = 'btn ' + (c === cur ? 'blue' : 'grey'); b.dataset.l = c; b.lang = c; b.textContent = name; b.setAttribute('translate', 'no'); g.appendChild(b); });
     document.body.appendChild(w);
     w.querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
       const l = b.dataset.l; sfx('select');
       try { localStorage.setItem('starchart.lang', l); } catch (e) {}
       if (l === cur) { w.classList.add('out'); setTimeout(() => w.remove(), 300); }
-      else { try { sessionStorage.setItem('sc.skipIntro', '1'); } catch (e) {} location.reload(); }
+      else LANG.set(l);
     });
   }
   window.__sc.langPicker = langPicker;

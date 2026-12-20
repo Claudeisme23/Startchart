@@ -1,0 +1,2023 @@
+{
+ "meta": {
+  "code": "es",
+  "name": "Español",
+  "rank": {
+   "11": "J",
+   "12": "Q",
+   "13": "K",
+   "14": "A"
+  },
+  "mapName": "Mapa de {c}",
+  "mapText": "Sube {c} de nivel",
+  "num": {
+   "thou": ",",
+   "dec": ".",
+   "units": [
+    "M",
+    "MM",
+    "B"
+   ]
+  },
+  "langNote": "Puedes cambiarlo luego en Ajustes",
+  "langTitle": "Idioma"
+ },
+ "DATA": {
+  "SUITS": {
+   "sun": "Sol",
+   "moon": "Luna",
+   "star": "Estrella",
+   "nebula": "Nebulosa"
+  },
+  "CONSTELLATIONS": {
+   "lone": [
+    "Estrella sola",
+    "Tu carta más alta"
+   ],
+   "binary": [
+    "Binario",
+    "Dos de un valor"
+   ],
+   "twin": [
+    "Doble binario",
+    "Dos pares"
+   ],
+   "trio": [
+    "Trío",
+    "Tres de un valor"
+   ],
+   "arc": [
+    "Arco",
+    "Cinco valores seguidos"
+   ],
+   "cluster": [
+    "Cúmulo",
+    "Cinco de un palo"
+   ],
+   "orbit": [
+    "Órbita",
+    "Un Trío y un Binario"
+   ],
+   "quartet": [
+    "Cuarteto",
+    "Cuatro de un valor"
+   ],
+   "supernova": [
+    "Supernova",
+    "Un Arco de un solo palo"
+   ]
+  },
+  "ENHANCEMENTS": {
+   "bright": [
+    "Brillante",
+    "+30 Luz al puntuar"
+   ],
+   "flare": [
+    "Destello",
+    "+4 Brillo al puntuar"
+   ],
+   "pulsar": [
+    "Púlsar",
+    "×1.5 Brillo al puntuar"
+   ],
+   "gilded": [
+    "Dorada",
+    "+3 Polvo si sigue en tu mano al acabar la noche"
+   ],
+   "iron": [
+    "Hierro",
+    "×1.5 Brillo mientras siga en tu mano"
+   ],
+   "prism": [
+    "Prisma",
+    "Vale como todos los palos"
+   ],
+   "crystal": [
+    "Cristal",
+    "×2 Brillo al puntuar. 1 en 4 de romperse después"
+   ],
+   "meteor": [
+    "Meteorito",
+    "+50 Luz. Siempre puntúa, pero no tiene valor ni palo"
+   ],
+   "ember": [
+    "Brasa",
+    "+2 Brillo por cada Mirada ya jugada esta noche"
+   ]
+  },
+  "EDITIONS": {
+   "shimmer": [
+    "Reluciente",
+    "+50 Luz"
+   ],
+   "radiant": [
+    "Radiante",
+    "+10 Brillo"
+   ],
+   "prismatic": [
+    "Prismática",
+    "×1.5 Brillo"
+   ],
+   "void": [
+    "Vacía",
+    "No ocupa espacio"
+   ]
+  },
+  "SEALS": {
+   "twin": [
+    "Sello gemelo",
+    "Puntúa dos veces"
+   ],
+   "coin": [
+    "Sello de oro",
+    "+3 Polvo al puntuar"
+   ],
+   "chart": [
+    "Sello de atlas",
+    "En mano al acabar la noche: sube de nivel tu última constelación"
+   ],
+   "nova": [
+    "Sello nova",
+    "+2 Polvo al descartarla con una Nube"
+   ]
+  },
+  "PACKS": {
+   "star": [
+    "Sobre Estelar",
+    "Elige 1 de 3 estrellas mejoradas para tu mazo"
+   ],
+   "chart": [
+    "Sobre Atlas",
+    "Elige 1 de 3 Atlas"
+   ],
+   "scope": [
+    "Sobre Lente",
+    "Elige 1 de 3 constelaciones para subir de nivel"
+   ],
+   "wonder": [
+    "Sobre Maravilla",
+    "Elige 1 de 2 Maravillas: cartas raras con truco"
+   ]
+  },
+  "COMETS": {
+   "ember": [
+    "Cola de brasa",
+    "+4 Brillo"
+   ],
+   "halley": [
+    "Cola larga",
+    "+30 Luz"
+   ],
+   "solar": [
+    "Viento solar",
+    "Los Soles dan +3 Brillo"
+   ],
+   "tidal": [
+    "Marea",
+    "Las Lunas dan +3 Brillo"
+   ],
+   "blue": [
+    "Gigante azul",
+    "Las Estrellas dan +3 Brillo"
+   ],
+   "violet": [
+    "Velo violeta",
+    "Las Nebulosas dan +3 Brillo"
+   ],
+   "twins": [
+    "Esquirla Géminis",
+    "+8 Brillo si la mano tiene un Binario"
+   ],
+   "small": [
+    "Cometa enano",
+    "Las cartas de valor 5 o menos dan +20 Luz"
+   ],
+   "royal": [
+    "Cometa corona",
+    "J, Q y K dan +15 Luz y +2 Brillo"
+   ],
+   "path": [
+    "Explorador",
+    "+12 Brillo si la mano es un Arco"
+   ],
+   "swarm": [
+    "Enjambre",
+    "+10 Brillo si la mano es un Cúmulo"
+   ],
+   "frugal": [
+    "Cometa sereno",
+    "+5 Brillo por cada Nube restante"
+   ],
+   "echo": [
+    "Eco",
+    "La primera carta que puntúa cuenta dos veces"
+   ],
+   "miser": [
+    "Avaro estelar",
+    "Gana 3 Polvo extra cada noche"
+   ],
+   "core": [
+    "Colapsar",
+    "×2 Brillo si juegas 3 cartas o menos"
+   ],
+   "aurora": [
+    "Aurora",
+    "×1.5 Brillo por cada palo distinto que puntúa"
+   ],
+   "ace": [
+    "Polaris",
+    "Los Ases dan ×1.5 Brillo"
+   ],
+   "nova": [
+    "Chispa nova",
+    "+20 Luz y +2 Brillo"
+   ],
+   "odd": [
+    "Órbita impar",
+    "A, 9, 7, 5 y 3 dan +25 Luz"
+   ],
+   "even": [
+    "Quilla par",
+    "10, 8, 6, 4 y 2 dan +4 Brillo"
+   ],
+   "tri": [
+    "Triangulum",
+    "+12 Brillo si la mano tiene un Trío"
+   ],
+   "longarc": [
+    "Gran Arco",
+    "+100 Luz si la mano es un Arco"
+   ],
+   "bloom": [
+    "Flor nebular",
+    "+80 Luz si la mano es un Cúmulo"
+   ],
+   "first": [
+    "Primera luz",
+    "Los Ases dan +20 Luz y +4 Brillo"
+   ],
+   "steady": [
+    "Brillo constante",
+    "+2 Brillo por cada carta que quede en tu mano"
+   ],
+   "deep": [
+    "Campo profundo",
+    "+2 Luz por cada carta que quede en el mazo"
+   ],
+   "opening": [
+    "Telón",
+    "+15 Brillo en la primera Mirada de la noche"
+   ],
+   "mine": [
+    "Mina de cometa",
+    "Gana 1 Polvo por Nube restante al acabar la noche"
+   ],
+   "snow": [
+    "Bola de nieve",
+    "Gana +6 Luz cada vez que usas una Nube"
+   ],
+   "empty": [
+    "Cielo vacío",
+    "+5 Brillo por cada espacio de Cometa vacío"
+   ],
+   "engine": [
+    "Motor estelar",
+    "+1 Brillo por cada 3 Polvo que tengas"
+   ],
+   "accrete": [
+    "Acreción",
+    "Gana +1 Brillo por cada Mirada que juegas"
+   ],
+   "queen": [
+    "Reina lunar",
+    "Las Q dan ×1.5 Brillo"
+   ],
+   "kingdom": [
+    "Reino en mano",
+    "Cada K en tu mano da ×1.5 Brillo"
+   ],
+   "lastlight": [
+    "Última luz",
+    "×3 Brillo en la última Mirada de la noche"
+   ],
+   "sunpair": [
+    "Soles gemelos",
+    "×2 Brillo si la mano tiene un Binario"
+   ],
+   "wax": [
+    "Cometa de cera",
+    "Las selladas puntúan doble"
+   ],
+   "royalecho": [
+    "Eco real",
+    "J, Q y K puntúan dos veces"
+   ],
+   "lowtide": [
+    "Marea baja",
+    "2, 3, 4 y 5 puntúan dos veces"
+   ],
+   "four": [
+    "Cuatro esquinas",
+    "Arcos y Cúmulos se forman con 4 cartas"
+   ],
+   "smear": [
+    "Estrella borrosa",
+    "Sol y Estrella cuentan como un palo; Luna y Nebulosa también"
+   ],
+   "bank": [
+    "Banco estelar",
+    "Los intereses llegan a +5 Polvo en vez de +3"
+   ],
+   "astro": [
+    "Astrólogo",
+    "Gana un Atlas al azar tras cada noche (si hay sitio)"
+   ],
+   "holo": [
+    "Holocristal",
+    "Gana +2 Brillo por cada carta añadida a tu mazo"
+   ],
+   "trinary": [
+    "Trinario",
+    "×3 Brillo si la mano tiene un Trío"
+   ],
+   "tetrad": [
+    "Tétrada",
+    "×4 Brillo si la mano tiene un Cuarteto"
+   ],
+   "spectrum": [
+    "Espectro",
+    "×3 Brillo si puntúan los cuatro palos"
+   ],
+   "gravity": [
+    "Pozo gravitatorio",
+    "Gana ×0.25 Brillo por cada nivel de Telescopio que obtienes"
+   ],
+   "horizon": [
+    "Horizonte de sucesos",
+    "En la última Mirada, cada carta que puntúa lo hace dos veces"
+   ],
+   "sunflare": [
+    "Llamarada solar",
+    "Los Soles dan +30 Luz"
+   ],
+   "moonbeam": [
+    "Rayo de luna",
+    "Las Lunas dan +30 Luz"
+   ],
+   "starlit": [
+    "Estrellado",
+    "Las Estrellas dan +30 Luz"
+   ],
+   "nebdust": [
+    "Polvo nebular",
+    "Las Nebulosas dan +30 Luz"
+   ],
+   "helios": [
+    "Helios",
+    "Los Soles dan ×1.25 Brillo"
+   ],
+   "selene": [
+    "Selene",
+    "Las Lunas dan ×1.25 Brillo"
+   ],
+   "zenith": [
+    "Cénit",
+    "Las Estrellas dan ×1.25 Brillo"
+   ],
+   "nyx": [
+    "Nix",
+    "Las Nebulosas dan ×1.25 Brillo"
+   ],
+   "dayguard": [
+    "Guardia diurna",
+    "Cada Sol en tu mano da +3 Brillo"
+   ],
+   "nightguard": [
+    "Guardia nocturna",
+    "Cada Luna en tu mano da +3 Brillo"
+   ],
+   "skyguard": [
+    "Guardia celeste",
+    "Cada Estrella en tu mano da +3 Brillo"
+   ],
+   "mistguard": [
+    "Guardia brumosa",
+    "Cada Nebulosa en tu mano da +3 Brillo"
+   ],
+   "deuce": [
+    "Chispa doble",
+    "Los 2 dan ×1.5 Brillo"
+   ],
+   "seven": [
+    "Séptimo cielo",
+    "Los 7 dan +7 Brillo"
+   ],
+   "ten": [
+    "Décima",
+    "Los 10 dan +10 Luz y +4 Brillo"
+   ],
+   "jack": [
+    "J de escarcha",
+    "Las J dan +6 Brillo"
+   ],
+   "king": [
+    "Rey Sol",
+    "Las K dan ×1.5 Brillo"
+   ],
+   "aceheld": [
+    "As oculto",
+    "Cada As en tu mano da +8 Brillo"
+   ],
+   "fib": [
+    "Espiral dorada",
+    "A, 2, 3, 5 y 8 dan +8 Brillo"
+   ],
+   "primes": [
+    "Órbita prima",
+    "2, 3, 5 y 7 dan +20 Luz y +2 Brillo"
+   ],
+   "plain": [
+    "Cielo llano",
+    "Del 2 al 10 dan +2 Brillo"
+   ],
+   "faceheld": [
+    "Guardia real",
+    "Cada J, Q o K en tu mano da +3 Brillo"
+   ],
+   "facex": [
+    "Decreto real",
+    "J, Q y K dan ×1.25 Brillo"
+   ],
+   "lowx": [
+    "Desvalido",
+    "Las cartas del 2 al 6 dan ×1.2 Brillo"
+   ],
+   "twinlight": [
+    "Luces gemelas",
+    "+60 Luz si la mano tiene un Doble binario"
+   ],
+   "binlight": [
+    "Estrella doble",
+    "+50 Luz si la mano tiene un Binario"
+   ],
+   "trilight": [
+    "Tríada",
+    "+80 Luz si la mano tiene un Trío"
+   ],
+   "quadglow": [
+    "Cuatrastro",
+    "+20 Brillo si la mano tiene un Cuarteto"
+   ],
+   "quadlight": [
+    "Cielo cuadrado",
+    "+150 Luz si la mano tiene un Cuarteto"
+   ],
+   "orbitg": [
+    "Orbital",
+    "+15 Brillo si la mano es una Órbita"
+   ],
+   "orbitx": [
+    "Órbita perfecta",
+    "×2.5 Brillo si la mano es una Órbita"
+   ],
+   "twinx": [
+    "Púlsar binario",
+    "×2 Brillo si la mano tiene un Doble binario"
+   ],
+   "arcx": [
+    "Luz de arco",
+    "×2.5 Brillo si la mano es un Arco"
+   ],
+   "flushx": [
+    "Núcleo de cúmulo",
+    "×2 Brillo si la mano es un Cúmulo"
+   ],
+   "novax": [
+    "Hipernova",
+    "×4 Brillo si la mano es una Supernova"
+   ],
+   "loner": [
+    "Lobo solitario",
+    "×3 Brillo si la mano es una Estrella sola"
+   ],
+   "lonel": [
+    "Soledad",
+    "+100 Luz si la mano es una Estrella sola"
+   ],
+   "bigbang": [
+    "Big Bang",
+    "+40 Brillo si la mano es una Supernova"
+   ],
+   "rainbow": [
+    "Arcoíris",
+    "+15 Brillo si la mano es un Arco o un Cúmulo"
+   ],
+   "five": [
+    "Mano llena",
+    "×1.5 Brillo si juegas 5 cartas"
+   ],
+   "single": [
+    "Punto exacto",
+    "+20 Brillo si juegas solo 1 carta"
+   ],
+   "duo": [
+    "Dúo",
+    "+10 Brillo si juegas justo 2 cartas"
+   ],
+   "noclouds": [
+    "Noche despejada",
+    "×2 Brillo cuando no te quedan Nubes"
+   ],
+   "stormchase": [
+    "Cazatormentas",
+    "+4 Brillo por cada Nube usada esta noche"
+   ],
+   "rich": [
+    "Cielo rico",
+    "+2 Luz por cada Polvo que tengas"
+   ],
+   "poor": [
+    "Estrella humilde",
+    "+12 Brillo si tienes 5 Polvo o menos"
+   ],
+   "fat": [
+    "Mazo lleno",
+    "×1.5 Brillo si tu mazo tiene 52 estrellas o más"
+   ],
+   "lean": [
+    "Mazo ligero",
+    "+3 Brillo por cada estrella de tu mazo por debajo de 52"
+   ],
+   "heavy": [
+    "Mano pesada",
+    "+10 Luz por cada carta que quede en tu mano"
+   ],
+   "midoil": [
+    "Desvelo",
+    "×1.5 Brillo en las noches de Medianoche"
+   ],
+   "dusksong": [
+    "Canto del ocaso",
+    "+10 Brillo en las noches de Ocaso"
+   ],
+   "corona": [
+    "Corona",
+    "×2 Brillo en las noches de Eclipse"
+   ],
+   "distant": [
+    "Luz lejana",
+    "+2 Brillo por cada sector alcanzado"
+   ],
+   "choir": [
+    "Coro de cometas",
+    "+3 Brillo por cada Cometa que tengas"
+   ],
+   "mono": [
+    "Monocromo",
+    "×2 Brillo si todas las cartas jugadas son del mismo palo"
+   ],
+   "kaleido": [
+    "Caleidoscopio",
+    "+4 Brillo por cada palo entre las cartas jugadas"
+   ],
+   "sorted": [
+    "Cielo ordenado",
+    "+40 Luz si juegas las cartas de menor a mayor"
+   ],
+   "second": [
+    "Segunda vista",
+    "×1.5 Brillo en la segunda Mirada de la noche"
+   ],
+   "encore": [
+    "Bis",
+    "+15 Brillo si ya jugaste esta constelación esta noche"
+   ],
+   "fresh": [
+    "Ojos nuevos",
+    "+8 Brillo si esta constelación es nueva esta noche"
+   ],
+   "carto": [
+    "Cartógrafo",
+    "+3 Brillo por cada nivel de la constelación jugada"
+   ],
+   "grinder": [
+    "Pulidor de lentes",
+    "+15 Luz por cada nivel de la constelación jugada"
+   ],
+   "grandatlas": [
+    "Gran atlas",
+    "+1 Brillo por cada nivel de Telescopio obtenido"
+   ],
+   "lastecho": [
+    "Último eco",
+    "La última carta que puntúa cuenta dos veces"
+   ],
+   "aceecho": [
+    "Eco de Ases",
+    "Los Ases puntúan doble"
+   ],
+   "midecho": [
+    "Eco central",
+    "6, 7, 8 y 9 puntúan dos veces"
+   ],
+   "forgeecho": [
+    "Eco de forja",
+    "Las mejoradas puntúan doble"
+   ],
+   "pairecho": [
+    "Eco binario",
+    "Si la mano es un Binario, ambas cartas puntúan dos veces"
+   ],
+   "triple": [
+    "Triple eco",
+    "La primera carta que puntúa cuenta 3 veces"
+   ],
+   "tithe": [
+    "Diezmo dorado",
+    "Gana 1 Polvo por cada Cometa que tengas cada noche"
+   ],
+   "sectorpay": [
+    "Paga de sector",
+    "Gana tanto Polvo como el número del sector cada noche"
+   ],
+   "bounty": [
+    "Recompensa",
+    "Gana 8 Polvo tras cada Eclipse"
+   ],
+   "piggy": [
+    "Alcancía",
+    "Gana 4 Polvo si tienes 20 o más"
+   ],
+   "swift": [
+    "Estrella veloz",
+    "Gana 2 Polvo por Mirada restante"
+   ],
+   "collector": [
+    "Coleccionista",
+    "Gana 1 Polvo por cada 10 estrellas de tu mazo"
+   ],
+   "treasury": [
+    "Tesorería",
+    "Gana 2 Polvo por cada J, Q o K que quede en tu mano"
+   ],
+   "fullmoon": [
+    "Luna llena",
+    "Gana 6 Polvo si superas una noche con una Mirada"
+   ],
+   "beacon": [
+    "Faro",
+    "Gana +2 Brillo por cada noche superada"
+   ],
+   "archive": [
+    "Archivo estelar",
+    "Gana +15 Luz por cada noche superada"
+   ],
+   "scrap": [
+    "Chatarra estelar",
+    "Gana +3 Brillo por cada estrella destruida"
+   ],
+   "reader": [
+    "Lector de atlas",
+    "Gana +2 Brillo por cada Atlas que usas"
+   ],
+   "gambler": [
+    "Apostador",
+    "Gana +1 Brillo por cada renovación"
+   ],
+   "salvage": [
+    "Chatarrero",
+    "Gana ×0.25 Brillo por cada Cometa que vendes"
+   ],
+   "wander": [
+    "Errante",
+    "Gana +4 Brillo por cada noche que saltas"
+   ],
+   "mule": [
+    "Mula de carga",
+    "Gana +10 Luz por cada sobre que abres"
+   ],
+   "riptide": [
+    "Resaca",
+    "Gana +1 Brillo cada vez que usas una Nube"
+   ],
+   "massive": [
+    "Supermasivo",
+    "Gana ×0.05 Brillo por cada Mirada que juegas"
+   ],
+   "shower": [
+    "Lluvia de meteoros",
+    "Toda carta jugada puntúa"
+   ],
+   "masq": [
+    "Mascarada",
+    "Toda estrella cuenta como J, Q o K para los Cometas"
+   ],
+   "freeroll": [
+    "Buena estrella",
+    "La primera renovación de cada Observatorio es gratis"
+   ],
+   "juggler": [
+    "Malabarista",
+    "+1 carta en la mano"
+   ],
+   "drifter": [
+    "Vagabundo",
+    "+1 Nube cada noche"
+   ],
+   "nightwatch": [
+    "Vigía nocturno",
+    "+1 Mirada cada noche"
+   ],
+   "prismx": [
+    "Cometa prisma",
+    "Las Prisma dan ×2 Brillo"
+   ]
+  },
+  "ECLIPSES": {
+   "shadow_sun": [
+    "Umbra del Sol",
+    "Los Soles quedan eclipsados"
+   ],
+   "shadow_moon": [
+    "Umbra de la Luna",
+    "Las Lunas quedan eclipsadas"
+   ],
+   "narrow": [
+    "Cielo estrecho",
+    "Una carta menos en mano"
+   ],
+   "storm": [
+    "Frente de tormenta",
+    "Sin Nubes esta noche"
+   ],
+   "faceless": [
+    "Sin rostro",
+    "J, Q y K quedan eclipsadas"
+   ],
+   "dim": [
+    "Horizonte tenue",
+    "Estrella sola y Binario puntúan la mitad"
+   ],
+   "greed": [
+    "Agujero negro",
+    "Objetivo 50% más alto"
+   ],
+   "shadow_star": [
+    "Umbra de la Estrella",
+    "Las Estrellas quedan eclipsadas"
+   ],
+   "shadow_neb": [
+    "Umbra de la Nebulosa",
+    "Las Nebulosas quedan eclipsadas"
+   ],
+   "thin": [
+    "Aire enrarecido",
+    "Una Mirada menos esta noche"
+   ],
+   "silence": [
+    "Silencio de cometas",
+    "Tus Cometas no hacen nada esta noche"
+   ],
+   "ebb": [
+    "Bajamar",
+    "Las cartas del 2 al 5 quedan eclipsadas"
+   ],
+   "lens": [
+    "Lente estrecha",
+    "Juega 4 cartas como máximo"
+   ],
+   "entropy": [
+    "Entropía",
+    "Las constelaciones juegan a nivel 1"
+   ],
+   "pale": [
+    "Noche pálida",
+    "El Brillo base de cada mano, a la mitad"
+   ],
+   "blind": [
+    "Inicio a ciegas",
+    "Tu primera Mirada no puntúa nada"
+   ],
+   "starve": [
+    "Cielo hambriento",
+    "Pierdes 1 Polvo por cada Mirada"
+   ],
+   "dull": [
+    "Cielo apagado",
+    "Las mejoras de estrellas no hacen nada"
+   ],
+   "fullsky": [
+    "Cielo lleno",
+    "Debes jugar justo 5 cartas"
+   ],
+   "repeat": [
+    "Estrellas fijas",
+    "Una constelación ya jugada esta noche no puntúa"
+   ],
+   "mirage": [
+    "Espejismo",
+    "Las cartas del 6 al 10 quedan eclipsadas"
+   ],
+   "heist": [
+    "Robo de la corona",
+    "Los Ases se eclipsan"
+   ],
+   "heavy": [
+    "Cielo pesado",
+    "Dos cartas menos en mano"
+   ],
+   "longnight": [
+    "Noche larga",
+    "El objetivo se duplica"
+   ],
+   "drought": [
+    "Sequía",
+    "Solo 1 Nube esta noche"
+   ],
+   "tax": [
+    "Impuesto de nubes",
+    "Pierdes 2 Polvo por cada Nube"
+   ],
+   "crowd": [
+    "Cielo abarrotado",
+    "Juega al menos 3 cartas"
+   ],
+   "halflight": [
+    "Luz débil",
+    "La Luz base de cada mano, a la mitad"
+   ],
+   "cold": [
+    "Cola fría",
+    "Tu Cometa más a la izquierda no hace nada"
+   ],
+   "hollow": [
+    "Mano hueca",
+    "Las estrellas en mano no hacen nada"
+   ],
+   "flint": [
+    "Pedernal",
+    "Luz y Brillo base a la mitad"
+   ],
+   "dimarc": [
+    "Cielo torcido",
+    "Arco y Cúmulo puntúan la mitad"
+   ],
+   "vessel": [
+    "Vasija violeta",
+    "Objetivo 2.5× más alto"
+   ]
+  },
+  "INSTRUMENTS": {
+   "lens": [
+    "Lente amplia",
+    "+1 carta en la mano"
+   ],
+   "tripod": [
+    "Trípode firme",
+    "+1 Mirada cada noche"
+   ],
+   "fan": [
+    "Ventilador",
+    "+1 Nube cada noche"
+   ],
+   "rack": [
+    "Rack de cometas",
+    "+1 espacio de Cometa"
+   ],
+   "ledger": [
+    "Libro estelar",
+    "Tope de intereses +5"
+   ],
+   "coupon": [
+    "Cupón de suerte",
+    "Renovar cuesta 2 menos"
+   ],
+   "satchel": [
+    "Morral de atlas",
+    "+1 espacio de Atlas"
+   ],
+   "mirror": [
+    "Espejo prisma",
+    "Los Cometas de la tienda traen ediciones 3x más seguido"
+   ],
+   "lens2": [
+    "Gran lente",
+    "+1 carta más en la mano"
+   ],
+   "tripod2": [
+    "Montura estelar",
+    "+1 Mirada más cada noche"
+   ],
+   "fan2": [
+    "Vendaval",
+    "+1 Nube más cada noche"
+   ],
+   "rack2": [
+    "Bóveda de cometas",
+    "+1 espacio de Cometa más"
+   ],
+   "ledger2": [
+    "Tesoro estelar",
+    "Tope de intereses +5 más"
+   ],
+   "coupon2": [
+    "Cupón dorado",
+    "Renovar cuesta 2 menos otra vez"
+   ],
+   "satchel2": [
+    "Baúl de atlas",
+    "+1 espacio de Atlas más"
+   ],
+   "mirror2": [
+    "Red de prismas",
+    "Las ediciones de Cometa salen aún más seguido"
+   ],
+   "scanner": [
+    "Escáner celeste",
+    "+1 Cometa en venta en cada Observatorio"
+   ],
+   "clearance": [
+    "Rebajas",
+    "Cometas 1 más baratos"
+   ],
+   "clearance2": [
+    "Liquidación",
+    "Cometas otra vez 1 más baratos"
+   ],
+   "packdeal": [
+    "Oferta de sobres",
+    "Sobres 1 más baratos"
+   ],
+   "packdeal2": [
+    "Mayoreo",
+    "Sobres otra vez 1 más baratos"
+   ],
+   "dome": [
+    "Cúpula estelar",
+    "El Telescopio cuesta 2 menos"
+   ],
+   "dome2": [
+    "Gran cúpula",
+    "El Telescopio da 2 niveles"
+   ],
+   "seedbank": [
+    "Banco de semillas",
+    "+1 Polvo por Mirada restante"
+   ],
+   "seedbank2": [
+    "Bóveda de semillas",
+    "+1 Polvo más por Mirada restante"
+   ],
+   "ward": [
+    "Guarda de eclipse",
+    "Objetivos de Eclipse 15% más bajos"
+   ],
+   "ward2": [
+    "Escudo de eclipse",
+    "Objetivos de Eclipse otro 15% más bajos"
+   ],
+   "filter": [
+    "Filtro de rareza",
+    "Los Cometas raros salen el doble de seguido"
+   ],
+   "course": [
+    "Rumbo trazado",
+    "Los sobres ofrecen 1 opción más"
+   ],
+   "magnet": [
+    "Imán de polvo",
+    "+3 Polvo tras cada noche"
+   ],
+   "vault": [
+    "Bóveda estelar",
+    "Intereses cada 4 Polvo en vez de 5"
+   ]
+  },
+  "TAGS": {
+   "dust": [
+    "Polvo",
+    "+12 Polvo"
+   ],
+   "level": [
+    "Telescopio",
+    "Sube 2 constelaciones al azar"
+   ],
+   "chart": [
+    "Atlas",
+    "Gana un Atlas gratis"
+   ],
+   "star": [
+    "Estrellas",
+    "Añade 2 estrellas mejoradas a tu mazo"
+   ],
+   "comet": [
+    "Cometa",
+    "Gana un Cometa gratis (si hay sitio)"
+   ],
+   "invest": [
+    "Inversión",
+    "+1 Polvo por cada 3 que tengas (máx. 15)"
+   ],
+   "rare": [
+    "Rara",
+    "Gana un Cometa raro gratis (si hay sitio)"
+   ],
+   "tshimmer": [
+    "Reluciente",
+    "Un Cometa al azar se vuelve Reluciente"
+   ],
+   "tradiant": [
+    "Radiante",
+    "Un Cometa al azar se vuelve Radiante"
+   ],
+   "tprism": [
+    "Prismática",
+    "Un Cometa al azar se vuelve Prismático"
+   ],
+   "tvoid": [
+    "Vacía",
+    "Un Cometa al azar se vuelve Vacío"
+   ],
+   "wonder": [
+    "Maravilla",
+    "Gana una Maravilla gratis (si hay sitio)"
+   ],
+   "map": [
+    "Mapa",
+    "Gana un Mapa estelar gratis (si hay sitio)"
+   ],
+   "double": [
+    "Doble",
+    "La próxima insignia cuenta dos veces"
+   ],
+   "juggle": [
+    "Malabar",
+    "+3 cartas en la mano la próxima noche"
+   ],
+   "eclreroll": [
+    "Cambio",
+    "Cambia el Eclipse de este sector por otro"
+   ],
+   "windfall": [
+    "Fortuna",
+    "Duplica tu Polvo (hasta +25)"
+   ],
+   "handy": [
+    "Hábil",
+    "+1 Polvo por Mirada jugada en la partida (máx. 25)"
+   ],
+   "cloudy": [
+    "Nublado",
+    "+1 Polvo por Nube usada en la partida (máx. 25)"
+   ],
+   "meteor": [
+    "Meteoro",
+    "Sube 2 niveles tu constelación más jugada"
+   ],
+   "orbital": [
+    "Orbital",
+    "Sube 3 niveles una constelación al azar"
+   ],
+   "topup": [
+    "Recarga",
+    "Hasta 2 Cometas comunes (si hay sitio)"
+   ],
+   "speed": [
+    "Velocidad",
+    "+4 Polvo por cada noche que saltaste"
+   ]
+  },
+  "CHALLENGES": {
+   "omelette": [
+    "Nido vacío",
+    "No hay Cometas en venta. Gasta tu Polvo en todo lo demás"
+   ],
+   "city": [
+    "Cielo solitario",
+    "Solo puntúa la Estrella sola. Empieza en nivel 6"
+   ],
+   "rich": [
+    "El dinero manda",
+    "Empiezas con Motor estelar y Banco estelar. Sin tope de intereses ni premio por noche"
+   ],
+   "tiny": [
+    "Cielo diminuto",
+    "5 cartas en la mano, pero +2 Miradas"
+   ],
+   "blind": [
+    "Banco de niebla",
+    "Nunca hay Nubes"
+   ],
+   "faces": [
+    "Corte real",
+    "Tu mazo solo tiene J, Q, K y A"
+   ],
+   "mono": [
+    "Un solo palo",
+    "Todas las estrellas son Sol"
+   ],
+   "jokerless": [
+    "Telescopio pelado",
+    "Solo 2 espacios de Cometa. Los Telescopios dan 2 niveles"
+   ],
+   "hoarder": [
+    "Acaparador",
+    "Sin renovar. +1 espacio de Cometa"
+   ],
+   "gamble": [
+    "Maravillas locas",
+    "Empiezas con 2 Maravillas. Solo se venden Sobres Maravilla"
+   ],
+   "speedrun": [
+    "Hora pico",
+    "2 Miradas por noche, +3 Nubes"
+   ],
+   "stone": [
+    "Fondo rocoso",
+    "12 estrellas empiezan como Meteoritos"
+   ],
+   "crystal": [
+    "Cielo de vidrio",
+    "Todas las estrellas son de Cristal. Míralas romperse"
+   ],
+   "instrument": [
+    "Herramientas",
+    "Empiezas con 4 Instrumentos, pero los Cometas cuestan 3 más"
+   ],
+   "eclipse": [
+    "Temporada de eclipses",
+    "Cada noche es un Eclipse con su truco"
+   ],
+   "echo": [
+    "Cámara de eco",
+    "Empiezas con Eco, Último eco y Eco real. 4 espacios de Cometa"
+   ],
+   "poor": [
+    "Bolsillo vacío",
+    "Empiezas con 0 Polvo. Intereses cada 3 en vez de 5"
+   ],
+   "packed": [
+    "Cielo repleto",
+    "+26 estrellas extra al azar en tu mazo"
+   ],
+   "lean": [
+    "Mazo fino",
+    "Tu mazo solo tiene 26 estrellas, del 8 al A"
+   ],
+   "gauntlet": [
+    "La prueba",
+    "Objetivos 50% más altos. Empiezas con un Cometa raro"
+   ]
+  },
+  "ACHIEVEMENTS": {
+   "first": [
+    "Primera luz",
+    "Termina tu primera partida"
+   ],
+   "s3": [
+    "Observador",
+    "Llega al sector 3"
+   ],
+   "s6": [
+    "Espacio profundo",
+    "Llega al sector 6"
+   ],
+   "win": [
+    "Cielo trazado",
+    "Gana una partida"
+   ],
+   "win5": [
+    "Cartógrafo",
+    "Gana 5 partidas"
+   ],
+   "stake3": [
+    "Jinete de tormentas",
+    "Desbloquea Cielo tormentoso"
+   ],
+   "stake7": [
+    "Hacia el Vacío",
+    "Desbloquea Cielo del Vacío"
+   ],
+   "end12": [
+    "Noche sin fin",
+    "Llega al sector 12 en Infinito"
+   ],
+   "h1e4": [
+    "Idea brillante",
+    "Haz 10,000 en una mano"
+   ],
+   "h1e5": [
+    "Supernova",
+    "Haz 100,000 en una mano"
+   ],
+   "h1e6": [
+    "Big Bang",
+    "Haz 1,000,000 en una mano"
+   ],
+   "h1e8": [
+    "Singularidad",
+    "Haz 100,000,000 en una mano"
+   ],
+   "c25": [
+    "Avistador de cometas",
+    "Descubre 25 Cometas"
+   ],
+   "c75": [
+    "Cazador de cometas",
+    "Descubre 75 Cometas"
+   ],
+   "c143": [
+    "Maestro de cometas",
+    "Descubre todos los Cometas"
+   ],
+   "ch25": [
+    "Lector de atlas",
+    "Descubre 25 cartas de un solo uso"
+   ],
+   "chall": [
+    "Todas las cartas",
+    "Descubre todas las de un solo uso"
+   ],
+   "e20": [
+    "Cazaeclipses",
+    "Enfrenta 20 Eclipses distintos"
+   ],
+   "eall": [
+    "Totalidad",
+    "Enfrenta todos los Eclipses"
+   ],
+   "decks": [
+    "Coleccionista de mazos",
+    "Desbloquea todos los mazos"
+   ],
+   "heroes": [
+    "Equipo completo",
+    "Gana con 3 héroes distintos"
+   ],
+   "deckw": [
+    "Versátil",
+    "Gana con 3 mazos distintos"
+   ],
+   "chal1": [
+    "Retador",
+    "Supera un Desafío"
+   ],
+   "chal5": [
+    "Gladiador",
+    "Supera 5 Desafíos"
+   ],
+   "chal20": [
+    "Leyenda",
+    "Supera todos los Desafíos"
+   ],
+   "daily3": [
+    "Hábito",
+    "Juega el Cielo del día 3 días seguidos"
+   ],
+   "daily7": [
+    "Devoción",
+    "Juega el Cielo del día 7 días seguidos"
+   ],
+   "runs25": [
+    "Habitual",
+    "Juega 25 partidas"
+   ],
+   "rich": [
+    "Tesoro",
+    "Ten 100 Polvo a la vez"
+   ],
+   "nova": [
+    "Cielo perfecto",
+    "Juega una Supernova"
+   ],
+   "all9": [
+    "Atlas estelar",
+    "Juega las 9 constelaciones"
+   ],
+   "skip5": [
+    "Saltarín",
+    "Salta 5 noches en una partida"
+   ]
+  },
+  "CHARTS": {
+   "forge": [
+    "La Forja",
+    "Vuelve Brillantes hasta 2 estrellas elegidas"
+   ],
+   "flame": [
+    "La Llama",
+    "Da Destello a hasta 2 estrellas elegidas"
+   ],
+   "pulse": [
+    "El Pulso",
+    "Convierte 1 estrella elegida en Púlsar"
+   ],
+   "hoard": [
+    "El Tesoro",
+    "Vuelve Doradas hasta 2 estrellas elegidas"
+   ],
+   "anvil": [
+    "El Yunque",
+    "Da Hierro a 1 estrella elegida"
+   ],
+   "prism": [
+    "El Prisma",
+    "Da Prisma a hasta 2 estrellas elegidas"
+   ],
+   "dawn": [
+    "El Alba",
+    "Convierte hasta 3 estrellas elegidas en Sol"
+   ],
+   "tide": [
+    "La Marea",
+    "Convierte hasta 3 estrellas elegidas en Luna"
+   ],
+   "spark": [
+    "La Chispa",
+    "Convierte hasta 3 estrellas elegidas en Estrella"
+   ],
+   "veil": [
+    "El Velo",
+    "Convierte hasta 3 estrellas elegidas en Nebulosa"
+   ],
+   "rise": [
+    "El Ascenso",
+    "Sube un valor a hasta 2 estrellas elegidas"
+   ],
+   "cull": [
+    "La Criba",
+    "Destruye hasta 2 estrellas elegidas"
+   ],
+   "mirror": [
+    "El Espejo",
+    "Elige 2: la primera que tocaste copia a la segunda"
+   ],
+   "purse": [
+    "La Bolsa",
+    "Duplica tu Polvo (hasta +20)"
+   ],
+   "seer": [
+    "El Vidente",
+    "Sube de nivel la constelación que más juegas"
+   ],
+   "gift": [
+    "El Regalo",
+    "Crea un Cometa al azar (si hay sitio)"
+   ],
+   "gleam": [
+    "El Fulgor",
+    "1 en 3 de dar una edición a un Cometa al azar"
+   ],
+   "crystal": [
+    "El Cristal",
+    "Vuelve de Cristal 1 estrella elegida"
+   ],
+   "meteor": [
+    "El Meteoro",
+    "Vuelve Meteoritos hasta 2 estrellas elegidas"
+   ],
+   "hearth": [
+    "El Hogar",
+    "Da Brasa a hasta 2 estrellas elegidas"
+   ],
+   "twinseal": [
+    "Los Gemelos",
+    "Pon un Sello gemelo a 1 estrella elegida"
+   ],
+   "coinseal": [
+    "La Moneda",
+    "Pon un Sello de oro a 1 estrella elegida"
+   ],
+   "scroll": [
+    "El Pergamino",
+    "Pon un Sello de atlas a 1 estrella elegida"
+   ],
+   "fall": [
+    "La Caída",
+    "Baja un valor a hasta 2 estrellas elegidas"
+   ],
+   "lantern": [
+    "La Linterna",
+    "Vuelve Reluciente 1 estrella elegida"
+   ],
+   "scales": [
+    "La Balanza",
+    "Gana el valor de venta de tus Cometas (hasta 30)"
+   ],
+   "wanderer": [
+    "El Viajero",
+    "Crea una copia del último Atlas que usaste"
+   ],
+   "emperor": [
+    "El Emperador",
+    "Crea 2 Atlas al azar (si hay sitio)"
+   ],
+   "oracle": [
+    "El Oráculo",
+    "Crea 2 Mapas estelares (si hay sitio)"
+   ],
+   "aura": [
+    "Aura",
+    "Da una edición al azar a 1 estrella elegida"
+   ],
+   "wraith": [
+    "Espectro",
+    "Crea un Cometa raro. Tu Polvo baja a 0"
+   ],
+   "sigil": [
+    "Sigilo",
+    "Pasa todas las estrellas de tu mano a un palo al azar"
+   ],
+   "ouija": [
+    "Ouija",
+    "Pasa todas las estrellas de tu mano a un valor al azar. -1 carta en la mano"
+   ],
+   "ecto": [
+    "Ectoplasma",
+    "Vuelve Vacío un Cometa al azar. -1 carta en la mano"
+   ],
+   "immolate": [
+    "Inmolación",
+    "Destruye 5 estrellas al azar de tu mano. +20 Polvo"
+   ],
+   "hex": [
+    "Maleficio",
+    "Vuelve Prismático un Cometa al azar. Destruye los demás Cometas"
+   ],
+   "incant": [
+    "Conjuro",
+    "Destruye 1 estrella elegida. Añade 4 estrellas numéricas mejoradas"
+   ],
+   "familiar": [
+    "Familiar",
+    "Destruye 1 estrella elegida. Añade 3 J, Q o K mejoradas"
+   ],
+   "grim": [
+    "La Parca",
+    "Destruye 1 estrella elegida. Añade 2 Ases mejorados"
+   ],
+   "singularity": [
+    "Singularidad",
+    "Sube todas las constelaciones"
+   ],
+   "cryptid": [
+    "Críptido",
+    "Añade 2 copias de 1 estrella elegida a tu mazo"
+   ]
+  },
+  "DECKS": {
+   "classic": [
+    "Cielo clásico",
+    "Las 52 estrellas de siempre. Sin trucos."
+   ],
+   "lantern": [
+    "Mazo Linterna",
+    "+1 Mirada cada noche"
+   ],
+   "twilight": [
+    "Mazo Crepúsculo",
+    "+1 Nube cada noche"
+   ],
+   "golden": [
+    "Mazo Dorado",
+    "Empiezas con 12 Polvo en vez de 4",
+    "Juega 2 partidas"
+   ],
+   "dual": [
+    "Cielo dual",
+    "Solo Soles y Lunas, pero 1 carta menos en la mano",
+    "Llega al sector 3"
+   ],
+   "gilt": [
+    "Mazo Ornado",
+    "8 estrellas al azar empiezan mejoradas",
+    "Llega al sector 4"
+   ],
+   "chartist": [
+    "Mazo Cartógrafo",
+    "+1 espacio de Atlas. Empiezas con La Forja y El Ascenso",
+    "Llega al sector 5"
+   ],
+   "wide": [
+    "Cielo amplio",
+    "+1 espacio de Cometa y +1 carta en la mano",
+    "Traza un cielo (gana una partida)"
+   ],
+   "bare": [
+    "Cielo desnudo",
+    "Sin J, Q ni K: 40 estrellas",
+    "Juega 3 partidas"
+   ],
+   "chaos": [
+    "Mazo Caos",
+    "Cada estrella tiene valor y palo al azar",
+    "Llega al sector 2"
+   ],
+   "spirit": [
+    "Mazo Espíritu",
+    "Empiezas con una Maravilla al azar",
+    "Llega al sector 3"
+   ],
+   "merchant": [
+    "Mazo Mercader",
+    "Renovar cuesta 2 menos. Cometas 1 más baratos",
+    "Juega 5 partidas"
+   ],
+   "zodiac": [
+    "Mazo Zodiaco",
+    "Todas las constelaciones empiezan en nivel 2, pero 1 Nube menos",
+    "Llega al sector 6"
+   ],
+   "painted": [
+    "Mazo Pintado",
+    "+2 cartas en mano, pero 1 espacio de Cometa menos",
+    "Llega al sector 7"
+   ],
+   "voiddeck": [
+    "Mazo del Vacío",
+    "+2 espacios de Cometa, pero 1 Mirada menos",
+    "Gana 2 partidas"
+   ]
+  },
+  "HEROES": {
+   "astra": [
+    "Astra",
+    "la Navegante",
+    "+1 Nube cada noche"
+   ],
+   "orion": [
+    "Orión",
+    "el Cazador",
+    "Binario y Doble binario empiezan en nivel 3"
+   ],
+   "lyra": [
+    "Lyra",
+    "la Barda",
+    "+1 carta en la mano",
+    "Juega 1 partida"
+   ],
+   "vega": [
+    "Vega",
+    "la Mercader",
+    "Renovar cuesta 2 menos. +5 Polvo al empezar",
+    "Llega al sector 2"
+   ],
+   "sirius": [
+    "Sirio",
+    "el Vigía",
+    "+1 Mirada cada noche",
+    "Llega al sector 4"
+   ],
+   "nova": [
+    "Nova",
+    "la Alquimista",
+    "+1 espacio de Cometa. Empiezas con un Cometa al azar",
+    "Gana una partida"
+   ]
+  },
+  "STAKES": [
+   [
+    "Cielo despejado",
+    "El juego normal"
+   ],
+   [
+    "Cielo brumoso",
+    "Objetivos 25% más altos"
+   ],
+   [
+    "Cielo ventoso",
+    "El Ocaso no da premio base"
+   ],
+   [
+    "Cielo tormentoso",
+    "Cometas 1 más caros"
+   ],
+   [
+    "Luna de sangre",
+    "1 Nube menos cada noche"
+   ],
+   [
+    "Agujero negro",
+    "Objetivos 60% más altos en total"
+   ],
+   [
+    "Cielo de ceniza",
+    "Sobres 1 más caros"
+   ],
+   [
+    "Cielo del Vacío",
+    "1 carta menos en la mano"
+   ]
+  ],
+  "nightNames": [
+   "Ocaso",
+   "Medianoche",
+   "Eclipse"
+  ]
+ },
+ "PH": {
+  "Continue": "Continuar",
+  "Play": "Jugar",
+  "New Run": "Nueva partida",
+  "Daily Sky": "Cielo del día",
+  "Rules": "Reglas",
+  "Settings": "Ajustes",
+  "Play a seed": "Jugar una semilla",
+  "a cosmic roguelike deckbuilder": "un deckbuilder roguelike cósmico",
+  "by": "por",
+  "Sector": "Sector",
+  "Stardust": "Polvo",
+  "Seed": "Semilla",
+  "Score at least": "Haz al menos",
+  "Round score": "Puntos",
+  "Sightings": "Miradas",
+  "Clouds": "Nubes",
+  "Sight": "Mirar",
+  "Cloud": "Nube",
+  "Sort": "Ordenar",
+  "Rank": "Valor",
+  "Suit": "Palo",
+  "Hint": "Pista",
+  "Charts": "Atlas",
+  "Comets": "Cometas",
+  "Next": "Siguiente",
+  "Night": "noche",
+  "Reroll": "Renovar",
+  "Got it": "Entendido",
+  "Main Menu": "Menú",
+  "Main menu": "Menú principal",
+  "Retry this seed": "Reintentar semilla",
+  "The sky goes dark": "El cielo se oscurece",
+  "Tap a comet above to sell or reorder it. Hold a star in a night to inspect it.": "Toca un cometa para venderlo o moverlo. Mantén una estrella para examinarla.",
+  "Select": "Elegir",
+  "Charted": "Hecha",
+  "Upcoming": "Próxima",
+  "Charted!": "¡Superada!",
+  "Start": "Empezar",
+  "Start run": "Empezar partida",
+  "Choose a hero": "Elige un héroe",
+  "Choose a deck": "Elige un mazo",
+  "Sky": "Cielo",
+  "Back": "Volver",
+  "Use": "Usar",
+  "Discard Chart": "Tirar Atlas",
+  "Your deck": "Tu mazo",
+  "Constellation": "Constelación",
+  "Light": "Luz",
+  "Glow": "Brillo",
+  "Lv": "Nv",
+  "Constellations": "Constelaciones",
+  "Sound effects": "Efectos de sonido",
+  "Music": "Música",
+  "On": "Sí",
+  "Off": "No",
+  "Replay tutorial": "Repetir tutorial",
+  "Replay intro": "Repetir intro",
+  "Tutorial on for your next run": "Tutorial activado para la próxima partida",
+  "Paused": "Pausa",
+  "Abandon run": "Abandonar",
+  "Abandon this run?": "¿Abandonar esta partida?",
+  "Language": "Idioma",
+  "Night reward": "Premio nocturno",
+  "Gilded stars held": "Doradas en mano",
+  "Interest": "Intereses",
+  "Chart Seal": "Sello de atlas",
+  "Astrologer": "Astrólogo",
+  "Cash out": "Total",
+  "Cash Out": "Cobrar",
+  "Scored": "Puntos",
+  "Pick one": "Elige una",
+  "Take": "Tomar",
+  "Skip": "Saltar",
+  "Opened": "Abierto",
+  "Comets fire left to right.": "Los Cometas actúan de izq. a der.",
+  "◀ Move": "◀ Mover",
+  "Move ▶": "Mover ▶",
+  "Lasts the whole run": "Dura toda la partida",
+  "Instrument sold": "Instrumento vendido",
+  "Sold out. Reroll for more.": "Agotado. Renueva para ver más.",
+  "Keep going: Endless ∞": "Seguir: Infinito ∞",
+  "Endless sky: targets keep growing. How far can you go?": "Cielo infinito: los objetivos no paran. ¿Hasta dónde llegarás?",
+  "Sky Charted!": "¡Cielo trazado!",
+  "So close!": "¡Casi!",
+  "Game Over": "Fin del juego",
+  "Every Eclipse cleared. Keep going in Endless, or try a harder sky.": "Todos los Eclipses superados. Sigue en Infinito o prueba un cielo más difícil.",
+  "Best hand": "Mejor mano",
+  "Top constellation": "Constelación favorita",
+  "Hands sighted": "Manos jugadas",
+  "Again!": "¡Otra vez!",
+  "STELLAR!": "¡ESTELAR!",
+  "Brilliant!": "¡Brillante!",
+  "Great!": "¡Genial!",
+  "Nice!": "¡Bien!",
+  "Eclipsed": "Eclipsada",
+  "Blind Start": "Inicio a ciegas",
+  "Already charted": "Ya jugada",
+  "Suits changed": "Palos cambiados",
+  "Ranks raised": "Valores subidos",
+  "Tap your highest star.": "Toca tu estrella más alta.",
+  "Same seed, same sky. Share one and compare scores.": "Misma semilla, mismo cielo. Compártela y comparen puntos.",
+  "Use it during a night, on stars in your hand": "Úsalo durante una noche, sobre estrellas de tu mano",
+  "Deselect your stars first": "Deselecciona tus estrellas",
+  "No room for a Comet": "Sin sitio para un Cometa",
+  "No Comet to gleam": "No hay Cometa que pulir",
+  "not enough stardust": "Falta Polvo",
+  "comet slots full": "Sin espacio de Cometa",
+  "chart slots full": "Sin espacio de Atlas",
+  "sold out": "Agotado",
+  "no clouds left": "No quedan Nubes",
+  "cannot skip an Eclipse": "No puedes saltar un Eclipse",
+  "not for sale": "No está en venta",
+  "none for sale": "Nada en venta",
+  "discard 1 to 5 cards": "Elige de 1 a 5 cartas",
+  "cannot play": "No puedes jugar",
+  "card not in hand": "No está en tu mano",
+  "not owned": "No lo tienes",
+  "bad choice": "No válido",
+  "Instrument": "Instrumento",
+  "Telescope": "Telescopio",
+  "A Crystal star shattered": "Se rompió una estrella de Cristal",
+  "Ranks lowered": "Valores bajados",
+  "Ranks changed": "Valores cambiados",
+  "Every constellation leveled up": "Todas las constelaciones suben de nivel",
+  "Challenges": "Desafíos",
+  "Collection": "Colección",
+  "Cards": "Cartas",
+  "Eclipses": "Eclipses",
+  "Trophies": "Trofeos",
+  "Achievement": "Logro",
+  "Not faced yet": "Aún no enfrentado",
+  "Fixed rules, one goal: chart the sky.": "Reglas fijas, una meta: trazar el cielo.",
+  "Play 3 runs to unlock Challenges": "Juega 3 partidas para desbloquear Desafíos",
+  "Eclipse cleared!": "¡Eclipse superado!",
+  "no rerolls in this challenge": "No se puede renovar en este desafío",
+  "No Comet for that": "No hay Cometa para eso",
+  "No Chart used yet": "Aún no usaste Atlas",
+  "Your hand is too small": "Tu mano es demasiado pequeña"
+ },
+ "PAT": [
+  [
+   "^Tap up to (\\d+) stars$",
+   "Elige hasta $1 estrellas"
+  ],
+  [
+   "^(\\d+) stars at most$",
+   "$1 estrellas como máximo"
+  ],
+  [
+   "^(\\d+)\\/(\\d+) in deck$",
+   "$1/$2 en el mazo"
+  ],
+  [
+   "^(.+) to go$",
+   "faltan $1"
+  ],
+  [
+   "^Deck (\\d+)$",
+   "Mazo $1"
+  ],
+  [
+   "^Reward (.*)$",
+   "Premio $1"
+  ],
+  [
+   "^Buy (.*)$",
+   "Comprar $1"
+  ],
+  [
+   "^Sell (.*)$",
+   "Vender $1"
+  ],
+  [
+   "^Skip for (.*)$",
+   "Saltar: $1"
+  ],
+  [
+   "^Instrument: (.*)$",
+   "Instrumento: $1"
+  ],
+  [
+   "^Instruments: (.*)$",
+   "Instrumentos: $1"
+  ],
+  [
+   "^Telescope: (.*)$",
+   "Telescopio: $1"
+  ],
+  [
+   "^ is now lvl\\.(\\d+)$",
+   " sube a nv.$1"
+  ],
+  [
+   "^Interest next night: (.*)$",
+   "Intereses: $1"
+  ],
+  [
+   "^ of (.+)$",
+   " de $1"
+  ],
+  [
+   "^(\\d+) Sightings left$",
+   "$1 Miradas restantes"
+  ],
+  [
+   "^(.+) charted!$",
+   "$1: ¡logrado!"
+  ],
+  [
+   "^(\\d+) stars · (\\d+) upgraded$",
+   "$1 estrellas · $2 mejoradas"
+  ],
+  [
+   "^(.+) of (.+)$",
+   "$1 de $2"
+  ],
+  [
+   "^\\+(\\d+) Light when scored$",
+   "+$1 Luz al puntuar"
+  ],
+  [
+   "^Now: (.*)$",
+   "Ahora: $1"
+  ],
+  [
+   "^Locked · (.*)$",
+   "Bloqueado · $1"
+  ],
+  [
+   "^(.+) to unlock (.+)$",
+   "$1 para desbloquear $2"
+  ],
+  [
+   "^(.+) to unlock$",
+   "$1 para desbloquear"
+  ],
+  [
+   "^Win on (.+) to unlock (.+)$",
+   "Gana en $1 para desbloquear $2"
+  ],
+  [
+   "^Next unlock: $",
+   "Próximo: "
+  ],
+  [
+   "^New deck unlocked: (.+)!$",
+   "¡Nuevo mazo: $1!"
+  ],
+  [
+   "^New sky unlocked: (.+)!$",
+   "¡Nuevo cielo: $1!"
+  ],
+  [
+   "^Only (.+) short · Sector (\\d+), (.+?) · New record!$",
+   "Faltaron $1 · Sector $2, $3 · ¡Récord!"
+  ],
+  [
+   "^Only (.+) short · Sector (\\d+), (.+?)$",
+   "Faltaron $1 · Sector $2, $3"
+  ],
+  [
+   "^Best hand (.+?)\\s+·\\s+Furthest sector (\\d+)\\s+·\\s+Skies charted (\\d+)$",
+   "Mejor mano $1  ·  Sector máx. $2  ·  Cielos $3"
+  ],
+  [
+   "^Daily Sky · everyone gets this same sky today · streak (\\d+)$",
+   "Cielo del día · el mismo para todos · racha $1"
+  ],
+  [
+   "^Daily Sky(.*)$",
+   "Cielo del día$1"
+  ],
+  [
+   "^Best now: (.+)\\. Tip: use a Cloud on your low stars to dig for better\\.$",
+   "Mejor jugada: $1. Consejo: usa una Nube en tus estrellas bajas."
+  ],
+  [
+   "^Starved Sky: -(\\d+) Stardust$",
+   "Cielo hambriento: -$1 Polvo"
+  ],
+  [
+   "^(\\d+) made (.+)$",
+   "$1 → $2"
+  ],
+  [
+   "^(\\d+) destroyed$",
+   "$1 destruida(s)"
+  ],
+  [
+   "^(.+) leveled up$",
+   "$1 sube de nivel"
+  ],
+  [
+   "^(.+) appeared$",
+   "Apareció $1"
+  ],
+  [
+   "^(.+) turned (.+)$",
+   "$1 se volvió $2"
+  ],
+  [
+   "^Select exactly (\\d+) stars?$",
+   "Elige justo $1 estrella(s)"
+  ],
+  [
+   "^Select (\\d+) to (\\d+) stars$",
+   "Elige de $1 a $2 estrellas"
+  ],
+  [
+   "^play 1 to (\\d+) cards$",
+   "Juega de 1 a $1 cartas"
+  ],
+  [
+   "^play exactly (\\d+) cards$",
+   "Juega justo $1 cartas"
+  ],
+  [
+   "^play at least (\\d+) cards$",
+   "Juega al menos $1 cartas"
+  ],
+  [
+   "^Only (.+)!$",
+   "¡Solo $1!"
+  ],
+  [
+   "^Only (.+)$",
+   "Solo $1"
+  ],
+  [
+   "^(\\d+) Crystal stars shattered$",
+   "Se rompieron $1 estrellas de Cristal"
+  ],
+  [
+   "^ · saves automatically$",
+   " · se guarda solo"
+  ],
+  [
+   "^Paused$",
+   "Pausa"
+  ]
+ ],
+ "WORDS": [
+  [
+   "\\blvl\\.",
+   "nv."
+  ],
+  [
+   "\\blvl\\b",
+   "nv"
+  ],
+  [
+   "\\bLight\\b",
+   "Luz"
+  ],
+  [
+   "\\bGlow\\b",
+   "Brillo"
+  ],
+  [
+   "\\bStardust\\b",
+   "Polvo"
+  ],
+  [
+   "\\bSightings\\b",
+   "Miradas"
+  ],
+  [
+   "\\bClouds\\b",
+   "Nubes"
+  ],
+  [
+   "\\bCloud\\b",
+   "Nube"
+  ],
+  [
+   "\\bComets\\b",
+   "Cometas"
+  ],
+  [
+   "\\bComet\\b",
+   "Cometa"
+  ]
+ ],
+ "HTML_PAT": [
+  [
+   "^Tap the two <b>(\\w+)s<\\/b> to make a <b>Binary<\\/b> \\(a pair\\)\\.$",
+   "Toca los dos <b>$1</b> para formar un <b>Binario</b> (un par)."
+  ]
+ ],
+ "HTML": {
+  "Welcome, stargazer! These are your <b>stars</b>. You play up to 5 at a time to form a constellation, like a poker hand.": "¡Bienvenido, astrónomo! Estas son tus <b>estrellas</b>. Juega hasta 5 a la vez para formar una constelación, como una mano de póker.",
+  "Your score is <span class=\"chipL\">Light</span> × <span class=\"chipG\">Glow</span>. Each scoring star adds its Light too, so high stars are worth more.": "Tu puntuación es <span class=\"chipL\">Luz</span> × <span class=\"chipG\">Brillo</span>. Cada estrella que puntúa suma su Luz, así que las altas valen más.",
+  "Tap <b>Sight</b> to score it!": "¡Toca <b>Mirar</b> para puntuar!",
+  "Reach the <b>target</b> before your Sightings run out. Leftover Sightings pay extra Stardust.": "Alcanza el <b>objetivo</b> antes de quedarte sin Miradas. Las Miradas sobrantes dan Polvo extra.",
+  "Bad stars? Select up to 5 and tap <b>Cloud</b> to swap them. You only get a few per night.": "¿Malas estrellas? Elige hasta 5 y toca <b>Nube</b> para cambiarlas. Solo tienes unas pocas por noche.",
+  "Each sector has three nights. Beat a night's target score to move on. The third night is an <b>Eclipse</b> with a nasty twist.": "Cada sector tiene tres noches. Supera el objetivo de una noche para avanzar. La tercera es un <b>Eclipse</b> con un truco malvado.",
+  "Short on time? <b>Skip</b> a Dusk or Midnight to grab its tag reward instead. Eclipses can't be skipped.": "¿Con prisa? <b>Salta</b> un Ocaso o una Medianoche para llevarte su insignia. Los Eclipses no se pueden saltar.",
+  "Your <b>Comets</b> sit up here. They change how every hand scores. You'll buy them between nights.": "Tus <b>Cometas</b> van aquí arriba. Cambian cómo puntúa cada mano. Los compras entre noches.",
+  "Welcome to the <b>Observatory</b>. Comets bend every hand you play. You can hold 5. Shiny ones carry a bonus edition.": "Bienvenido al <b>Observatorio</b>. Los Cometas alteran cada mano que juegas. Puedes tener 5. Los brillantes traen una edición extra.",
+  "<b>Packs</b> let you pick 1 of 3: an upgraded star for your deck, a Chart to keep, or a constellation level.": "Los <b>Sobres</b> te dejan elegir 1 de 3: una estrella mejorada para tu mazo, un Atlas para guardar o un nivel de constelación.",
+  "Your <b>Charts</b> live here. Select stars during a night, then tap a Chart to upgrade them for good.": "Tus <b>Atlas</b> van aquí. Elige estrellas durante una noche y toca un Atlas para mejorarlas para siempre.",
+  "Stardust you save earns interest. When you're ready, head to the next night.": "El Polvo que ahorras genera intereses. Cuando estés listo, pasa a la siguiente noche."
+ },
+ "RULES": "<h2>Reglas</h2>\n      <p>Cada noche tienes 8 estrellas. Elige hasta 5 y toca <b>Mirar</b> para jugar una constelación. Su puntuación es <span class=\"chipL\">Luz</span> × <span class=\"chipG\">Brillo</span>. Cada estrella que puntúa suma su propia Luz.</p>\n      <p>Alcanza el objetivo antes de gastar tus 4 Miradas. <b>Nube</b> cambia hasta 5 estrellas por otras nuevas.</p>\n      <p>Un sector tiene tres noches. La tercera es un <b>Eclipse</b> con un truco. Supera 8 sectores para trazar el cielo.</p>\n      <p>Entre noches, gasta Polvo en <b>Cometas</b> que alteran cada mano, <b>Telescopios</b> que suben de nivel una constelación, <b>Sobres</b> e <b>Instrumentos</b>.</p>\n      <p>Los <b>Atlas</b> son cartas de un solo uso que guardas (2 como máximo). Elige estrellas y toca un Atlas para mejorarlas. Las estrellas mejoradas se quedan en tu mazo toda la partida. Mantén una estrella para ver qué hace.</p>\n      <p>Los <b>Mapas estelares</b> suben de nivel una constelación. Las <b>Maravillas</b> son raras y poderosas, pero cada una tiene un precio.</p>\n      <p>Ganas 1 Polvo de interés por cada 5 que tengas al final de la noche, hasta 3.</p>"
+}

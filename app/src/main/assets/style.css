@@ -453,3 +453,9 @@ b.fit1+br{display:none}
 
 .ach-toast{pointer-events:none}.ach-toast small.ach-n{display:inline-block;margin-left:6px;color:#fff}.ach-toast div>small:first-child{display:inline-block}
 .ach-toast b{display:block}
+#langPick .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#langPick .lp-grid .btn{font-size:15px;padding:10px 6px;min-width:0;white-space:nowrap;overflow:hidden}
+#langPick .lp-box{max-height:92vh;overflow:auto}
+/* Chinese and Japanese break between characters; the pixel font has no CJK, so the system font draws it. */
+:lang(ja) .offer .desc,:lang(zh) .offer .desc,:lang(ja) .t-txt,:lang(zh) .t-txt{word-break:normal;line-break:strict}
+:lang(ja),:lang(zh),:lang(ko){letter-spacing:0}

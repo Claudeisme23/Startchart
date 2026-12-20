@@ -1,7 +1,7 @@
 /* Starchart sound: every effect and the music are synthesized live with Web Audio (no audio files, no licenses). */
 (function () {
   const PREF = 'starchart.audio.v1';
-  const pref = Object.assign({ sfx: true, music: true }, JSON.parse(localStorage.getItem(PREF) || '{}'));
+  const pref = Object.assign({ sfx: true, music: true }, (() => { try { return JSON.parse(localStorage.getItem(PREF) || '{}') || {}; } catch (e) { return {}; } })());
   let ctx = null, master, sfxBus, musicBus, musicOn = false, musicTimer = null, nextBar = 0, bar = 0;
   function ensure() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }

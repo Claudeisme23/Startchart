@@ -1,0 +1,2023 @@
+{
+ "meta": {
+  "code": "en",
+  "name": "English",
+  "rank": {
+   "11": "J",
+   "12": "Q",
+   "13": "K",
+   "14": "A"
+  },
+  "mapName": "{c} Map",
+  "mapText": "Level up {c}",
+  "num": {
+   "thou": ",",
+   "dec": ".",
+   "units": [
+    "M",
+    "B",
+    "T"
+   ]
+  },
+  "langNote": "You can change it later in Settings",
+  "langTitle": "Language"
+ },
+ "DATA": {
+  "SUITS": {
+   "sun": "Sun",
+   "moon": "Moon",
+   "star": "Star",
+   "nebula": "Nebula"
+  },
+  "CONSTELLATIONS": {
+   "lone": [
+    "Lone Star",
+    "Your highest card"
+   ],
+   "binary": [
+    "Binary",
+    "Two of a rank"
+   ],
+   "twin": [
+    "Twin Binaries",
+    "Two pairs"
+   ],
+   "trio": [
+    "Trio",
+    "Three of a rank"
+   ],
+   "arc": [
+    "Arc",
+    "Five ranks in a row"
+   ],
+   "cluster": [
+    "Cluster",
+    "Five of one suit"
+   ],
+   "orbit": [
+    "Orbit",
+    "A Trio and a Binary"
+   ],
+   "quartet": [
+    "Quartet",
+    "Four of a rank"
+   ],
+   "supernova": [
+    "Supernova",
+    "An Arc in one suit"
+   ]
+  },
+  "ENHANCEMENTS": {
+   "bright": [
+    "Bright",
+    "+30 Light when scored"
+   ],
+   "flare": [
+    "Flare",
+    "+4 Glow when scored"
+   ],
+   "pulsar": [
+    "Pulsar",
+    "×1.5 Glow when scored"
+   ],
+   "gilded": [
+    "Gilded",
+    "+3 Stardust if held in hand when the night ends"
+   ],
+   "iron": [
+    "Ironcore",
+    "×1.5 Glow while held in hand"
+   ],
+   "prism": [
+    "Prism",
+    "Counts as every suit"
+   ],
+   "crystal": [
+    "Crystal",
+    "×2 Glow when scored. 1 in 4 chance to shatter after"
+   ],
+   "meteor": [
+    "Meteorite",
+    "+50 Light. Always scores, but has no rank or suit"
+   ],
+   "ember": [
+    "Ember",
+    "+2 Glow for each Sighting already played this night"
+   ]
+  },
+  "EDITIONS": {
+   "shimmer": [
+    "Shimmer",
+    "+50 Light"
+   ],
+   "radiant": [
+    "Radiant",
+    "+10 Glow"
+   ],
+   "prismatic": [
+    "Prismatic",
+    "×1.5 Glow"
+   ],
+   "void": [
+    "Void",
+    "Takes no Comet slot"
+   ]
+  },
+  "SEALS": {
+   "twin": [
+    "Twin Seal",
+    "Scores twice"
+   ],
+   "coin": [
+    "Coin Seal",
+    "+3 Stardust when scored"
+   ],
+   "chart": [
+    "Chart Seal",
+    "Held when the night ends: levels up your last constellation"
+   ],
+   "nova": [
+    "Nova Seal",
+    "+2 Stardust when you Cloud it away"
+   ]
+  },
+  "PACKS": {
+   "star": [
+    "Star Pack",
+    "Pick 1 of 3 upgraded stars to add to your deck"
+   ],
+   "chart": [
+    "Chart Pack",
+    "Pick 1 of 3 Charts to keep"
+   ],
+   "scope": [
+    "Scope Pack",
+    "Pick 1 of 3 constellations to level up"
+   ],
+   "wonder": [
+    "Wonder Pack",
+    "Pick 1 of 2 Wonders: rare cards with a twist"
+   ]
+  },
+  "COMETS": {
+   "ember": [
+    "Ember Tail",
+    "+4 Glow"
+   ],
+   "halley": [
+    "Long Tail",
+    "+30 Light"
+   ],
+   "solar": [
+    "Solar Wind",
+    "Sun cards give +3 Glow"
+   ],
+   "tidal": [
+    "Tidal Pull",
+    "Moon cards give +3 Glow"
+   ],
+   "blue": [
+    "Blue Giant",
+    "Star cards give +3 Glow"
+   ],
+   "violet": [
+    "Violet Veil",
+    "Nebula cards give +3 Glow"
+   ],
+   "twins": [
+    "Gemini Shard",
+    "+8 Glow if the hand holds a Binary"
+   ],
+   "small": [
+    "Dwarf Comet",
+    "Cards ranked 5 or lower give +20 Light"
+   ],
+   "royal": [
+    "Crown Comet",
+    "J, Q and K give +15 Light and +2 Glow"
+   ],
+   "path": [
+    "Pathfinder",
+    "+12 Glow if the hand is an Arc"
+   ],
+   "swarm": [
+    "Swarm",
+    "+10 Glow if the hand is a Cluster"
+   ],
+   "frugal": [
+    "Quiet Comet",
+    "+5 Glow for each Cloud left"
+   ],
+   "echo": [
+    "Echo",
+    "The first scoring card counts twice"
+   ],
+   "miser": [
+    "Stardust Miser",
+    "Earn 3 extra Stardust each night"
+   ],
+   "core": [
+    "Collapsar",
+    "×2 Glow if you play 3 cards or fewer"
+   ],
+   "aurora": [
+    "Aurora",
+    "×1.5 Glow for each different suit scored"
+   ],
+   "ace": [
+    "Polaris",
+    "Aces give ×1.5 Glow"
+   ],
+   "nova": [
+    "Nova Spark",
+    "+20 Light and +2 Glow"
+   ],
+   "odd": [
+    "Odd Orbit",
+    "A, 9, 7, 5 and 3 give +25 Light"
+   ],
+   "even": [
+    "Even Keel",
+    "10, 8, 6, 4 and 2 give +4 Glow"
+   ],
+   "tri": [
+    "Triangulum",
+    "+12 Glow if the hand holds a Trio"
+   ],
+   "longarc": [
+    "Long Arc",
+    "+100 Light if the hand is an Arc"
+   ],
+   "bloom": [
+    "Nebula Bloom",
+    "+80 Light if the hand is a Cluster"
+   ],
+   "first": [
+    "First Light",
+    "Aces give +20 Light and +4 Glow"
+   ],
+   "steady": [
+    "Steady Glow",
+    "+2 Glow for each card left in your hand"
+   ],
+   "deep": [
+    "Deep Field",
+    "+2 Light for each card left in the deck"
+   ],
+   "opening": [
+    "Opening Act",
+    "+15 Glow on the first Sighting of a night"
+   ],
+   "mine": [
+    "Comet Mine",
+    "Earn 1 Stardust per Cloud left when a night ends"
+   ],
+   "snow": [
+    "Snowball",
+    "Gains +6 Light every time you use a Cloud"
+   ],
+   "empty": [
+    "Empty Sky",
+    "+5 Glow for each empty Comet slot"
+   ],
+   "engine": [
+    "Stardust Engine",
+    "+1 Glow for every 3 Stardust you hold"
+   ],
+   "accrete": [
+    "Accretion",
+    "Gains +1 Glow for every Sighting you play"
+   ],
+   "queen": [
+    "Moon Queen",
+    "Queens give ×1.5 Glow"
+   ],
+   "kingdom": [
+    "Kingdom Held",
+    "Each King held in hand gives ×1.5 Glow"
+   ],
+   "lastlight": [
+    "Last Light",
+    "×3 Glow on the last Sighting of a night"
+   ],
+   "sunpair": [
+    "Twin Suns",
+    "×2 Glow if the hand holds a Binary"
+   ],
+   "wax": [
+    "Wax Comet",
+    "Sealed cards score twice"
+   ],
+   "royalecho": [
+    "Royal Echo",
+    "J, Q and K score twice"
+   ],
+   "lowtide": [
+    "Low Tide",
+    "2, 3, 4 and 5 score twice"
+   ],
+   "four": [
+    "Four Corners",
+    "Arcs and Clusters can be made with 4 cards"
+   ],
+   "smear": [
+    "Starsmear",
+    "Sun and Star count as one suit, Moon and Nebula too"
+   ],
+   "bank": [
+    "Starbank",
+    "Interest can reach +5 Stardust instead of +3"
+   ],
+   "astro": [
+    "Astrologer",
+    "Gain a random Chart after each night (if room)"
+   ],
+   "holo": [
+    "Hologlass",
+    "Gains +2 Glow for each card added to your deck"
+   ],
+   "trinary": [
+    "Trinary",
+    "×3 Glow if the hand holds a Trio"
+   ],
+   "tetrad": [
+    "Tetrad",
+    "×4 Glow if the hand holds a Quartet"
+   ],
+   "spectrum": [
+    "Spectrum",
+    "×3 Glow if all four suits score"
+   ],
+   "gravity": [
+    "Gravity Well",
+    "Gains ×0.25 Glow for every Telescope level you gain"
+   ],
+   "horizon": [
+    "Event Horizon",
+    "On the last Sighting, every scoring card scores twice"
+   ],
+   "sunflare": [
+    "Sunflare",
+    "Sun cards give +30 Light"
+   ],
+   "moonbeam": [
+    "Moonbeam",
+    "Moon cards give +30 Light"
+   ],
+   "starlit": [
+    "Starlit",
+    "Star cards give +30 Light"
+   ],
+   "nebdust": [
+    "Nebula Dust",
+    "Nebula cards give +30 Light"
+   ],
+   "helios": [
+    "Helios",
+    "Sun cards give ×1.25 Glow"
+   ],
+   "selene": [
+    "Selene",
+    "Moon cards give ×1.25 Glow"
+   ],
+   "zenith": [
+    "Zenith",
+    "Star cards give ×1.25 Glow"
+   ],
+   "nyx": [
+    "Nyx",
+    "Nebula cards give ×1.25 Glow"
+   ],
+   "dayguard": [
+    "Dayguard",
+    "Each Sun held in hand gives +3 Glow"
+   ],
+   "nightguard": [
+    "Nightguard",
+    "Each Moon held in hand gives +3 Glow"
+   ],
+   "skyguard": [
+    "Skyguard",
+    "Each Star held in hand gives +3 Glow"
+   ],
+   "mistguard": [
+    "Mistguard",
+    "Each Nebula held in hand gives +3 Glow"
+   ],
+   "deuce": [
+    "Twin Spark",
+    "2s give ×1.5 Glow"
+   ],
+   "seven": [
+    "Seventh Sky",
+    "7s give +7 Glow"
+   ],
+   "ten": [
+    "Decima",
+    "10s give +10 Light and +4 Glow"
+   ],
+   "jack": [
+    "Jack Frost",
+    "Jacks give +6 Glow"
+   ],
+   "king": [
+    "Sun King",
+    "Kings give ×1.5 Glow"
+   ],
+   "aceheld": [
+    "Hidden Ace",
+    "Each Ace held in hand gives +8 Glow"
+   ],
+   "fib": [
+    "Golden Spiral",
+    "A, 2, 3, 5 and 8 give +8 Glow"
+   ],
+   "primes": [
+    "Prime Orbit",
+    "2, 3, 5 and 7 give +20 Light and +2 Glow"
+   ],
+   "plain": [
+    "Plain Sky",
+    "Cards 2 to 10 give +2 Glow"
+   ],
+   "faceheld": [
+    "Court Watch",
+    "Each J, Q or K held in hand gives +3 Glow"
+   ],
+   "facex": [
+    "Royal Decree",
+    "J, Q and K give ×1.25 Glow"
+   ],
+   "lowx": [
+    "Underdog",
+    "Cards ranked 2 to 6 give ×1.2 Glow"
+   ],
+   "twinlight": [
+    "Twin Lights",
+    "+60 Light if the hand holds Twin Binaries"
+   ],
+   "binlight": [
+    "Double Star",
+    "+50 Light if the hand holds a Binary"
+   ],
+   "trilight": [
+    "Triad",
+    "+80 Light if the hand holds a Trio"
+   ],
+   "quadglow": [
+    "Fourstar",
+    "+20 Glow if the hand holds a Quartet"
+   ],
+   "quadlight": [
+    "Square Sky",
+    "+150 Light if the hand holds a Quartet"
+   ],
+   "orbitg": [
+    "Orbital",
+    "+15 Glow if the hand is an Orbit"
+   ],
+   "orbitx": [
+    "Perfect Orbit",
+    "×2.5 Glow if the hand is an Orbit"
+   ],
+   "twinx": [
+    "Binary Pulsar",
+    "×2 Glow if the hand holds Twin Binaries"
+   ],
+   "arcx": [
+    "Arc Light",
+    "×2.5 Glow if the hand is an Arc"
+   ],
+   "flushx": [
+    "Cluster Core",
+    "×2 Glow if the hand is a Cluster"
+   ],
+   "novax": [
+    "Hypernova",
+    "×4 Glow if the hand is a Supernova"
+   ],
+   "loner": [
+    "Lone Wolf",
+    "×3 Glow if the hand is a Lone Star"
+   ],
+   "lonel": [
+    "Solitude",
+    "+100 Light if the hand is a Lone Star"
+   ],
+   "bigbang": [
+    "Big Bang",
+    "+40 Glow if the hand is a Supernova"
+   ],
+   "rainbow": [
+    "Rainbow Road",
+    "+15 Glow if the hand is an Arc or a Cluster"
+   ],
+   "five": [
+    "Full Spread",
+    "×1.5 Glow if you play 5 cards"
+   ],
+   "single": [
+    "Pinpoint",
+    "+20 Glow if you play exactly 1 card"
+   ],
+   "duo": [
+    "Duet",
+    "+10 Glow if you play exactly 2 cards"
+   ],
+   "noclouds": [
+    "Clear Night",
+    "×2 Glow when you have no Clouds left"
+   ],
+   "stormchase": [
+    "Storm Chaser",
+    "+4 Glow for each Cloud used this night"
+   ],
+   "rich": [
+    "Rich Sky",
+    "+2 Light for each Stardust you hold"
+   ],
+   "poor": [
+    "Humble Star",
+    "+12 Glow if you hold 5 Stardust or less"
+   ],
+   "fat": [
+    "Full Deck",
+    "×1.5 Glow if your deck has 52 stars or more"
+   ],
+   "lean": [
+    "Lean Deck",
+    "+3 Glow for each star your deck has below 52"
+   ],
+   "heavy": [
+    "Heavy Hand",
+    "+10 Light for each card left in your hand"
+   ],
+   "midoil": [
+    "Midnight Oil",
+    "×1.5 Glow during Midnight nights"
+   ],
+   "dusksong": [
+    "Dusk Song",
+    "+10 Glow during Dusk nights"
+   ],
+   "corona": [
+    "Corona",
+    "×2 Glow during Eclipse nights"
+   ],
+   "distant": [
+    "Distant Light",
+    "+2 Glow for each sector you reached"
+   ],
+   "choir": [
+    "Comet Choir",
+    "+3 Glow for each Comet you have"
+   ],
+   "mono": [
+    "Monochrome",
+    "×2 Glow if every played card shares one suit"
+   ],
+   "kaleido": [
+    "Kaleidoscope",
+    "+4 Glow for each suit among played cards"
+   ],
+   "sorted": [
+    "Sorted Sky",
+    "+40 Light if you play cards from lowest to highest"
+   ],
+   "second": [
+    "Second Sight",
+    "×1.5 Glow on the second Sighting of a night"
+   ],
+   "encore": [
+    "Encore",
+    "+15 Glow if this constellation was already played this night"
+   ],
+   "fresh": [
+    "Fresh Eyes",
+    "+8 Glow if this constellation is new this night"
+   ],
+   "carto": [
+    "Cartographer",
+    "+3 Glow for each level of the played constellation"
+   ],
+   "grinder": [
+    "Lens Grinder",
+    "+15 Light for each level of the played constellation"
+   ],
+   "grandatlas": [
+    "Grand Atlas",
+    "+1 Glow for every Telescope level you have gained"
+   ],
+   "lastecho": [
+    "Last Echo",
+    "The last scoring card counts twice"
+   ],
+   "aceecho": [
+    "Ace Echo",
+    "Aces score twice"
+   ],
+   "midecho": [
+    "Middle Echo",
+    "6, 7, 8 and 9 score twice"
+   ],
+   "forgeecho": [
+    "Forge Echo",
+    "Upgraded stars score twice"
+   ],
+   "pairecho": [
+    "Binary Echo",
+    "If the hand is a Binary, both cards score twice"
+   ],
+   "triple": [
+    "Triple Echo",
+    "The first scoring card counts 3 times"
+   ],
+   "tithe": [
+    "Golden Tithe",
+    "Earn 1 Stardust per Comet you have each night"
+   ],
+   "sectorpay": [
+    "Sector Pay",
+    "Earn Stardust equal to the sector number each night"
+   ],
+   "bounty": [
+    "Bounty",
+    "Earn 8 Stardust after each Eclipse"
+   ],
+   "piggy": [
+    "Piggy Star",
+    "Earn 4 Stardust if you hold 20 or more"
+   ],
+   "swift": [
+    "Swift Star",
+    "Earn 2 Stardust per Sighting left"
+   ],
+   "collector": [
+    "Collector",
+    "Earn 1 Stardust for every 10 stars in your deck"
+   ],
+   "treasury": [
+    "Treasury",
+    "Earn 2 Stardust per J, Q or K left in your hand"
+   ],
+   "fullmoon": [
+    "Full Moon",
+    "Earn 6 Stardust if you clear a night in one Sighting"
+   ],
+   "beacon": [
+    "Beacon",
+    "Gains +2 Glow for every night you clear"
+   ],
+   "archive": [
+    "Star Archive",
+    "Gains +15 Light for every night you clear"
+   ],
+   "scrap": [
+    "Stellar Scrap",
+    "Gains +3 Glow for every star destroyed"
+   ],
+   "reader": [
+    "Chart Reader",
+    "Gains +2 Glow for every Chart you use"
+   ],
+   "gambler": [
+    "Gambler",
+    "Gains +1 Glow for every reroll"
+   ],
+   "salvage": [
+    "Salvager",
+    "Gains ×0.25 Glow for every Comet you sell"
+   ],
+   "wander": [
+    "Wanderer",
+    "Gains +4 Glow for every night you skip"
+   ],
+   "mule": [
+    "Pack Mule",
+    "Gains +10 Light for every pack you open"
+   ],
+   "riptide": [
+    "Riptide",
+    "Gains +1 Glow every time you use a Cloud"
+   ],
+   "massive": [
+    "Supermassive",
+    "Gains ×0.05 Glow for every Sighting you play"
+   ],
+   "shower": [
+    "Meteor Shower",
+    "Every played card scores"
+   ],
+   "masq": [
+    "Masquerade",
+    "Every star counts as a J, Q or K for Comets"
+   ],
+   "freeroll": [
+    "Lucky Star",
+    "The first reroll in every Observatory is free"
+   ],
+   "juggler": [
+    "Juggler",
+    "+1 card in hand"
+   ],
+   "drifter": [
+    "Drifter",
+    "+1 Cloud every night"
+   ],
+   "nightwatch": [
+    "Nightwatch",
+    "+1 Sighting every night"
+   ],
+   "prismx": [
+    "Prism Comet",
+    "Prism stars give ×2 Glow"
+   ]
+  },
+  "ECLIPSES": {
+   "shadow_sun": [
+    "Umbra of the Sun",
+    "Sun cards are eclipsed"
+   ],
+   "shadow_moon": [
+    "Umbra of the Moon",
+    "Moon cards are eclipsed"
+   ],
+   "narrow": [
+    "Narrow Sky",
+    "Hold one less card"
+   ],
+   "storm": [
+    "Storm Front",
+    "No Clouds this night"
+   ],
+   "faceless": [
+    "Faceless Dark",
+    "J, Q and K are eclipsed"
+   ],
+   "dim": [
+    "Dim Horizon",
+    "Lone Star and Binary score half"
+   ],
+   "greed": [
+    "Black Hole",
+    "Target is 50% higher"
+   ],
+   "shadow_star": [
+    "Umbra of the Star",
+    "Star cards are eclipsed"
+   ],
+   "shadow_neb": [
+    "Umbra of the Nebula",
+    "Nebula cards are eclipsed"
+   ],
+   "thin": [
+    "Thin Air",
+    "One less Sighting this night"
+   ],
+   "silence": [
+    "Comet Silence",
+    "Your Comets do nothing this night"
+   ],
+   "ebb": [
+    "Low Ebb",
+    "Cards ranked 2 to 5 are eclipsed"
+   ],
+   "lens": [
+    "Tight Lens",
+    "Play 4 cards at most"
+   ],
+   "entropy": [
+    "Entropy",
+    "Constellations play at level 1"
+   ],
+   "pale": [
+    "Pale Night",
+    "Base Glow of every hand is halved"
+   ],
+   "blind": [
+    "Blind Start",
+    "Your first Sighting scores nothing"
+   ],
+   "starve": [
+    "Starved Sky",
+    "Lose 1 Stardust for every Sighting"
+   ],
+   "dull": [
+    "Dull Sky",
+    "Star upgrades do nothing this night"
+   ],
+   "fullsky": [
+    "Full Sky",
+    "You must play exactly 5 cards"
+   ],
+   "repeat": [
+    "Fixed Stars",
+    "A constellation already played this night scores nothing"
+   ],
+   "mirage": [
+    "Mirage",
+    "Cards ranked 6 to 10 are eclipsed"
+   ],
+   "heist": [
+    "Crown Heist",
+    "Aces are eclipsed"
+   ],
+   "heavy": [
+    "Heavy Sky",
+    "Hold two fewer cards"
+   ],
+   "longnight": [
+    "Long Night",
+    "Target is doubled"
+   ],
+   "drought": [
+    "Drought",
+    "Only 1 Cloud this night"
+   ],
+   "tax": [
+    "Cloud Tax",
+    "Lose 2 Stardust for every Cloud"
+   ],
+   "crowd": [
+    "Crowded Sky",
+    "Play at least 3 cards"
+   ],
+   "halflight": [
+    "Weak Light",
+    "Base Light of every hand is halved"
+   ],
+   "cold": [
+    "Cold Tail",
+    "Your leftmost Comet does nothing"
+   ],
+   "hollow": [
+    "Hollow Hand",
+    "Stars held in hand do nothing"
+   ],
+   "flint": [
+    "Flint",
+    "Base Light and Glow are halved"
+   ],
+   "dimarc": [
+    "Bent Sky",
+    "Arc and Cluster score half"
+   ],
+   "vessel": [
+    "Violet Vessel",
+    "Target is 2.5× higher"
+   ]
+  },
+  "INSTRUMENTS": {
+   "lens": [
+    "Wide Lens",
+    "+1 card in hand"
+   ],
+   "tripod": [
+    "Steady Tripod",
+    "+1 Sighting every night"
+   ],
+   "fan": [
+    "Cloud Fan",
+    "+1 Cloud every night"
+   ],
+   "rack": [
+    "Comet Rack",
+    "+1 Comet slot"
+   ],
+   "ledger": [
+    "Star Ledger",
+    "Interest cap +5"
+   ],
+   "coupon": [
+    "Lucky Coupon",
+    "Rerolls cost 2 less"
+   ],
+   "satchel": [
+    "Chart Satchel",
+    "+1 Chart slot"
+   ],
+   "mirror": [
+    "Prism Mirror",
+    "Comets in the shop get editions 3x as often"
+   ],
+   "lens2": [
+    "Grand Lens",
+    "+1 more card in hand"
+   ],
+   "tripod2": [
+    "Star Mount",
+    "+1 more Sighting every night"
+   ],
+   "fan2": [
+    "Storm Fan",
+    "+1 more Cloud every night"
+   ],
+   "rack2": [
+    "Comet Vault",
+    "+1 more Comet slot"
+   ],
+   "ledger2": [
+    "Star Treasury",
+    "Interest cap +5 more"
+   ],
+   "coupon2": [
+    "Golden Coupon",
+    "Rerolls cost 2 less again"
+   ],
+   "satchel2": [
+    "Chart Trunk",
+    "+1 more Chart slot"
+   ],
+   "mirror2": [
+    "Prism Array",
+    "Comet editions show up even more often"
+   ],
+   "scanner": [
+    "Sky Scanner",
+    "+1 Comet for sale in every Observatory"
+   ],
+   "clearance": [
+    "Clearance",
+    "Comets cost 1 less"
+   ],
+   "clearance2": [
+    "Liquidation",
+    "Comets cost 1 less again"
+   ],
+   "packdeal": [
+    "Pack Deal",
+    "Packs cost 1 less"
+   ],
+   "packdeal2": [
+    "Bulk Deal",
+    "Packs cost 1 less again"
+   ],
+   "dome": [
+    "Star Dome",
+    "The Telescope costs 2 less"
+   ],
+   "dome2": [
+    "Great Dome",
+    "The Telescope gives 2 levels"
+   ],
+   "seedbank": [
+    "Seed Bank",
+    "+1 Stardust per Sighting left"
+   ],
+   "seedbank2": [
+    "Seed Vault",
+    "+1 more Stardust per Sighting left"
+   ],
+   "ward": [
+    "Eclipse Ward",
+    "Eclipse targets are 15% lower"
+   ],
+   "ward2": [
+    "Eclipse Shield",
+    "Eclipse targets are 15% lower again"
+   ],
+   "filter": [
+    "Rarity Filter",
+    "Rare Comets show up twice as often"
+   ],
+   "course": [
+    "Charted Course",
+    "Packs offer 1 more choice"
+   ],
+   "magnet": [
+    "Dust Magnet",
+    "+3 Stardust after every night"
+   ],
+   "vault": [
+    "Star Vault",
+    "Interest every 4 Stardust instead of 5"
+   ]
+  },
+  "TAGS": {
+   "dust": [
+    "Stardust Tag",
+    "+12 Stardust"
+   ],
+   "level": [
+    "Telescope Tag",
+    "Level up 2 random constellations"
+   ],
+   "chart": [
+    "Chart Tag",
+    "Get a free Chart"
+   ],
+   "star": [
+    "Star Tag",
+    "Add 2 upgraded stars to your deck"
+   ],
+   "comet": [
+    "Comet Tag",
+    "Get a free Comet (if you have room)"
+   ],
+   "invest": [
+    "Invest Tag",
+    "+1 Stardust for each 3 you hold (max 15)"
+   ],
+   "rare": [
+    "Rare Tag",
+    "Get a free rare Comet (if you have room)"
+   ],
+   "tshimmer": [
+    "Shimmer Tag",
+    "A random Comet becomes Shimmer"
+   ],
+   "tradiant": [
+    "Radiant Tag",
+    "A random Comet becomes Radiant"
+   ],
+   "tprism": [
+    "Prismatic Tag",
+    "A random Comet becomes Prismatic"
+   ],
+   "tvoid": [
+    "Void Tag",
+    "A random Comet becomes Void"
+   ],
+   "wonder": [
+    "Wonder Tag",
+    "Get a free Wonder (if you have room)"
+   ],
+   "map": [
+    "Map Tag",
+    "Get a free Starmap (if you have room)"
+   ],
+   "double": [
+    "Double Tag",
+    "The next tag you take counts twice"
+   ],
+   "juggle": [
+    "Juggle Tag",
+    "+3 cards in hand for the next night"
+   ],
+   "eclreroll": [
+    "Reroll Tag",
+    "Swap this sector's Eclipse for another"
+   ],
+   "windfall": [
+    "Windfall Tag",
+    "Double your Stardust (up to +25)"
+   ],
+   "handy": [
+    "Handy Tag",
+    "+1 Stardust per Sighting played this run (max 25)"
+   ],
+   "cloudy": [
+    "Cloud Tag",
+    "+1 Stardust per Cloud used this run (max 25)"
+   ],
+   "meteor": [
+    "Meteor Tag",
+    "Level up your most played constellation twice"
+   ],
+   "orbital": [
+    "Orbital Tag",
+    "Level up a random constellation 3 times"
+   ],
+   "topup": [
+    "Top-up Tag",
+    "Get up to 2 common Comets (if you have room)"
+   ],
+   "speed": [
+    "Speed Tag",
+    "+4 Stardust for every night you have skipped"
+   ]
+  },
+  "CHALLENGES": {
+   "omelette": [
+    "Empty Nest",
+    "No Comets for sale. Earn Stardust and spend it on everything else"
+   ],
+   "city": [
+    "Lone Sky",
+    "Only Lone Star scores. Lone Star starts at level 6"
+   ],
+   "rich": [
+    "Money Talks",
+    "Start with Stardust Engine and Starbank. No interest cap but no night rewards"
+   ],
+   "tiny": [
+    "Tiny Sky",
+    "5 cards in hand, but +2 Sightings"
+   ],
+   "blind": [
+    "Fog Bank",
+    "No Clouds ever"
+   ],
+   "faces": [
+    "Royal Court",
+    "Your deck is only J, Q, K and A"
+   ],
+   "mono": [
+    "One Suit",
+    "Every star is a Sun"
+   ],
+   "jokerless": [
+    "Bare Telescope",
+    "2 Comet slots only. Telescopes give 2 levels"
+   ],
+   "hoarder": [
+    "Hoarder",
+    "No Observatory rerolls. +1 Comet slot"
+   ],
+   "gamble": [
+    "Wild Wonders",
+    "Start with 2 Wonders. Only Wonder Packs for sale"
+   ],
+   "speedrun": [
+    "Rush Hour",
+    "2 Sightings per night, +3 Clouds"
+   ],
+   "stone": [
+    "Rock Bottom",
+    "12 stars start as Meteorites"
+   ],
+   "crystal": [
+    "Glass Sky",
+    "Every star is Crystal. Watch them shatter"
+   ],
+   "instrument": [
+    "Toolkit",
+    "Start with 4 Instruments, but Comets cost 3 more"
+   ],
+   "eclipse": [
+    "Eclipse Season",
+    "Every night is an Eclipse night with its twist"
+   ],
+   "echo": [
+    "Echo Chamber",
+    "Start with Echo, Last Echo and Royal Echo. 4 Comet slots"
+   ],
+   "poor": [
+    "Shoestring",
+    "Start with 0 Stardust. Interest every 3 instead of 5"
+   ],
+   "packed": [
+    "Bulk Sky",
+    "+26 extra random stars in your deck"
+   ],
+   "lean": [
+    "Thin Deck",
+    "Your deck has only 26 stars, ranks 8 to A"
+   ],
+   "gauntlet": [
+    "The Gauntlet",
+    "Targets are 50% higher. Start with a rare Comet"
+   ]
+  },
+  "ACHIEVEMENTS": {
+   "first": [
+    "First Light",
+    "Finish your first run"
+   ],
+   "s3": [
+    "Stargazer",
+    "Reach sector 3"
+   ],
+   "s6": [
+    "Deep Space",
+    "Reach sector 6"
+   ],
+   "win": [
+    "Sky Charted",
+    "Win a run"
+   ],
+   "win5": [
+    "Cartographer",
+    "Win 5 runs"
+   ],
+   "stake3": [
+    "Storm Rider",
+    "Unlock Stormy Sky"
+   ],
+   "stake7": [
+    "Into the Void",
+    "Unlock Void Sky"
+   ],
+   "end12": [
+    "Endless Night",
+    "Reach sector 12 in Endless"
+   ],
+   "h1e4": [
+    "Bright Idea",
+    "Score 10,000 in one hand"
+   ],
+   "h1e5": [
+    "Supernova",
+    "Score 100,000 in one hand"
+   ],
+   "h1e6": [
+    "Big Bang",
+    "Score 1,000,000 in one hand"
+   ],
+   "h1e8": [
+    "Singularity",
+    "Score 100,000,000 in one hand"
+   ],
+   "c25": [
+    "Comet Spotter",
+    "Discover 25 Comets"
+   ],
+   "c75": [
+    "Comet Hunter",
+    "Discover 75 Comets"
+   ],
+   "c143": [
+    "Comet Master",
+    "Discover every Comet"
+   ],
+   "ch25": [
+    "Chart Reader",
+    "Discover 25 one-use cards"
+   ],
+   "chall": [
+    "Every Card",
+    "Discover every one-use card"
+   ],
+   "e20": [
+    "Eclipse Chaser",
+    "Face 20 different Eclipses"
+   ],
+   "eall": [
+    "Totality",
+    "Face every Eclipse"
+   ],
+   "decks": [
+    "Deck Collector",
+    "Unlock every deck"
+   ],
+   "heroes": [
+    "Full Crew",
+    "Win with 3 different heroes"
+   ],
+   "deckw": [
+    "Versatile",
+    "Win with 3 different decks"
+   ],
+   "chal1": [
+    "Challenger",
+    "Beat a Challenge"
+   ],
+   "chal5": [
+    "Gladiator",
+    "Beat 5 Challenges"
+   ],
+   "chal20": [
+    "Legend",
+    "Beat every Challenge"
+   ],
+   "daily3": [
+    "Habit",
+    "Play the Daily Sky 3 days in a row"
+   ],
+   "daily7": [
+    "Devotion",
+    "Play the Daily Sky 7 days in a row"
+   ],
+   "runs25": [
+    "Regular",
+    "Play 25 runs"
+   ],
+   "rich": [
+    "Hoard",
+    "Hold 100 Stardust at once"
+   ],
+   "nova": [
+    "Perfect Sky",
+    "Play a Supernova"
+   ],
+   "all9": [
+    "Star Atlas",
+    "Play all 9 constellations"
+   ],
+   "skip5": [
+    "Skipper",
+    "Skip 5 nights in one run"
+   ]
+  },
+  "CHARTS": {
+   "forge": [
+    "The Forge",
+    "Make up to 2 selected stars Bright"
+   ],
+   "flame": [
+    "The Flame",
+    "Make up to 2 selected stars Flare"
+   ],
+   "pulse": [
+    "The Pulse",
+    "Make 1 selected star a Pulsar"
+   ],
+   "hoard": [
+    "The Hoard",
+    "Make up to 2 selected stars Gilded"
+   ],
+   "anvil": [
+    "The Anvil",
+    "Make 1 selected star Ironcore"
+   ],
+   "prism": [
+    "The Prism",
+    "Make up to 2 selected stars Prism"
+   ],
+   "dawn": [
+    "The Dawn",
+    "Turn up to 3 selected stars into Sun"
+   ],
+   "tide": [
+    "The Tide",
+    "Turn up to 3 selected stars into Moon"
+   ],
+   "spark": [
+    "The Spark",
+    "Turn up to 3 selected stars into Star"
+   ],
+   "veil": [
+    "The Veil",
+    "Turn up to 3 selected stars into Nebula"
+   ],
+   "rise": [
+    "The Rise",
+    "Raise up to 2 selected stars by one rank"
+   ],
+   "cull": [
+    "The Cull",
+    "Destroy up to 2 selected stars"
+   ],
+   "mirror": [
+    "The Mirror",
+    "Select 2: the first you tapped becomes a copy of the second"
+   ],
+   "purse": [
+    "The Purse",
+    "Double your Stardust (up to +20)"
+   ],
+   "seer": [
+    "The Seer",
+    "Level up the constellation you play most"
+   ],
+   "gift": [
+    "The Gift",
+    "Create a random Comet (if room)"
+   ],
+   "gleam": [
+    "The Gleam",
+    "1 in 3 chance to give a random Comet an edition"
+   ],
+   "crystal": [
+    "The Crystal",
+    "Make 1 selected star Crystal"
+   ],
+   "meteor": [
+    "The Meteor",
+    "Make up to 2 selected stars Meteorites"
+   ],
+   "hearth": [
+    "The Hearth",
+    "Make up to 2 selected stars Ember"
+   ],
+   "twinseal": [
+    "The Twins",
+    "Add a Twin Seal to 1 selected star"
+   ],
+   "coinseal": [
+    "The Coin",
+    "Add a Coin Seal to 1 selected star"
+   ],
+   "scroll": [
+    "The Scroll",
+    "Add a Chart Seal to 1 selected star"
+   ],
+   "fall": [
+    "The Fall",
+    "Lower up to 2 selected stars by one rank"
+   ],
+   "lantern": [
+    "The Lantern",
+    "Give 1 selected star Shimmer"
+   ],
+   "scales": [
+    "The Scales",
+    "Gain the sell value of all your Comets (up to 30)"
+   ],
+   "wanderer": [
+    "The Wanderer",
+    "Create a copy of the last Chart you used"
+   ],
+   "emperor": [
+    "The Emperor",
+    "Create 2 random Charts (if room)"
+   ],
+   "oracle": [
+    "The Oracle",
+    "Create 2 random Starmaps (if room)"
+   ],
+   "aura": [
+    "Aura",
+    "Give 1 selected star a random edition"
+   ],
+   "wraith": [
+    "Wraith",
+    "Create a rare Comet. Your Stardust drops to 0"
+   ],
+   "sigil": [
+    "Sigil",
+    "Turn every star in your hand into one random suit"
+   ],
+   "ouija": [
+    "Ouija",
+    "Turn every star in your hand into one random rank. -1 card in hand"
+   ],
+   "ecto": [
+    "Ectoplasm",
+    "Make a random Comet Void. -1 card in hand"
+   ],
+   "immolate": [
+    "Immolate",
+    "Destroy 5 random stars in your hand. +20 Stardust"
+   ],
+   "hex": [
+    "Hex",
+    "Make a random Comet Prismatic. Destroy all other Comets"
+   ],
+   "incant": [
+    "Incantation",
+    "Destroy 1 selected star. Add 4 upgraded number stars"
+   ],
+   "familiar": [
+    "Familiar",
+    "Destroy 1 selected star. Add 3 upgraded J, Q or K"
+   ],
+   "grim": [
+    "Grim",
+    "Destroy 1 selected star. Add 2 upgraded Aces"
+   ],
+   "singularity": [
+    "Singularity",
+    "Level up every constellation"
+   ],
+   "cryptid": [
+    "Cryptid",
+    "Add 2 copies of 1 selected star to your deck"
+   ]
+  },
+  "DECKS": {
+   "classic": [
+    "Classic Sky",
+    "The standard 52 stars. No twists."
+   ],
+   "lantern": [
+    "Lantern Deck",
+    "+1 Sighting every night"
+   ],
+   "twilight": [
+    "Twilight Deck",
+    "+1 Cloud every night"
+   ],
+   "golden": [
+    "Golden Deck",
+    "Start with 12 Stardust instead of 4",
+    "Play 2 runs"
+   ],
+   "dual": [
+    "Dual Sky",
+    "Only Suns and Moons, but 1 less card in hand",
+    "Reach sector 3"
+   ],
+   "gilt": [
+    "Gilt Deck",
+    "8 random stars start upgraded",
+    "Reach sector 4"
+   ],
+   "chartist": [
+    "Chartist Deck",
+    "+1 Chart slot. Start with The Forge and The Rise",
+    "Reach sector 5"
+   ],
+   "wide": [
+    "Wide Sky",
+    "+1 Comet slot and +1 card in hand",
+    "Chart a whole sky (win a run)"
+   ],
+   "bare": [
+    "Bare Sky",
+    "No J, Q or K: 40 stars",
+    "Play 3 runs"
+   ],
+   "chaos": [
+    "Chaos Deck",
+    "Every star has a random rank and suit",
+    "Reach sector 2"
+   ],
+   "spirit": [
+    "Spirit Deck",
+    "Start with a random Wonder",
+    "Reach sector 3"
+   ],
+   "merchant": [
+    "Merchant Deck",
+    "Rerolls cost 2 less. Comets cost 1 less",
+    "Play 5 runs"
+   ],
+   "zodiac": [
+    "Zodiac Deck",
+    "Every constellation starts at level 2, but 1 less Cloud",
+    "Reach sector 6"
+   ],
+   "painted": [
+    "Painted Deck",
+    "+2 cards in hand, but 1 less Comet slot",
+    "Reach sector 7"
+   ],
+   "voiddeck": [
+    "Void Deck",
+    "+2 Comet slots, but 1 less Sighting",
+    "Win 2 runs"
+   ]
+  },
+  "HEROES": {
+   "astra": [
+    "Astra",
+    "the Navigator",
+    "+1 Cloud every night"
+   ],
+   "orion": [
+    "Orion",
+    "the Hunter",
+    "Binary and Twin Binaries start at level 3"
+   ],
+   "lyra": [
+    "Lyra",
+    "the Bard",
+    "+1 card in hand",
+    "Play 1 run"
+   ],
+   "vega": [
+    "Vega",
+    "the Trader",
+    "Rerolls cost 2 less. +5 Stardust at the start",
+    "Reach sector 2"
+   ],
+   "sirius": [
+    "Sirius",
+    "the Watcher",
+    "+1 Sighting every night",
+    "Reach sector 4"
+   ],
+   "nova": [
+    "Nova",
+    "the Alchemist",
+    "+1 Comet slot. Start with a random Comet",
+    "Win a run"
+   ]
+  },
+  "STAKES": [
+   [
+    "Clear Sky",
+    "The normal game"
+   ],
+   [
+    "Hazy Sky",
+    "Targets are 25% higher"
+   ],
+   [
+    "Windy Sky",
+    "Dusk gives no base reward"
+   ],
+   [
+    "Stormy Sky",
+    "Comets cost 1 more"
+   ],
+   [
+    "Blood Moon",
+    "1 less Cloud every night"
+   ],
+   [
+    "Black Hole",
+    "Targets are 60% higher in total"
+   ],
+   [
+    "Ashen Sky",
+    "Packs cost 1 more"
+   ],
+   [
+    "Void Sky",
+    "1 less card in hand"
+   ]
+  ],
+  "nightNames": [
+   "Dusk",
+   "Midnight",
+   "Eclipse"
+  ]
+ },
+ "PH": {
+  "Continue": "Continue",
+  "Play": "Play",
+  "New Run": "New Run",
+  "Daily Sky": "Daily Sky",
+  "Rules": "Rules",
+  "Settings": "Settings",
+  "Play a seed": "Play a seed",
+  "a cosmic roguelike deckbuilder": "a cosmic roguelike deckbuilder",
+  "by": "by",
+  "Sector": "Sector",
+  "Stardust": "Stardust",
+  "Seed": "Seed",
+  "Score at least": "Score at least",
+  "Round score": "Round score",
+  "Sightings": "Sightings",
+  "Clouds": "Clouds",
+  "Sight": "Sight",
+  "Cloud": "Cloud",
+  "Sort": "Sort",
+  "Rank": "Rank",
+  "Suit": "Suit",
+  "Hint": "Hint",
+  "Charts": "Charts",
+  "Comets": "Comets",
+  "Next": "Next",
+  "Night": "Night",
+  "Reroll": "Reroll",
+  "Got it": "Got it",
+  "Main Menu": "Main Menu",
+  "Main menu": "Main menu",
+  "Retry this seed": "Retry this seed",
+  "The sky goes dark": "The sky goes dark",
+  "Tap a comet above to sell or reorder it. Hold a star in a night to inspect it.": "Tap a comet above to sell or reorder it. Hold a star in a night to inspect it.",
+  "Select": "Select",
+  "Charted": "Charted",
+  "Upcoming": "Upcoming",
+  "Charted!": "Charted!",
+  "Start": "Start",
+  "Start run": "Start run",
+  "Choose a hero": "Choose a hero",
+  "Choose a deck": "Choose a deck",
+  "Sky": "Sky",
+  "Back": "Back",
+  "Use": "Use",
+  "Discard Chart": "Discard Chart",
+  "Your deck": "Your deck",
+  "Constellation": "Constellation",
+  "Light": "Light",
+  "Glow": "Glow",
+  "Lv": "Lv",
+  "Constellations": "Constellations",
+  "Sound effects": "Sound effects",
+  "Music": "Music",
+  "On": "On",
+  "Off": "Off",
+  "Replay tutorial": "Replay tutorial",
+  "Replay intro": "Replay intro",
+  "Tutorial on for your next run": "Tutorial on for your next run",
+  "Paused": "Paused",
+  "Abandon run": "Abandon run",
+  "Abandon this run?": "Abandon this run?",
+  "Language": "Language",
+  "Night reward": "Night reward",
+  "Gilded stars held": "Gilded stars held",
+  "Interest": "Interest",
+  "Chart Seal": "Chart Seal",
+  "Astrologer": "Astrologer",
+  "Cash out": "Cash out",
+  "Cash Out": "Cash Out",
+  "Scored": "Scored",
+  "Pick one": "Pick one",
+  "Take": "Take",
+  "Skip": "Skip",
+  "Opened": "Opened",
+  "Comets fire left to right.": "Comets fire left to right.",
+  "◀ Move": "◀ Move",
+  "Move ▶": "Move ▶",
+  "Lasts the whole run": "Lasts the whole run",
+  "Instrument sold": "Instrument sold",
+  "Sold out. Reroll for more.": "Sold out. Reroll for more.",
+  "Keep going: Endless ∞": "Keep going: Endless ∞",
+  "Endless sky: targets keep growing. How far can you go?": "Endless sky: targets keep growing. How far can you go?",
+  "Sky Charted!": "Sky Charted!",
+  "So close!": "So close!",
+  "Game Over": "Game Over",
+  "Every Eclipse cleared. Keep going in Endless, or try a harder sky.": "Every Eclipse cleared. Keep going in Endless, or try a harder sky.",
+  "Best hand": "Best hand",
+  "Top constellation": "Top constellation",
+  "Hands sighted": "Hands sighted",
+  "Again!": "Again!",
+  "STELLAR!": "STELLAR!",
+  "Brilliant!": "Brilliant!",
+  "Great!": "Great!",
+  "Nice!": "Nice!",
+  "Eclipsed": "Eclipsed",
+  "Blind Start": "Blind Start",
+  "Already charted": "Already charted",
+  "Suits changed": "Suits changed",
+  "Ranks raised": "Ranks raised",
+  "Tap your highest star.": "Tap your highest star.",
+  "Same seed, same sky. Share one and compare scores.": "Same seed, same sky. Share one and compare scores.",
+  "Use it during a night, on stars in your hand": "Use it during a night, on stars in your hand",
+  "Deselect your stars first": "Deselect your stars first",
+  "No room for a Comet": "No room for a Comet",
+  "No Comet to gleam": "No Comet to gleam",
+  "not enough stardust": "not enough stardust",
+  "comet slots full": "comet slots full",
+  "chart slots full": "chart slots full",
+  "sold out": "sold out",
+  "no clouds left": "no clouds left",
+  "cannot skip an Eclipse": "cannot skip an Eclipse",
+  "not for sale": "not for sale",
+  "none for sale": "none for sale",
+  "discard 1 to 5 cards": "discard 1 to 5 cards",
+  "cannot play": "cannot play",
+  "card not in hand": "card not in hand",
+  "not owned": "not owned",
+  "bad choice": "bad choice",
+  "Instrument": "Instrument",
+  "Telescope": "Telescope",
+  "A Crystal star shattered": "A Crystal star shattered",
+  "Ranks lowered": "Ranks lowered",
+  "Ranks changed": "Ranks changed",
+  "Every constellation leveled up": "Every constellation leveled up",
+  "Challenges": "Challenges",
+  "Collection": "Collection",
+  "Cards": "Cards",
+  "Eclipses": "Eclipses",
+  "Trophies": "Trophies",
+  "Achievement": "Achievement",
+  "Not faced yet": "Not faced yet",
+  "Fixed rules, one goal: chart the sky.": "Fixed rules, one goal: chart the sky.",
+  "Play 3 runs to unlock Challenges": "Play 3 runs to unlock Challenges",
+  "Eclipse cleared!": "Eclipse cleared!",
+  "no rerolls in this challenge": "no rerolls in this challenge",
+  "No Comet for that": "No Comet for that",
+  "No Chart used yet": "No Chart used yet",
+  "Your hand is too small": "Your hand is too small"
+ },
+ "PAT": [
+  [
+   "^Tap up to (\\d+) stars$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+) stars at most$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+)\\/(\\d+) in deck$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) to go$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Deck (\\d+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Reward (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Buy (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Sell (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Skip for (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Instrument: (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Instruments: (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Telescope: (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^ is now lvl\\.(\\d+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Interest next night: (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^ of (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+) Sightings left$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) charted!$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+) stars · (\\d+) upgraded$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) of (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^\\+(\\d+) Light when scored$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Now: (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Locked · (.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) to unlock (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) to unlock$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Win on (.+) to unlock (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Next unlock: $",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^New deck unlocked: (.+)!$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^New sky unlocked: (.+)!$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Only (.+) short · Sector (\\d+), (.+?) · New record!$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Only (.+) short · Sector (\\d+), (.+?)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Best hand (.+?)\\s+·\\s+Furthest sector (\\d+)\\s+·\\s+Skies charted (\\d+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Daily Sky · everyone gets this same sky today · streak (\\d+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Daily Sky(.*)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Best now: (.+)\\. Tip: use a Cloud on your low stars to dig for better\\.$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Starved Sky: -(\\d+) Stardust$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+) made (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+) destroyed$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) leveled up$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) appeared$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(.+) turned (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Select exactly (\\d+) stars?$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Select (\\d+) to (\\d+) stars$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^play 1 to (\\d+) cards$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^play exactly (\\d+) cards$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^play at least (\\d+) cards$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Only (.+)!$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Only (.+)$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^(\\d+) Crystal stars shattered$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^ · saves automatically$",
+   "<translate: what this English line means, see the regex>"
+  ],
+  [
+   "^Paused$",
+   "<translate: what this English line means, see the regex>"
+  ]
+ ],
+ "WORDS": [
+  [
+   "\\blvl\\.",
+   "lvl."
+  ],
+  [
+   "\\blvl\\b",
+   "lvl"
+  ],
+  [
+   "\\bLight\\b",
+   "Light"
+  ],
+  [
+   "\\bGlow\\b",
+   "Glow"
+  ],
+  [
+   "\\bStardust\\b",
+   "Stardust"
+  ],
+  [
+   "\\bSightings\\b",
+   "Sightings"
+  ],
+  [
+   "\\bClouds\\b",
+   "Clouds"
+  ],
+  [
+   "\\bCloud\\b",
+   "Cloud"
+  ],
+  [
+   "\\bComets\\b",
+   "Comets"
+  ],
+  [
+   "\\bComet\\b",
+   "Comet"
+  ]
+ ],
+ "HTML": {
+  "Welcome, stargazer! These are your <b>stars</b>. You play up to 5 at a time to form a constellation, like a poker hand.": "Welcome, stargazer! These are your <b>stars</b>. You play up to 5 at a time to form a constellation, like a poker hand.",
+  "Your score is <span class=\"chipL\">Light</span> × <span class=\"chipG\">Glow</span>. Each scoring star adds its Light too, so high stars are worth more.": "Your score is <span class=\"chipL\">Light</span> × <span class=\"chipG\">Glow</span>. Each scoring star adds its Light too, so high stars are worth more.",
+  "Tap <b>Sight</b> to score it!": "Tap <b>Sight</b> to score it!",
+  "Reach the <b>target</b> before your Sightings run out. Leftover Sightings pay extra Stardust.": "Reach the <b>target</b> before your Sightings run out. Leftover Sightings pay extra Stardust.",
+  "Bad stars? Select up to 5 and tap <b>Cloud</b> to swap them. You only get a few per night.": "Bad stars? Select up to 5 and tap <b>Cloud</b> to swap them. You only get a few per night.",
+  "Each sector has three nights. Beat a night's target score to move on. The third night is an <b>Eclipse</b> with a nasty twist.": "Each sector has three nights. Beat a night's target score to move on. The third night is an <b>Eclipse</b> with a nasty twist.",
+  "Short on time? <b>Skip</b> a Dusk or Midnight to grab its tag reward instead. Eclipses can't be skipped.": "Short on time? <b>Skip</b> a Dusk or Midnight to grab its tag reward instead. Eclipses can't be skipped.",
+  "Your <b>Comets</b> sit up here. They change how every hand scores. You'll buy them between nights.": "Your <b>Comets</b> sit up here. They change how every hand scores. You'll buy them between nights.",
+  "Welcome to the <b>Observatory</b>. Comets bend every hand you play. You can hold 5. Shiny ones carry a bonus edition.": "Welcome to the <b>Observatory</b>. Comets bend every hand you play. You can hold 5. Shiny ones carry a bonus edition.",
+  "<b>Packs</b> let you pick 1 of 3: an upgraded star for your deck, a Chart to keep, or a constellation level.": "<b>Packs</b> let you pick 1 of 3: an upgraded star for your deck, a Chart to keep, or a constellation level.",
+  "Your <b>Charts</b> live here. Select stars during a night, then tap a Chart to upgrade them for good.": "Your <b>Charts</b> live here. Select stars during a night, then tap a Chart to upgrade them for good.",
+  "Stardust you save earns interest. When you're ready, head to the next night.": "Stardust you save earns interest. When you're ready, head to the next night."
+ },
+ "HTML_PAT": [
+  [
+   "^Tap the two <b>(\\w+)s<\\/b> to make a <b>Binary<\\/b> \\(a pair\\)\\.$",
+   "Tap the two <b>$1s</b> to make a <b>Binary</b> (a pair)."
+  ]
+ ],
+ "RULES": "<h2>Rules</h2>\n      <p>Each night you hold 8 stars. Pick up to 5 and tap <b>Sight</b> to play a constellation. Its score is <span class=\"chipL\">Light</span> × <span class=\"chipG\">Glow</span>. Every scoring star adds its own Light.</p>\n      <p>Hit the target before your 4 Sightings run out. <b>Cloud</b> swaps up to 5 stars for new ones.</p>\n      <p>A sector has three nights. The third is an <b>Eclipse</b> with a twist. Clear 8 sectors to chart the sky.</p>\n      <p>Between nights, spend Stardust on <b>Comets</b> that bend every hand, <b>Telescopes</b> that level up a constellation, <b>Packs</b> and <b>Instruments</b>.</p>\n      <p><b>Charts</b> are one-use cards you hold (2 at most). Select stars, then tap a Chart to upgrade them. Upgraded stars stay in your deck for the whole run. Hold a star to see what it does.</p>\n      <p><b>Starmaps</b> level up one constellation. <b>Wonders</b> are rare and strong, but each one has a cost.</p>\n      <p>You earn 1 Stardust interest for every 5 you hold at the end of a night, up to 3.</p>"
+}
