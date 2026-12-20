@@ -12,7 +12,7 @@ def cmp(path,e,x,fref=None):
     if not isinstance(x,str) or not x.strip(): err.append(f'{path}: empty/missing'); return
     if tags(e)!=tags(x): err.append(f'{path}: HTML tags differ')
     ref=fref if fref is not None else e
-    if dol(ref)!=dol(x): err.append(f'{path}: $n placeholders {dol(ref)} vs {dol(x)}')
+    if not path.startswith('PH.') and dol(ref)!=dol(x): err.append(f'{path}: $n placeholders {dol(ref)} vs {dol(x)}')
     if set(keep(e))-set(keep(x)) and path.split('.')[0] not in('PH',): warn.append(f'{path}: symbol lost {set(keep(e))-set(keep(x))}')
 for k in ['code','name','mapName','mapText','langNote','langTitle']:
     if not t.get('meta',{}).get(k): err.append('meta.'+k+' missing')

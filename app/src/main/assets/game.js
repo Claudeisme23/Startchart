@@ -180,6 +180,25 @@
       <p><b>Starmaps</b> level up one constellation. <b>Wonders</b> are rare and strong, but each one has a cost.</p>
       <p>You earn 1 Stardust interest for every 5 you hold at the end of a night, up to 3.</p>${conTable()}`);
   }
+  // Starchart Full: what it adds, where to buy it, and a box for a key.
+  function fullSheet() {
+    if (FULL.on) return toast('Starchart Full is active');
+    sheet(`<h2>★ Starchart Full</h2><p class="full-sub">One-time unlock. No ads, no subscription.</p>
+      <ul class="full-list"><li>All 6 heroes</li><li>All 15 decks</li><li>All 8 Skies</li><li>20 Challenges</li><li>Endless mode</li></ul>
+      <div class="btns"><button class="btn gold big" id="fBuy">Get Full · $3.99</button></div>
+      <p class="full-sub">Have a key?</p><input id="fKey" maxlength="400" placeholder="STAR-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="btns"><button class="btn blue" id="fGo">Unlock</button></div>`, s => {
+      s.querySelector('#fBuy').onclick = () => { sfx('select'); FULL.openStore(); };
+      s.querySelector('#fGo').onclick = async () => {
+        const ok = await FULL.redeem(s.querySelector('#fKey').value);
+        if (ok) { sfx('chart'); FX.surge && FX.surge(900); closeSheet(); toast('Full unlocked. Thank you!'); }
+        else { sfx('deny'); toast('That key is not valid'); }
+      };
+    });
+  }
+  const paintFull = () => { const b = $('btnFull'); if (b) b.classList.toggle('hidden', FULL.on); };
+  FULL.onChange(paintFull); FULL.ready.then(paintFull);
+  $('btnFull').onclick = fullSheet;
   function settings() {
     sheet(`<h2>Settings</h2>
       <div class="toggle">Sound effects <button class="btn tiny ${SFX.sfx ? 'green' : 'grey'}" id="tSfx">${SFX.sfx ? 'On' : 'Off'}</button></div>
@@ -192,6 +211,8 @@
       { const d = document.createElement('div'); d.className = 'toggle'; d.innerHTML = `Language <button class="btn tiny green" id="lPick"></button>`;
         d.querySelector('#lPick').textContent = (LANG.list.find(l => l[0] === LANG.code) || ['', 'English'])[1];
         s.querySelector('#tMus').closest('.toggle').after(d); d.querySelector('#lPick').onclick = () => { closeSheet(); langPicker(); }; }
+      { const d = document.createElement('div'); d.className = 'toggle'; d.innerHTML = `Starchart Full <button class="btn tiny ${FULL.on ? 'green' : 'gold'}" id="tFull">${FULL.on ? 'Active' : 'Unlock'}</button>`;
+        s.querySelector('#tTut').closest('.btns').before(d); d.querySelector('#tFull').onclick = () => { if (!FULL.on) { closeSheet(); fullSheet(); } }; }
       s.querySelector('#tTut').onclick = () => { meta.tut = {}; saveMeta(); closeSheet(); toast('Tutorial on for your next run'); };
     });
   }
@@ -280,33 +301,38 @@
       else D.ACHIEVEMENTS.forEach(a => g.insertAdjacentHTML('beforeend', `<div class="col-row${A[a.id] ? ' got' : ' unknown'}"><b>${A[a.id] ? '🏆' : '🔒'}${VS} ${a.name}</b><span>${a.text}</span></div>`));
     });
   }
-  $('btnChal').onclick = challenges; $('btnCol').onclick = () => collection();
+  $('btnChal').onclick = () => FULL.on ? challenges() : fullSheet(); $('btnCol').onclick = () => collection();
   function deckPicker(seed) {
     let pickD = meta.lastDeck && SC.deckUnlocked(meta.lastDeck, meta) ? meta.lastDeck : 'classic';
     const H = SC_DATA.HEROES, ST = SC_DATA.STAKES, maxStake = Math.min(ST.length - 1, meta.stakeMax || 0);
     let pickH = meta.lastHero && SC.deckUnlocked(SC.HERO[meta.lastHero] || {}, meta) ? meta.lastHero : 'astra';
     let pickS = Math.min(meta.lastStake || 0, maxStake);
+    if (!FULL.allowsDeck(pickD)) pickD = 'classic'; if (!FULL.allowsHero(pickH)) pickH = 'astra'; if (!FULL.allowsStake(pickS)) pickS = 0;
     sheet(`<h2>Choose a hero</h2><div class="hero-pick" id="heroPick"></div><h2>Choose a deck</h2><div class="deck-pick" id="deckPick"></div>
       <h2>Sky</h2><div class="stake-pick" id="stakePick"></div><div class="btns"><button class="btn blue big" id="dGo">Start run</button></div>`, s => {
       const box = s.querySelector('#deckPick'), hb = s.querySelector('#heroPick'), sb = s.querySelector('#stakePick');
       const paint = () => { box.querySelectorAll('.dk').forEach(x => x.classList.toggle('picked', x.dataset.id === pickD)); hb.querySelectorAll('.hero').forEach(x => x.classList.toggle('picked', x.dataset.id === pickH)); paintStake(); };
       H.forEach(h => {
         const open = SC.deckUnlocked(h, meta), d = document.createElement('div');
-        d.className = 'hero' + (open ? '' : ' locked'); d.dataset.id = h.id;
+        const paid = !FULL.allowsHero(h.id);
+        d.className = 'hero' + (open ? '' : ' locked') + (paid ? ' paid' : ''); d.dataset.id = h.id;
         d.innerHTML = `<div class="h-face" style="--hc:${open ? h.color : '#555'}">${open ? h.face : '🔒'}</div><b>${h.name}</b><small>${open ? h.text : h.unlock.text}</small>`;
-        d.onclick = () => { if (!open) { sfx('deny'); return toast(h.unlock.text + ' to unlock ' + h.name); } pickH = h.id; paint(); sfx('select'); }; hb.appendChild(d);
+        if (paid) d.insertAdjacentHTML('beforeend', '<i class="full-tag">★ Full</i>');
+        d.onclick = () => { if (paid) { sfx('deny'); return fullSheet(); } if (!open) { sfx('deny'); return toast(h.unlock.text + ' to unlock ' + h.name); } pickH = h.id; paint(); sfx('select'); }; hb.appendChild(d);
       });
       SC_DATA.DECKS.forEach(dk => {
         const open = SC.deckUnlocked(dk, meta);
-        const d = document.createElement('div'); d.className = 'dk' + (open ? '' : ' locked'); d.dataset.id = dk.id;
+        const paid = !FULL.allowsDeck(dk.id);
+        const d = document.createElement('div'); d.className = 'dk' + (open ? '' : ' locked') + (paid ? ' paid' : ''); d.dataset.id = dk.id;
         d.innerHTML = `<div class="dk-back" style="--dc:${open ? dk.color : '#555'}"><span>${open ? '✦' : '🔒'}</span></div><div><b>${dk.name}</b><br><span>${open ? dk.text : 'Locked · ' + dk.unlock.text}</span></div>`;
-        d.onclick = () => { if (!open) { sfx('deny'); return toast(dk.unlock.text + ' to unlock'); } pickD = dk.id; paint(); sfx('select'); }; box.appendChild(d);
+        if (paid) d.insertAdjacentHTML('beforeend', '<i class="full-tag">★ Full</i>');
+        d.onclick = () => { if (paid) { sfx('deny'); return fullSheet(); } if (!open) { sfx('deny'); return toast(dk.unlock.text + ' to unlock'); } pickD = dk.id; paint(); sfx('select'); }; box.appendChild(d);
       });
       function paintStake() {
         const st = ST[pickS];
         sb.innerHTML = `<button class="btn grey tiny" id="sDown" ${pickS ? '' : 'disabled'}>◀</button><div class="st-now" style="--sc:${st.color}"><b>${st.name}</b><small>${pickS ? ST.slice(1, pickS + 1).map(x => x.text).join(' · ') : st.text}</small></div><button class="btn grey tiny" id="sUp" ${pickS < maxStake ? '' : 'disabled'}>▶</button>`;
         sb.querySelector('#sDown').onclick = () => { pickS--; sfx('select'); paintStake(); };
-        sb.querySelector('#sUp').onclick = () => { pickS++; sfx('select'); paintStake(); };
+        sb.querySelector('#sUp').onclick = () => { if (!FULL.allowsStake(pickS + 1)) { sfx('deny'); return fullSheet(); } pickS++; sfx('select'); paintStake(); };
         if (maxStake < ST.length - 1) sb.insertAdjacentHTML('beforeend', `<div class="st-lock">Win on ${ST[maxStake].name} to unlock ${ST[maxStake + 1].name}</div>`);
       }
       paint();
@@ -681,7 +707,7 @@
     const short = run.target - run.score, close = !won && short <= run.target * 0.25;
     let eb = $('btnEndless'); if (!eb) { eb = document.createElement('button'); eb.id = 'btnEndless'; eb.className = 'btn orange'; eb.textContent = 'Keep going: Endless ∞'; $('btnAgain').before(eb); }
     eb.classList.toggle('hidden', !won);
-    eb.onclick = () => { SC.goEndless(run); save(); sfx('chart'); FX.surge(900); toast('Endless sky: targets keep growing. How far can you go?'); route(); };
+    eb.onclick = () => { if (!FULL.on) return fullSheet(); SC.goEndless(run); save(); sfx('chart'); FX.surge(900); toast('Endless sky: targets keep growing. How far can you go?'); route(); };
     if (won && meta.newStake) { delete meta.newStake; saveMeta(); $('endUnlock').insertAdjacentHTML('beforeend', `<br><b>New sky unlocked: ${SC_DATA.STAKES[meta.stakeMax].name}!</b>`); }
     $('endTitle').textContent = won ? 'Sky Charted!' : close ? 'So close!' : 'Game Over';
     $('endSub').textContent = won ? 'Every Eclipse cleared. Keep going in Endless, or try a harder sky.' : `Only ${fmt(short)} short · Sector ${run.sector + 1}, ${CONFIG.nightNames[run.night]}${newBest ? ' · New record!' : ''}`;

@@ -22,6 +22,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
 
     inner class Bridge {
+        /** Opens the store page in the browser. Only Camflix's own itch.io pages are allowed. */
+        @JavascriptInterface fun openUrl(url: String) {
+            if (!url.startsWith("https://camflixstudio.itch.io/") || url.length > 200) return
+            runOnUiThread { try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) } catch (_: Exception) {} }
+        }
         @JavascriptInterface fun vibrate(ms: Int) {
             try {
                 val vib: android.os.Vibrator? = if (Build.VERSION.SDK_INT >= 31)
