@@ -1769,7 +1769,11 @@
   "Active": "Active",
   "Full unlocked. Thank you!": "Full unlocked. Thank you!",
   "That key is not valid": "That key is not valid",
-  "Starchart Full is active": "Starchart Full is active"
+  "Starchart Full is active": "Starchart Full is active",
+  "This key is already used on 3 devices": "This key is already used on 3 devices",
+  "Connect to the internet once to unlock": "Connect to the internet once to unlock",
+  "This copy of Starchart is not official": "This copy of Starchart is not official",
+  "This key was turned off": "This key was turned off"
  },
  "PAT": [
   [

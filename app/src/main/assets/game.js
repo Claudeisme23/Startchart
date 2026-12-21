@@ -189,10 +189,14 @@
       <p class="full-sub">Have a key?</p><input id="fKey" maxlength="400" placeholder="STAR-…" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="btns"><button class="btn blue" id="fGo">Unlock</button></div>`, s => {
       s.querySelector('#fBuy').onclick = () => { sfx('select'); FULL.openStore(); };
-      s.querySelector('#fGo').onclick = async () => {
-        const ok = await FULL.redeem(s.querySelector('#fKey').value);
-        if (ok) { sfx('chart'); FX.surge && FX.surge(900); closeSheet(); toast('Full unlocked. Thank you!'); }
-        else { sfx('deny'); toast('That key is not valid'); }
+      const inp = s.querySelector('#fKey'), go = s.querySelector('#fGo');
+      if (FULL.savedKey) inp.value = FULL.savedKey;
+      go.onclick = async () => {
+        if (go.disabled) return; go.disabled = true;
+        const err = await FULL.redeem(inp.value); go.disabled = false;
+        if (!err) { sfx('chart'); FX.surge && FX.surge(900); closeSheet(); return toast('Full unlocked. Thank you!'); }
+        sfx('deny');
+        toast({ limit: 'This key is already used on 3 devices', network: 'Connect to the internet once to unlock', tampered: 'This copy of Starchart is not official', revoked: 'This key was turned off' }[err] || 'That key is not valid');
       };
     });
   }

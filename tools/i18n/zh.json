@@ -1769,7 +1769,11 @@
   "Active": "已激活",
   "Full unlocked. Thank you!": "完整版已解锁。 谢谢！",
   "That key is not valid": "该激活码无效",
-  "Starchart Full is active": "Starchart 完整版已激活"
+  "Starchart Full is active": "Starchart 完整版已激活",
+  "This key is already used on 3 devices": "此激活码已在 3 台设备上使用",
+  "Connect to the internet once to unlock": "请联网一次以完成解锁",
+  "This copy of Starchart is not official": "此 Starchart 副本不是官方版本",
+  "This key was turned off": "此激活码已被停用"
  },
  "PAT": [
   [

@@ -1769,7 +1769,11 @@
   "Active": "활성",
   "Full unlocked. Thank you!": "정식판이 열렸어요. 고마워요!",
   "That key is not valid": "올바른 키가 아니에요",
-  "Starchart Full is active": "Starchart 정식판 활성"
+  "Starchart Full is active": "Starchart 정식판 활성",
+  "This key is already used on 3 devices": "이 키는 이미 기기 3대에서 사용 중이에요",
+  "Connect to the internet once to unlock": "잠금 해제하려면 한 번 인터넷에 연결하세요",
+  "This copy of Starchart is not official": "공식 Starchart가 아니에요",
+  "This key was turned off": "이 키는 비활성화되었어요"
  },
  "PAT": [
   [

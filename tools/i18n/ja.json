@@ -1769,7 +1769,11 @@
   "Active": "有効",
   "Full unlocked. Thank you!": "完全版を解放しました。 ありがとう！",
   "That key is not valid": "このキーは無効です",
-  "Starchart Full is active": "Starchart 完全版は有効です"
+  "Starchart Full is active": "Starchart 完全版は有効です",
+  "This key is already used on 3 devices": "このキーはすでに3台で使われています",
+  "Connect to the internet once to unlock": "解放には一度だけインターネット接続が必要です",
+  "This copy of Starchart is not official": "このStarchartは公式版ではありません",
+  "This key was turned off": "このキーは無効化されました"
  },
  "PAT": [
   [

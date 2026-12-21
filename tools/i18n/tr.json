@@ -1769,7 +1769,11 @@
   "Active": "Aktif",
   "Full unlocked. Thank you!": "Tam sürüm açıldı. Teşekkürler!",
   "That key is not valid": "Bu anahtar geçersiz",
-  "Starchart Full is active": "Starchart Tam aktif"
+  "Starchart Full is active": "Starchart Tam aktif",
+  "This key is already used on 3 devices": "Bu anahtar zaten 3 cihazda kullanılıyor",
+  "Connect to the internet once to unlock": "Kilidi açmak için bir kez internete bağlan",
+  "This copy of Starchart is not official": "Bu Starchart kopyası resmi değil",
+  "This key was turned off": "Bu anahtar devre dışı bırakıldı"
  },
  "PAT": [
   [

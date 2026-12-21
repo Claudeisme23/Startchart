@@ -22,6 +22,22 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
 
     inner class Bridge {
+        /** True when this APK is signed with Camflix's release key (a re-signed, patched copy is not). */
+        @JavascriptInterface fun genuine(): Boolean = Guard.genuine(this@MainActivity)
+        /** A stable per-device id (hashed ANDROID_ID), used to bind a Full activation to this phone. */
+        @JavascriptInterface fun deviceId(): String = Guard.deviceId(this@MainActivity)
+        /** Activates a Full key online once; answers through window.__fullDone(json). */
+        @JavascriptInterface fun activate(key: String) {
+            val k = key.replace(Regex("\\s+"), "").take(400)
+            kotlin.concurrent.thread {
+                val res = try {
+                    if (!Guard.genuine(this@MainActivity)) "{\"ok\":false,\"error\":\"tampered\"}"
+                    else Guard.activate(k, Guard.deviceId(this@MainActivity))
+                } catch (e: Exception) { "{\"ok\":false,\"error\":\"network\"}" }
+                val safe = org.json.JSONObject.quote(res)
+                runOnUiThread { web.evaluateJavascript("window.__fullDone && window.__fullDone(JSON.parse($safe))", null) }
+            }
+        }
         /** Opens the store page in the browser. Only Camflix's own itch.io pages are allowed. */
         @JavascriptInterface fun openUrl(url: String) {
             if (!url.startsWith("https://camflixstudio.itch.io/") || url.length > 200) return
