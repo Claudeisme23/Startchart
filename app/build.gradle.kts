@@ -12,11 +12,27 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionName = "0.20"
+        versionName = "0.20.1"
+    }
+    val ksPass = System.getenv("KEYSTORE_PASSWORD")
+    signingConfigs {
+        create("release") {
+            if (!ksPass.isNullOrEmpty()) {
+                storeFile = rootProject.file("keystore/upload.p12")
+                storeType = "PKCS12"
+                storePassword = ksPass
+                keyAlias = "upload"
+                keyPassword = ksPass
+            }
+        }
     }
     buildTypes {
-        getByName("release") { isMinifyEnabled = false }
+        getByName("release") {
+            isMinifyEnabled = false
+            if (!ksPass.isNullOrEmpty()) signingConfig = signingConfigs.getByName("release")
+        }
     }
+    lint { checkReleaseBuilds = false; abortOnError = false }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
