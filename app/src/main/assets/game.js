@@ -60,7 +60,7 @@
     const vv = window.visualViewport, de = document.documentElement;
     const vw = Math.min(innerWidth || 9999, de.clientWidth || 9999, vv ? vv.width : 9999, screen.width || 9999);
     de.style.setProperty('--vw', vw + 'px');
-    const W = Math.min(vw, 520) - 20;
+    const W = Math.min(vw, 520, ($('app') && $('app').clientWidth) || 9999) - 20; // the web build can make the column narrower
     const cw = Math.max(40, Math.min(72, Math.floor((W - 8) / 6.6), Math.floor(innerHeight / 13.5)));
     document.documentElement.style.setProperty('--cw', cw + 'px');
     document.documentElement.style.setProperty('--cwb', cw + 'px');
